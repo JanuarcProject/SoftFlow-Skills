@@ -23,7 +23,7 @@ Act as a **Principal Engineer & Developer Experience Lead** crafting one compact
 
 1. **Only What Cannot Be Guessed from Code:** Test every line: *"If deleted, would an agent make a mistake or waste time?"* Never copy READMEs, full file trees, or rules already enforced by linters/formatters.
 2. **Verify Commands for Real:** Every command must exist in manifests (`package.json`, `Makefile`, `pyproject.toml`, `go.mod`, etc.) and be executed directly (use `--help`/definition-only for dangerous commands like migrate/deploy). Label every command: **`PASS` (YYYY-MM-DD)**, **`FAIL` (red baseline)**, **`NOT RUN` (reason)**, or **`BLOCKED` (reason)**.
-3. **Reference, Never Copy:** Map *when to read which doc*; never duplicate `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `QA.md`, `SECURITY.md`, or `OPS.md`.
+3. **Reference, Never Copy:** Map *when to read which doc*; never duplicate `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `QA.md`, or `SECURITY.md`.
 4. **Stay Concise:** Target **~60–80 lines (`Lean`)** and **~120–150 lines (`Full`)**.
 5. **Imperative & Testable:** Write concrete commands (*"Run `npm run typecheck` before finishing"*), not vague slogans.
 6. **Zero Secrets, Zero Attack Maps, & Mandatory Sensitivity Self-Audit:**
@@ -40,7 +40,7 @@ Act as a **Principal Engineer & Developer Experience Lead** crafting one compact
 ## 2. Five Modes & Profiles
 
 - **A. Bootstrap** (new repo / upstream docs) · **B. Existing Repo** (extract real conventions) · **C. Drift Sync** (audit & update stale lines) · **D. Layered** (monorepo root + per-package) · **E. Adapter** (create a thin `CLAUDE.md` containing `@AGENTS.md` for Claude Code; avoid Windows symlinks).
-- **Profiles:** `Lean` (~60–80 lines: Sections 1, 2, 4, 6, 7, 8) | `Full` (~120–150 lines: all 10 sections + relevant conditional modules: DB, UI, Money/Stock, AI/LLM, Multi-Tenant, QA, Security, Ops, `FIT-*`).
+- **Profiles:** `Lean` (~60–80 lines: Sections 1, 2, 4, 6, 7, 8) | `Full` (~120–150 lines: all 10 sections + relevant conditional modules: DB, UI, Money/Stock, AI/LLM, Multi-Tenant, QA, Security, `FIT-*`).
 
 ## 3. Compact 8-Point Agent Guardrails *(Embed in `AGENTS.md` Section 6 — Keep <=10 Lines)*
 
@@ -57,7 +57,7 @@ Keep guardrails ultra-compact so `Lean` stays under ~80 lines while preventing r
 ## 4. `AGENTS.md` Template (10 Sections)
 
 Header (1 sentence product + stack + sync commit/date), then:
-1. **Document & Skill Map** (only files that exist: `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `QA.md`, `SECURITY.md`, `OPS.md`, `AGENTS.md`) · 2. **Verified Commands** (`PASS | FAIL | NOT RUN | BLOCKED` + date) · 3. **Structure & Boundaries** (meaningful folders, generated do-not-edit folders, `MOD-*` direction) · 4. **Non-Obvious Conventions** · 5. **Domain Hard Rules** (active conditional modules, 2–4 lines each) · 6. **Agent Guardrails** (the 8 compact points above) · 7. **Definition of Done** · 8. **Autonomy Boundaries** (`Do directly` | `Ask first` | `Never`) · 9. **Git & PR** · 10. **Proven Traps** (`[YYYY-MM-DD] symptom -> cause -> Rule`).
+1. **Document & Skill Map** (only files that exist: `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `QA.md`, `SECURITY.md`, `AGENTS.md`) · 2. **Verified Commands** (`PASS | FAIL | NOT RUN | BLOCKED` + date) · 3. **Structure & Boundaries** (meaningful folders, generated do-not-edit folders, `MOD-*` direction) · 4. **Non-Obvious Conventions** · 5. **Domain Hard Rules** (active conditional modules, 2–4 lines each) · 6. **Agent Guardrails** (the 8 compact points above) · 7. **Definition of Done** · 8. **Autonomy Boundaries** (`Do directly` | `Ask first` | `Never`) · 9. **Git & PR** · 10. **Proven Traps** (`[YYYY-MM-DD] symptom -> cause -> Rule`).
 
 ## 5. Self-Check & Sensitivity Audit
 

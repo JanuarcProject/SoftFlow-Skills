@@ -1,16 +1,16 @@
 ---
 name: softflow
 description: >-
-  Route software engineering tasks across 10 modular workflow skills with optional role profiles, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of a software project.
+  Route software engineering tasks across 9 modular development workflow skills with optional role profiles, Foundation Pack fast-track, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of building software.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # SoftFlow — Modular Software Engineering Workflow Router
 
-1. **Language Separation:** Discuss and write engineering docs (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`, `OPS.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
-2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 10 skills at once. If unclear, ask in one concise sentence listing the options. *(Exception: **Foundation Pack Mode** below loads core planning skills sequentially **only after** explicit user confirmation).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
+1. **Language Separation:** Discuss and write engineering docs (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
+2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 9 skills at once. If unclear, ask in one concise sentence listing the options. *(Exception: **Foundation Pack Mode** below loads core planning skills sequentially **only after** explicit user confirmation).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
 3. **Any Order, Any Count:** Users can invoke 1 skill standalone, run the **Foundation Pack** for fast greenfield/major-feature kickoff, or combine any subset in any order. Every skill reads only files/canvases that actually exist.
 
 ## Optional Fast-Track: Foundation Pack Mode *(Mandatory User Confirmation)*
@@ -36,7 +36,6 @@ If a connected workspace MCP exposes active user selections or review comments (
 | Write code, add features, refactor, or fix a known bug | `../softflow-build/SKILL.md` | Code + Tests |
 | Plan/write/run tests, investigate an unknown bug, check regressions | `../softflow-qa/SKILL.md` | `QA.md` + Tests |
 | Threat model, security audit, vulnerability triage, patch retest | `../softflow-security/SKILL.md` | `SECURITY.md` |
-| Set up CI/CD, deploy/rollback, env hygiene, healthchecks, runbooks | `../softflow-ops/SKILL.md` | `OPS.md` + CI/Deploy |
 
 **Bug Routing Tie-Breaker:** Need reproduction steps, root-cause triage, or a bug report first -> `softflow-qa` (Mode D). Root cause is clear and ready to patch code -> `softflow-build` (Mode B/C).
 
@@ -51,9 +50,8 @@ If a connected workspace MCP exposes active user selections or review comments (
 | **Software Architect** | `prd` -> `arch` -> `db` -> `plan` | Boundaries, data flow, `ADR-*` exit costs, `FIT-*` |
 | **QA Engineer** | `qa` *(reads existing docs/code)* | Risk-based tests, edge cases, automation, regression |
 | **Security Engineer** | `security` *(reads existing docs/code)* | Threat modeling, M1–M16, Anomaly Hunt, `CHAIN-*` |
-| **DevOps / SRE** | `ops` + `agents` + `security` | CI/CD, env hygiene, deploy/rollback, observability |
 
-## Canonical ID Registry *(Single-Owner Traceability Across All 10 Skills)*
+## Canonical ID Registry *(Single-Owner Traceability Across All 9 Skills)*
 
 - **`PRD.md`:** `GOAL-*`, `FEAT-*`, `REQ-*`, `BR-*`, `STATE-*`, `FLOW-*`, `SCR-*`, `NFR-*`, `FUTURE-*`, `RISK-*`
 - **`DESIGN.md`:** `DS / 01..06`, `SCR-*` *(visual spec)*, `CMP-*`, `AST-*`
@@ -62,11 +60,10 @@ If a connected workspace MCP exposes active user selections or review comments (
 - **`PLAN.md`:** `T-*`, `T-QA-*`, `T-SEC-*`
 - **`QA.md`:** `TC-*`, `BUG-*` *(severity `S0–S3`)*, `VER-QA-*`
 - **`SECURITY.md`:** `THREAT-*`, `SECREQ-*`, `VULN-*`, `CHAIN-*`, `VER-SEC-*`
-- **`OPS.md`:** `OPS-*`, `OPS-ENV-*`, `OPS-CI-*`, `OPS-RB-*`, `OPS-OBS-*`, `OPS-INC-*`, `VER-OPS-*`
 
 ## Shared Coordination Rules
 
 1. **Four Verification Statuses:** **`PASS`** (executed & passed with command/date) · **`FAIL`** (executed & failed with exact error) · **`NOT RUN`** (skipped/pending + reason) · **`BLOCKED`** (missing tool/MCP/env/credentials).
 2. **5-Step Conflict Resolution Protocol:** When documents or code disagree: (1) never overwrite silently -> (2) cite exact conflicting IDs -> (3) show impact of options -> (4) name single-owner doc -> (5) wait for user approval. *(Also summarized inside every individual skill for standalone use).*
-3. **Risk-Scaled Quality Gates:** Trivial/Hotfix (`<=3` files, no schema/auth) -> surgical diff + build/test `PASS`. Standard Feature -> Impact Map + implementation + regression test + QA `PASS`. High-Risk/Release (auth/RBAC, money, DB schema, public launch) -> full applicable chain (`prd/arch/db -> build -> Scoped QA Gate -> Scoped Security Gate -> ops`).
-4. **Zero Lost Brain-Dump & Zero Re-Interview:** Technical/stack/hosting/design preferences captured in `PRD.md` (`Technical Preferences & Downstream Handoff`) are absorbed automatically by all downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`, `ops`) without re-asking answered questions. Once promoted, the downstream doc becomes the canonical owner.
+3. **Risk-Scaled Quality Gates:** Trivial/Hotfix (`<=3` files, no schema/auth) -> surgical diff + build/test `PASS`. Standard Feature -> Impact Map + implementation + regression test + QA `PASS`. High-Risk/Release (auth/RBAC, money, DB schema, public launch) -> full applicable chain (`prd/arch/db -> build -> Scoped QA Gate -> Scoped Security Gate`).
+4. **Zero Lost Brain-Dump & Zero Re-Interview:** Technical/stack/design preferences captured in `PRD.md` (`Technical Preferences & Downstream Handoff`) are absorbed automatically by all downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`) without re-asking answered questions. Once promoted, the downstream doc becomes the canonical owner.

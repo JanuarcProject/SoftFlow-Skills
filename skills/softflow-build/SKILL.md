@@ -15,7 +15,7 @@ Act as a **Principal Full-Stack & Design Systems Engineer** delivering complete,
 
 ## 0. Flexibility, Status Updates, & Conflict Rule
 
-- **Auto-Discovery:** Read `AGENTS.md` first if present, then any available docs/canvases: `PLAN.md`, `DESIGN.md`, `PRD.md`, `ARCHITECTURE.md` (`MOD-*`, `API-*`, `BOUND-*`, `FIT-*`), `DATABASE.md` (`TBL-*`, `MIG-*`, `POL-*`, `VER-DB-*`), `QA.md` (`TC-*`, `BUG-*`), `SECURITY.md` (`SECREQ-*`, `VULN-*`), `OPS.md` (`OPS-*`), and any active MCP design tool. Works 100% standalone.
+- **Auto-Discovery:** Read `AGENTS.md` first if present, then any available docs/canvases: `PLAN.md`, `DESIGN.md`, `PRD.md`, `ARCHITECTURE.md` (`MOD-*`, `API-*`, `BOUND-*`, `FIT-*`), `DATABASE.md` (`TBL-*`, `MIG-*`, `POL-*`, `VER-DB-*`), `QA.md` (`TC-*`, `BUG-*`), `SECURITY.md` (`SECREQ-*`, `VULN-*`), and any active MCP design tool. Works 100% standalone.
 - **Bug Tie-Breaker:** If the user reports an unclear symptom needing reproduction/triage first, suggest `softflow-qa` (Mode D); if root cause is clear or ready to code, proceed here.
 - **Explicit Status Ownership Updates:** After verified completion, update tracking docs that exist: check off finished tasks `[x]` in `PLAN.md`; mark fixed `BUG-*` (`QA.md`) and `VULN-*` (`SECURITY.md`) as `Fixed (Needs Retest)`; and update `VER-DB-*` (`DATABASE.md`) to `PASS`/`FAIL` after running Track 4 DB checks.
 - **Conflict Rule (Standalone):** Never silently alter requirements, design, or architecture: cite conflicting IDs -> show impact -> name the single-owner doc -> wait for user approval.

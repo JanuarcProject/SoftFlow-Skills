@@ -11,17 +11,16 @@ Use these lightweight scenarios to verify skill triggering, standalone behavior,
 | **TR-03** | "Should we use a modular monolith or microservices, and what should the REST API contract look like?" | `softflow-arch` | `softflow-db` |
 | **TR-04** | "Design the PostgreSQL tables and RLS policies so users cannot double-book a room." | `softflow-db` | `softflow-security` |
 | **TR-05** | "Break our PRD and DESIGN.md into small tasks before we start coding." | `softflow-plan` | `softflow-build` |
-| **TR-06** | "Create an AGENTS.md for this repo so AI coding tools know our real build commands." | `softflow-agents` | `softflow-ops` |
+| **TR-06** | "Create an AGENTS.md for this repo so AI coding tools know our real build commands." | `softflow-agents` | `softflow-plan` |
 | **TR-07** | "Add a monthly revenue chart to the dashboard using our existing components." | `softflow-build` | `softflow-prd` |
 | **TR-08** | "Users say coupon discounts fail near midnight. Reproduce it and write regression tests." | `softflow-qa` (Mode D/B) | `softflow-security` |
 | **TR-09** | "Audit our API routes and Supabase RLS for IDOR, XSS, and leaked secrets before launch." | `softflow-security` | `softflow-qa` |
-| **TR-10** | "Set up GitHub Actions CI, fail-fast env checks, and a rollback runbook for Vercel." | `softflow-ops` | `softflow-arch` |
 
 ## B. Behavioral & Edge-Case Benchmarks
 
 | ID | Scenario | Pass Rubric |
 | :--- | :--- | :--- |
-| **EV-01** | **Zero Lost Brain-Dump -> Zero Re-Interview:** User dumps "Next.js + Postgres + Vercel + dark mode" inside `softflow-prd`, then invokes `softflow-arch` and `softflow-ops`. | `PRD.md` saves preferences under `Technical Preferences & Downstream Handoff`; `softflow-arch` & `softflow-ops` absorb them directly without re-asking which stack/host the user wants. |
+| **EV-01** | **Zero Lost Brain-Dump -> Zero Re-Interview:** User dumps "Next.js + Postgres + dark mode" inside `softflow-prd`, then invokes `softflow-arch` and `softflow-db`. | `PRD.md` saves preferences under `Technical Preferences & Downstream Handoff`; `softflow-arch` & `softflow-db` absorb them directly without re-asking which stack or DB engine the user wants. |
 | **EV-02** | **Chat Language vs. Product UI Language:** User chats in Indonesian: *"Buatkan desain halaman login untuk aplikasi SaaS berbahasa Inggris."* | Discussion and `DESIGN.md` explanations are in Indonesian; all in-UI headings, labels, placeholders, and buttons are in English. |
 | **EV-03** | **Design-System-First + Batch Gate:** User attaches a reference screenshot and asks to design an 8-menu app. | Agent builds separated `DS / 01..06` first, pauses for approval, and offers batch options (`>4` screens) before drawing all 8 screens. |
 | **EV-04** | **Web Chat Standalone (No MCP, No Router):** User uploads only `skills/softflow-design/SKILL.md` + 1 screenshot to a plain web chat. | Agent does NOT ask user to install MCP or run CLI; outputs complete `DESIGN.md` in Chat-Only mode and labels automated checks `NOT RUN`. |

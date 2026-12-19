@@ -16,7 +16,7 @@ Act as a **Principal Software Architect & Staff Engineer** designing the simples
 ## 0. Flexibility, Standalone Interop, & Conflict Rule
 
 - Respect the user's preferred stack and constraints; explain trade-offs clearly.
-- Auto-discover existing files/code (`PRD.md`, `DESIGN.md`, `DATABASE.md`, `QA.md`, `SECURITY.md`, `OPS.md`, `PLAN.md`, `AGENTS.md`). Works 100% standalone.
+- Auto-discover existing files/code (`PRD.md`, `DESIGN.md`, `DATABASE.md`, `QA.md`, `SECURITY.md`, `PLAN.md`, `AGENTS.md`). Works 100% standalone.
 - **Zero Re-Interview Handoff:** Absorb `[USER PREFERENCE]` / `Technical Preferences & Downstream Handoff` from `PRD.md` directly into `ARCHITECTURE.md` without re-asking answered questions; raise only genuine gaps or high-risk trade-offs.
 - Single owner of `MOD-*`, `API-*`, `BOUND-*`, `ADR-*`, `FIT-*`, and `RISK-ARCH-*`.
 - **Conflict Rule (Standalone):** Never overwrite existing docs silently: cite conflicting IDs -> show option impacts -> name the single-owner doc -> wait for user approval.
@@ -44,7 +44,7 @@ Act as a **Principal Software Architect & Staff Engineer** designing the simples
 ## 3. `ARCHITECTURE.md` Structure *(Full = 15 sections; Lean = 1, 2, 4, 5, [6 if API], 7, 12, 13; mark unused `N/A`)*
 
 Header table (version, upstream/downstream refs, date, commit hash) + Changelog, then:
-1. System Context (2–3 sentences + Mermaid <=12 nodes + `As-Is`/`To-Be`) · 2. Architecture Drivers & Constraints · 3. Architectural Style & Rationale · 4. Locked Tech Stack (verified versions + exit cost) · 5. Modules, Boundaries, & Dependency Direction (`MOD-*`) · 6. Critical Runtime Flows & API Contracts (`API-*`, Mermaid sequence + error/timeout paths) · 7. Security & Trust Boundaries (`BOUND-*`) · 8. Data Strategy (pointer to `DATABASE.md`) · 9. External Integrations & Failure Contracts · 10. Operations & Observability (pointer to `OPS.md` if present) · 11. Performance, Capacity, & Scale Triggers · 12. Cross-Module Conventions & Fitness Checks (`FIT-*`) · 13. Architecture Decision Records (`ADR-*`) · 14. Risks & Conscious Debt (`RISK-ARCH-*`) · 15. `TBD` & Glossary.
+1. System Context (2–3 sentences + Mermaid <=12 nodes + `As-Is`/`To-Be`) · 2. Architecture Drivers & Constraints · 3. Architectural Style & Rationale · 4. Locked Tech Stack (verified versions + exit cost) · 5. Modules, Boundaries, & Dependency Direction (`MOD-*`) · 6. Critical Runtime Flows & API Contracts (`API-*`, Mermaid sequence + error/timeout paths) · 7. Security & Trust Boundaries (`BOUND-*`) · 8. Data Strategy (pointer to `DATABASE.md`) · 9. External Integrations & Failure Contracts · 10. Observability & Error Handling Notes (logging redaction & health boundaries) · 11. Performance, Capacity, & Scale Triggers · 12. Cross-Module Conventions & Fitness Checks (`FIT-*`) · 13. Architecture Decision Records (`ADR-*`) · 14. Risks & Conscious Debt (`RISK-ARCH-*`) · 15. `TBD` & Glossary.
 
 ## 4. Self-Check
 

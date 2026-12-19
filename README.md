@@ -1,22 +1,22 @@
 # SoftFlow Skills
 
-> **Modular AI Software Engineering Workflow Skills:** structured, lightweight, single-file agent skills covering the software engineering lifecycle from product discovery and UI/UX design to architecture, database engineering, planning, implementation, QA testing, defensive security auditing, and DevOps/SRE.
+> **Modular AI Software Development Workflow Skills:** structured, lightweight, single-file agent skills covering the software development lifecycle from product discovery and UI/UX design to architecture, database engineering, planning, implementation, QA testing, and defensive security auditing.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills: 1 Router + 10 Capabilities](https://img.shields.io/badge/Skills-1_Router_%2B_10_Capabilities-10b981.svg)](#the-11-skills)
+[![Skills: 1 Router + 9 Capabilities](https://img.shields.io/badge/Skills-1_Router_%2B_9_Capabilities-10b981.svg)](#the-10-skills)
 [![Agents: Universal SKILL.md](https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Codex_%7C_Web_Chat-6366f1.svg)](#installation)
 
-SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, disciplined, and verifiable without forcing a heavy runtime framework or locking you into one coding agent.
+SoftFlow keeps **vibe coding and AI-assisted software development** fast, disciplined, and verifiable without forcing a heavy runtime framework or locking you into one coding agent.
 
-- **1 Lightweight Router + 10 Self-Contained Skills:** Each skill is a single concise `SKILL.md` file conforming to the open `agentskills.io` frontmatter spec, with zero subfolder bloat.
-- **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), combine 2-3, or run the full software lifecycle on greenfield or brownfield repos.
-- **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, Security Engineer, or DevOps/SRE as a flexible lens, never a hard cage.
+- **1 Lightweight Router + 9 Self-Contained Skills:** Each skill is a single concise `SKILL.md` file conforming to the open `agentskills.io` frontmatter spec, with zero subfolder bloat.
+- **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), run the confirm-first **Foundation Pack**, or combine any subset on greenfield or brownfield repos.
+- **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, or Security Engineer as a flexible lens, never a hard cage.
 - **Multi-Language Aware:** Discuss and write engineering docs in whatever language you chat in (English, Indonesian, Japanese, Spanish, Arabic, etc.), while keeping **in-app UI copy** locked to your target product language.
 - **Tool- & MCP-Agnostic:** Works with MCP design tools (FigCraft, Figma, Canva, etc.), CLI coding agents, **or plain web chats** (Gemini, ChatGPT, Claude Web) with automatic zero-MCP fallbacks.
 
 ---
 
-## The 11 Skills
+## The 10 Skills
 
 | Skill | Role in SDLC | Primary Output | Highlights |
 | :--- | :--- | :--- | :--- |
@@ -30,7 +30,6 @@ SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, discip
 | **`softflow-build`** | Production Implementation | Real Code + Tests | Mode A (`PLAN.md`), Mode B (Direct Feature/Refactor/Bugfix), Mode C (`<= 3`-file Hotfix with auto-escalation), 3-Phase Anti-Loop, explicit status updates, 5 gates |
 | **`softflow-qa`** | Quality Engineering & Testing | `QA.md` + Test Suite | 5 modes, 7 test design techniques (BVA, EP, Decision Table, State Transition, Pairwise, Error Guessing, Risk-Based), `S0-S3` bug severity, `SCOPED QA GATE PASSED` |
 | **`softflow-security`** | Defensive AppSec Auditing | `SECURITY.md` | Shift-Left `THREAT-*`/`SECREQ-*`, M1-M16 checks, Anomaly Hunt, `CHAIN-*`, severity rubric, 3-Gate Triage, Mode E Diff-Only Retest + failure escalation, `SCOPED AUDIT GATE PASSED` |
-| **`softflow-ops`** | DevOps, CI/CD, & Reliability | `OPS.md` + CI/Deploy | CI/CD hygiene, env parity (zero leaked secrets), rehearsed rollback + release tags, `/health` & structured logs, incident runbooks, read-only prod by default |
 
 ---
 
@@ -47,7 +46,6 @@ Tell the router (`softflow`) which role you want, or just describe your task dir
 | **Software Architect** | `prd` -> `arch` -> `db` -> `plan` | Boundaries, data flow, `ADR-*` exit costs, `FIT-*` |
 | **QA Engineer** | `qa` *(reads existing docs/code)* | Risk-based `TC-*`, edge cases, automation, regression |
 | **Security Engineer** | `security` *(reads existing docs/code)* | Threat modeling, M1-M16, Anomaly Hunt, `CHAIN-*` |
-| **DevOps / SRE** | `ops` + `agents` + `security` | CI/CD, env hygiene, deploy/rollback, observability |
 
 ---
 
@@ -64,12 +62,12 @@ Tell the router (`softflow`) which role you want, or just describe your task dir
 5. **Context-Based Rules (Not Dogma):**
    Rules adapt to context: monospace and technical labels are avoided as decoration in consumer/business UIs, but allowed naturally in developer tools, terminals, API consoles, or existing design systems.
 6. **Zero Lost Brain-Dump & Zero Re-Interview Handoff:**
-   Dump all your ideas, tech stack preferences, hosting, DB hints, and constraints once in `PRD.md` (`Technical Preferences & Downstream Handoff`). Downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`, `ops`) absorb and sync those decisions directly without asking you the same questions twice.
+   Dump all your ideas, tech stack preferences, DB hints, and constraints once in `PRD.md` (`Technical Preferences & Downstream Handoff`). Downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`) absorb and sync those decisions directly without asking you the same questions twice.
 7. **Optional Foundation Pack Fast-Track (Confirm-First):**
    Instead of invoking 5 planning skills one by one on a new project, ask `/softflow` for a **Foundation Pack**: review one unified summary, confirm once, and generate synced `PRD.md -> ARCHITECTURE.md -> DATABASE.md -> SECURITY.md (Shift-Left) -> PLAN.md` while keeping `softflow-design` interactive and separate.
 
 ### Scope & Boundaries
-SoftFlow intentionally stays at **1 router + 10 core skills** to avoid context bloat. General bug investigation lives in `softflow-qa` (Mode D), patching & refactoring in `softflow-build` (Modes B/C), DB query tuning in `softflow-db` (Mode D), and web/API performance testing in `softflow-qa` (Mode C).
+SoftFlow intentionally stays focused on **software development** (**1 router + 9 core skills**) to keep context light. General bug investigation lives in `softflow-qa` (Mode D), patching & refactoring in `softflow-build` (Modes B/C), DB query tuning in `softflow-db` (Mode D), and web/API performance testing in `softflow-qa` (Mode C). Deployment, hosting, and cloud operations are intentionally left to each developer's own platform workflow and AI setup.
 
 ---
 
@@ -134,7 +132,7 @@ run existing automated tests, and write the report into QA.md.
 2. Run `/softflow-build` -> fixes `VULN-*` (marks `Fixed (Needs Retest)`) + adds regression tests.
 3. Run `/softflow-security` (Mode E Diff-Only Retest) -> verifies patches and stops at `SCOPED AUDIT GATE PASSED` (or escalates cleanly if a patch fails).
 
-All 12 starter prompts are in [`prompts/en/`](prompts/en/), and validation/trigger test scenarios are in [`evals/scenarios.md`](evals/scenarios.md).
+All 11 starter prompts are in [`prompts/en/`](prompts/en/), and validation/trigger test scenarios are in [`evals/scenarios.md`](evals/scenarios.md).
 
 ---
 
@@ -161,8 +159,7 @@ SoftFlow-Skills/
 │       ├── 07-agents-contract.txt
 │       ├── 08-build-feature.txt
 │       ├── 09-qa-testing.txt
-│       ├── 10-security-audit-retest.txt
-│       └── 11-ops-cicd-deploy.txt
+│       └── 10-security-audit-retest.txt
 ├── scripts/
 │   └── validate.mjs
 ├── skills/
@@ -175,8 +172,7 @@ SoftFlow-Skills/
 │   ├── softflow-agents/SKILL.md
 │   ├── softflow-build/SKILL.md
 │   ├── softflow-qa/SKILL.md
-│   ├── softflow-security/SKILL.md
-│   └── softflow-ops/SKILL.md
+│   └── softflow-security/SKILL.md
 ├── LICENSE
 ├── NOTICE.md
 └── README.md
@@ -198,7 +194,7 @@ It checks YAML frontmatter syntax, allowed `agentskills.io` keys, `description` 
 
 - **Do I need to install MCP servers to use `softflow-design`?**
   No. If an MCP design tool (FigCraft, Figma, Canva, etc.) is active, `softflow-design` checks its live schema and uses it automatically. If not (such as in Gemini, ChatGPT, or Claude web chats), it switches seamlessly to Chat-Only mode and still delivers a complete `DESIGN.md` + `AST-*` asset specs.
-- **Do I have to use all 10 skills in order?**
+- **Do I have to use all 9 skills in order?**
   No. Start anywhere. Every skill inspects only the files that actually exist in your repo and never blocks you over missing optional docs.
 - **My repo has no test runner yet. Will `softflow-qa` or `softflow-build` fail?**
   No. They auto-detect your stack, run lightweight native checks when possible (e.g., `node --test`, `tsc`, `go test`), ask before installing new devDependencies, and honestly label missing suites `NOT RUN` or `BLOCKED`.
