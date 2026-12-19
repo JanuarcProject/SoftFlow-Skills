@@ -4,7 +4,7 @@ description: >-
   Turn raw product ideas or undocumented repos into a clear, testable PRD.md with measurable acceptance criteria and technical handoff notes. Use when the user wants to write a PRD, define project scope, plan features, clarify requirements, or reverse-engineer specs from existing code.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # SoftFlow PRD — Product Discovery & Requirements Engineering
@@ -66,4 +66,4 @@ Header table (version, track, profile, target UI language, status, date) + Chang
 - [ ] Track & profile match the actual build; target UI language stated when UI exists.
 - [ ] Zero lost brain-dump: all stated tech stack, design, DB, QA, security, or ops preferences preserved under `Technical Preferences & Downstream Handoff`.
 - [ ] Every `P0`/`P1` `REQ-*` has testable positive + negative criteria; zero dummy features.
-- [ ] Single `PRD.md`, updated version & changelog, stable IDs preserved; suggest optional next step (`softflow-design`, `softflow-arch`, `softflow-db`, `softflow-plan`, or `softflow-build`).
+- [ ] Single `PRD.md`, updated version & changelog, stable IDs preserved; suggest optional next step (`softflow-design` for interactive UI, `Foundation Pack` to cascade `arch/db/security/plan` after confirmation, or any single downstream skill).

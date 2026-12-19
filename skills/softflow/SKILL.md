@@ -4,14 +4,24 @@ description: >-
   Route software engineering tasks across 10 modular workflow skills with optional role profiles, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of a software project.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # SoftFlow — Modular Software Engineering Workflow Router
 
 1. **Language Separation:** Discuss and write engineering docs (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`, `OPS.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
-2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 10 skills at once. If unclear, ask in one concise sentence listing the options. *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
-3. **Any Order, Any Count:** Users can invoke 1 skill standalone or combine several in any order. Every skill reads only files/canvases that actually exist.
+2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 10 skills at once. If unclear, ask in one concise sentence listing the options. *(Exception: **Foundation Pack Mode** below loads core planning skills sequentially **only after** explicit user confirmation).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
+3. **Any Order, Any Count:** Users can invoke 1 skill standalone, run the **Foundation Pack** for fast greenfield/major-feature kickoff, or combine any subset in any order. Every skill reads only files/canvases that actually exist.
+
+## Optional Fast-Track: Foundation Pack Mode *(Mandatory User Confirmation)*
+
+When a user dumps a full project idea + tech preferences and wants to avoid invoking 5 planning skills manually one by one:
+1. **Discovery & Unified Summary First (Never Auto-Dump Silently):** Recap the proposed **PRD scope**, **Architecture/Tech Stack**, **Core DB Entities**, **Key Security Threats**, and **High-Level Plan** in one concise summary.
+2. **Mandatory Confirmation Gate:** Ask explicitly: *"Confirm to generate the synced Foundation Pack (`PRD.md` -> `ARCHITECTURE.md` -> `DATABASE.md` -> `SECURITY.md` Shift-Left -> `PLAN.md`), adjust anything first, or write `PRD.md` only?"*
+3. **Sequential Synced Execution:** Only after explicit approval (`"go"` / `"gas"` / `"go default"`), generate each applicable doc in order (skipping inapplicable ones, e.g., skip `DATABASE.md` for static frontend-only builds) with linked canonical IDs. **Keep `softflow-design` separate** so UI design stays interactive and visual.
+
+## Workspace MCP Selection Awareness *(Optional)*
+If a connected workspace MCP exposes active user selections or review comments (e.g., `sf_get_selection` / `sf_get_pending_reviews` from SoftFlow Studio), read them first so revisions target the exact lines, canonical IDs, or design nodes the user sliced.
 
 ## Capability Map *(Read ONLY the Matching Skill)*
 

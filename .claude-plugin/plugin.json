@@ -1,6 +1,6 @@
 {
   "name": "softflow-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Modular AI Software Engineering Workflow Skills (1 lightweight router + 10 single-file capability skills with Operating Profiles, PASS/FAIL/NOT RUN/BLOCKED verification, conflict resolution, and risk-scaled quality gates).",
   "author": {
     "name": "JanuarcProject",

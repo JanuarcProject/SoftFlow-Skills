@@ -20,7 +20,7 @@ SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, discip
 
 | Skill | Role in SDLC | Primary Output | Highlights |
 | :--- | :--- | :--- | :--- |
-| **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill | 8 Operating Profiles, full Canonical ID Registry, `PASS/FAIL/NOT RUN/BLOCKED`, 5-Step Conflict Resolution, Risk-Scaled Gates |
+| **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill *(or Foundation Pack)* | 8 Operating Profiles, optional **Foundation Pack** (confirm-first cascade), full Canonical ID Registry, `PASS/FAIL/NOT RUN/BLOCKED`, 5-Step Conflict Resolution, Risk-Scaled Gates |
 | **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech tracks (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full`, QA-testable Positive+Negative AC, Zero Lost Brain-Dump handoff |
 | **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), 4-level reference copy + `AST-*`, batch approval for `>4` screens, live-schema MCP + native prototype wiring + Chat-Only fallback |
 | **`softflow-arch`** | System Architecture & API Contracts | `ARCHITECTURE.md` | `MOD-*`, `API-*` (included in Lean when endpoints exist), `BOUND-*`, `ADR-*` with exit costs, `FIT-*` fitness checks |
@@ -65,6 +65,8 @@ Tell the router (`softflow`) which role you want, or just describe your task dir
    Rules adapt to context: monospace and technical labels are avoided as decoration in consumer/business UIs, but allowed naturally in developer tools, terminals, API consoles, or existing design systems.
 6. **Zero Lost Brain-Dump & Zero Re-Interview Handoff:**
    Dump all your ideas, tech stack preferences, hosting, DB hints, and constraints once in `PRD.md` (`Technical Preferences & Downstream Handoff`). Downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`, `ops`) absorb and sync those decisions directly without asking you the same questions twice.
+7. **Optional Foundation Pack Fast-Track (Confirm-First):**
+   Instead of invoking 5 planning skills one by one on a new project, ask `/softflow` for a **Foundation Pack**: review one unified summary, confirm once, and generate synced `PRD.md -> ARCHITECTURE.md -> DATABASE.md -> SECURITY.md (Shift-Left) -> PLAN.md` while keeping `softflow-design` interactive and separate.
 
 ### Scope & Boundaries
 SoftFlow intentionally stays at **1 router + 10 core skills** to avoid context bloat. General bug investigation lives in `softflow-qa` (Mode D), patching & refactoring in `softflow-build` (Modes B/C), DB query tuning in `softflow-db` (Mode D), and web/API performance testing in `softflow-qa` (Mode C).
