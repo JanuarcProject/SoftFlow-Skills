@@ -1,0 +1,8 @@
+Use /softflow.
+
+Operating Profile (optional): [Product Engineer / Full-Stack Engineer / Frontend Engineer / Backend Engineer / Software Architect / QA Engineer / Security Engineer / DevOps]
+Project context: [New project / Existing repository]
+What I want to do right now:
+[Describe your idea, feature, bug, or goal in your own words]
+
+Detect the right single skill for this step and guide me concisely.

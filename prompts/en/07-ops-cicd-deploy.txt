@@ -1,0 +1,6 @@
+Use /softflow-ops.
+
+Mode: [A. CI/CD & Deploy Setup / B. Pre-Release Ops Audit / C. Observability & Reliability / D. Incident & Rollback Runbook]
+Hosting / CI stack: [Auto-detect from repo, or specify e.g. GitHub Actions + Vercel / Cloudflare / Docker]
+
+Keep production read-only, print zero real secret values, document rehearsed rollback steps, and write OPS.md with honest PASS/FAIL/NOT RUN/BLOCKED verification statuses.

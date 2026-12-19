@@ -1,0 +1,7 @@
+Use /softflow-design.
+
+Mode: Copy / adapt from attached reference image(s).
+Fidelity level: [L1 Exact Replica / L2 Same System + New Content / L3 Selective Adaptation / L4 Reference Blend]
+Content source: [PRD.md / describe product & screens here]
+
+Extract exact tokens, layout structure, and AST-* visual assets into DESIGN.md (and active MCP design canvas if available, or Chat-Only mode if no MCP is connected). Zero technical leaks in UI copy.

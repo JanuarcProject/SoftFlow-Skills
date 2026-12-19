@@ -1,0 +1,7 @@
+Use /softflow-security.
+
+Mode: [A. Shift-Left Threat Model / B. Full Pre-Release Audit / C. Focused Feature Audit]
+Owned target scope: [This local repository + local/staging URL if applicable]
+Exclusions: [Production systems, third-party services]
+
+Run Anomaly Hunt, relevant M1-M16 checks, and Attack Chaining. Group sibling flaws under root-cause VULN-* IDs, validate via 3-Gate Triage, report findings in SECURITY.md first without silently editing code.
