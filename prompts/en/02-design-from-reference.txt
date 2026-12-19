@@ -1,7 +1,9 @@
 Use /softflow-design.
 
 Mode: Copy / adapt from attached reference image(s).
-Fidelity level: [L1 Exact Replica / L2 Same System + New Content / L3 Selective Adaptation / L4 Reference Blend]
-Content source: [PRD.md / describe product & screens here]
+Fidelity level: [1:1 Replica / Same Concept, Adapted / Style Lock, New Content / Hybrid / Remix]
+Content source: [PRD.md / describe product, menus, and screens here]
 
-Extract exact tokens, layout structure, and AST-* visual assets into DESIGN.md (and active MCP design canvas if available, or Chat-Only mode if no MCP is connected). Zero technical leaks in UI copy.
+Step 1: Dissect the reference(s) and full menu/screen inventory (SCR-*) first, then build the Master Design System separated by context (DS / 01..06) + AST-* asset list and wait for my approval before drawing screens.
+Step 2: If there are >4 screens, ask whether to generate in batches, all at once, or selected priority menus first.
+Step 3: Keep the Navigation Shell 100% consistent across pages, wire clean native prototype links (without cross-theme spaghetti), and output DESIGN.md (or Chat-Only fallback if no MCP is connected). Zero technical leaks in UI copy.

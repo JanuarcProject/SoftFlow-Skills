@@ -22,7 +22,7 @@ SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, discip
 | :--- | :--- | :--- | :--- |
 | **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill | Operating Profiles, 4 verification statuses (`PASS/FAIL/NOT RUN/BLOCKED`), 5-Step Conflict Resolution, Risk-Scaled Quality Gates |
 | **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech scopes (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full` depth, QA-testable Positive+Negative AC |
-| **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | 4-level reference fidelity + 8-dim `AST-*` asset protocol, MCP Capability Matrix + automatic Chat-Only fallback, conditional monospace, anti-slop & anti-sterile |
+| **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), 4-level reference copy + `AST-*`, batch approval for `>4` screens, native prototype wiring (FigCraft/Figma) + anti-spaghetti rules, Chat-Only fallback |
 | **`softflow-arch`** | System Architecture & API Contracts | `ARCHITECTURE.md` | `MOD-*`, `API-*`, `BOUND-*`, `ADR-*` with exit costs, `FIT-*` fitness checks, zero premature microservices |
 | **`softflow-db`** | Database Engineering & Integrity | `DATABASE.md` | `TBL-*`, anti-race SQL constraints, RLS `POL-*`, `Q-*` + `EXPLAIN ANALYZE`, expand-and-contract `MIG-*` |
 | **`softflow-plan`** | Atomic Implementation Planning | `PLAN.md` | Atomic `<= 5`-file tasks (`[ ] -> [x]`), resume-safe, adapts cleanly to UI or Backend-Only repos |
