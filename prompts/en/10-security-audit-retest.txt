@@ -1,0 +1,8 @@
+Follow the attached softflow-security SKILL.md (or invoke /softflow-security in a CLI agent).
+
+Mode: [A. Shift-Left Threat Model / B. Full Pre-Release Audit / C. Focused Feature Audit / E. Locked Diff-Only Retest]
+Owned target scope: [This local repository + local/staging URL if applicable]
+Exclusions: [Production systems, third-party services]
+
+For Modes A-C: run Anomaly Hunt, relevant M1-M16 checks, Attack Chaining, and 3-Gate Triage; report findings in SECURITY.md first without silently editing code.
+For Mode E: re-verify Fixed (Needs Retest) VULN-* items and only the patch's git diff + callers, then output the 4-line SCOPED AUDIT GATE PASSED summary (or escalate cleanly if a patch fails).

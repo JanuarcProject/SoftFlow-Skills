@@ -1,8 +1,9 @@
-Use /softflow.
+Follow the attached softflow SKILL.md (or invoke /softflow in a CLI agent).
 
 Operating Profile (optional): [Product Engineer / Full-Stack Engineer / Frontend Engineer / Backend Engineer / Software Architect / QA Engineer / Security Engineer / DevOps]
 Project context: [New project / Existing repository]
+Target UI language (if building UI): [e.g., English / Indonesian]
 What I want to do right now:
 [Describe your idea, feature, bug, or goal in your own words]
 
-Detect the right single skill for this step and guide me concisely.
+Select the single best SoftFlow skill for this step and guide me concisely.

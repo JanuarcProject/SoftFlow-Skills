@@ -1,0 +1,6 @@
+Follow the attached softflow-agents SKILL.md (or invoke /softflow-agents in a CLI agent).
+
+Mode: [A. Bootstrap / B. Existing Repo / C. Drift Sync / D. Layered Monorepo / E. CLAUDE.md Adapter]
+Profile: [Lean (~60-80 lines) / Full (~120-150 lines)]
+
+Inspect the repo read-only, verify real manifest commands (PASS/FAIL/NOT RUN/BLOCKED), run the mandatory pre-save sensitivity self-audit (zero secrets, zero privileged account names, zero unpatched weakness hints), and confirm before writing AGENTS.md.

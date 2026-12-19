@@ -1,0 +1,7 @@
+Follow the attached softflow-build SKILL.md (or invoke /softflow-build in a CLI agent).
+
+Task: [Describe the feature, refactor, or known bugfix — or say "Continue from PLAN.md"]
+Target UI language (if changing UI): [e.g., Match existing app / English / Indonesian]
+Constraints: [Any files, design rules, or edge cases to watch]
+
+Follow the 3-Phase Anti-Loop Protocol: show the 4-Line Impact Map before editing, apply surgical changes + sibling sweep, update tracking statuses ([x] / Fixed / VER-DB-*), and verify all applicable gates honestly with PASS/FAIL/NOT RUN/BLOCKED.

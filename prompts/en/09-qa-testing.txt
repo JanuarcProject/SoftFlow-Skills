@@ -1,0 +1,7 @@
+Follow the attached softflow-qa SKILL.md (or invoke /softflow-qa in a CLI agent).
+
+Mode: [A. Test Plan & Cases / B. Automation & Execution / C. Exploratory & Non-Functional / D. Bug Investigation / E. Diff-Only Regression]
+Target scope: [Feature, module, PR, or release flow to test]
+Environment: [Local / Staging URL]
+
+Apply risk-based test design techniques (BVA, EP, Decision Table, State Transition, Error Guessing), auto-detect the repo's existing test runner, log defects using S0-S3 severity in QA.md with PASS/FAIL/NOT RUN/BLOCKED statuses, and finish with the 4-line Scoped QA Gate summary.

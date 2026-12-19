@@ -1,0 +1,7 @@
+Follow the attached softflow-arch SKILL.md (or invoke /softflow-arch in a CLI agent).
+
+Mode: [A. Greenfield / B. Brownfield As-Is / C. Evolution / D. Audit]
+Profile: [Lean / Full]
+Context: [Point to PRD.md or describe stack preferences, integrations, and constraints]
+
+Absorb any [USER PREFERENCE] handoff notes from PRD.md without re-asking answered questions, show the 5-Point Confirmation Summary first, and produce ARCHITECTURE.md with MOD-*, API-*, BOUND-*, ADR-*, and runnable FIT-* checks.

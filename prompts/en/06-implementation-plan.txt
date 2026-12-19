@@ -1,0 +1,6 @@
+Follow the attached softflow-plan SKILL.md (or invoke /softflow-plan in a CLI agent).
+
+Context: [New project from upstream docs / Delta feature addition on existing repo]
+Target scope: [Describe what should be planned, or "Read PRD.md / DESIGN.md / ARCHITECTURE.md / DATABASE.md"]
+
+Show the 4-Point Confirmation Summary first, then write a resume-safe PLAN.md with atomic <=5-file tasks, concrete verification criteria, and preserved [x] checkmarks. Do not write application code yet.

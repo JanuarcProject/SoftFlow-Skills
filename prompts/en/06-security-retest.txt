@@ -1,4 +1,0 @@
-Use /softflow-security (Mode E — Locked Diff-Only Retest).
-
-Scope: Re-verify the fixed VULN-* items in SECURITY.md, their regression tests, and only the patch's git diff + direct callers.
-Once 0 Critical/High and 0 high-impact CHAIN-* remain open in scope and planned checks are PASS, output the 4-line SCOPED AUDIT GATE PASSED summary and stop.

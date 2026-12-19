@@ -1,6 +1,6 @@
-Use /softflow-design.
+Follow the attached softflow-design SKILL.md (or invoke /softflow-design in a CLI agent).
 
-Mode: Extend existing project design system.
+Mode: Extend or revise an existing project's design system.
 Screen / feature to design: [Describe the new page, modal, or component]
 
 Audit the existing codebase/DESIGN.md first and preserve 100% of its palette, typography, radii, shell, and component styling. Do not reset it to a generic gray wireframe.

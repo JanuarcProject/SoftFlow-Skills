@@ -1,7 +1,0 @@
-Use /softflow-qa.
-
-Mode: [A. Test Plan & Cases / B. Automation & Execution / C. Exploratory & Non-Functional / D. Bug Investigation / E. Diff-Only Regression]
-Target scope: [Feature, module, PR, or release flow to test]
-Environment: [Local / Staging URL]
-
-Apply risk-based test design techniques (BVA, EP, Decision Table, State Transition, Error Guessing), use the repo's existing test runner, record results in QA.md using PASS/FAIL/NOT RUN/BLOCKED, and finish with the 4-line Scoped QA Gate summary.

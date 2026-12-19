@@ -1,0 +1,6 @@
+Follow the attached softflow-db SKILL.md (or invoke /softflow-db in a CLI agent).
+
+Mode: [A. Greenfield / B. Brownfield / C. Evolution / D. Audit / Performance]
+Engine: [PostgreSQL / Supabase / MySQL / SQLite / MongoDB / Auto-detect from repo or PRD.md]
+
+Inspect existing schema/migrations or PRD.md/ARCHITECTURE.md first, present the 5-Point Confirmation Summary, and produce DATABASE.md with DDL (TBL-*), anti-race constraints, access policies (POL-*), query-backed indexes (Q-*), safe migrations (MIG-*), and honest VER-DB-* statuses.

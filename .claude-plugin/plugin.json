@@ -1,21 +1,24 @@
 {
   "name": "softflow-skills",
-  "version": "1.0.0",
-  "description": "Modular AI Software Engineering Workflow Skills (1 lightweight router + 10 single-file capability skills with Operating Profiles, PASS/FAIL/NOT RUN/BLOCKED verification, 5-Step Conflict Resolution, and Risk-Scaled Quality Gates).",
-  "author": "JanuarcProject",
+  "version": "1.1.0",
+  "description": "Modular AI Software Engineering Workflow Skills (1 lightweight router + 10 single-file capability skills with Operating Profiles, PASS/FAIL/NOT RUN/BLOCKED verification, conflict resolution, and risk-scaled quality gates).",
+  "author": {
+    "name": "JanuarcProject",
+    "url": "https://github.com/JanuarcProject"
+  },
   "license": "MIT",
   "repository": "https://github.com/JanuarcProject/SoftFlow-Skills",
   "skills": [
-    "skills/softflow/SKILL.md",
-    "skills/softflow-prd/SKILL.md",
-    "skills/softflow-design/SKILL.md",
-    "skills/softflow-arch/SKILL.md",
-    "skills/softflow-db/SKILL.md",
-    "skills/softflow-plan/SKILL.md",
-    "skills/softflow-agents/SKILL.md",
-    "skills/softflow-build/SKILL.md",
-    "skills/softflow-qa/SKILL.md",
-    "skills/softflow-security/SKILL.md",
-    "skills/softflow-ops/SKILL.md"
+    "./skills/softflow",
+    "./skills/softflow-prd",
+    "./skills/softflow-design",
+    "./skills/softflow-arch",
+    "./skills/softflow-db",
+    "./skills/softflow-plan",
+    "./skills/softflow-agents",
+    "./skills/softflow-build",
+    "./skills/softflow-qa",
+    "./skills/softflow-security",
+    "./skills/softflow-ops"
   ]
 }

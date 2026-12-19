@@ -1,6 +1,0 @@
-Use /softflow-build.
-
-Task: [Describe the feature, update, refactor, or bugfix — or say "Continue from PLAN.md"]
-Constraints: [Any files, design rules, or edge cases to watch]
-
-Follow the 3-Phase Anti-Loop Protocol: show the 4-Line Impact Map before editing, apply surgical changes + sibling sweep, and verify all applicable gates with honest PASS/FAIL/NOT RUN/BLOCKED results.

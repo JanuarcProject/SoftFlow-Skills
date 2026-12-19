@@ -1,68 +1,62 @@
 ---
 name: softflow
-version: 1.0
-language: auto
-description: Modular AI Software Engineering workflow router (1 router + 10 capability skills) with Operating Profiles (Product, Full-Stack, Frontend, Backend, Architect, QA, Security, DevOps/SRE), 5-Step Conflict Resolution, 4 standard verification statuses (PASS/FAIL/NOT RUN/BLOCKED), and Risk-Scaled Quality Gates. Use 1, 2, 3, or all 10 skills in any order. Always responds and writes deliverables in the user's language.
+description: >-
+  Route software engineering tasks across 10 modular workflow skills with optional role profiles, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of a software project.
+license: MIT
+metadata:
+  version: "1.1"
 ---
 
 # SoftFlow — Modular Software Engineering Workflow Router
 
-1. **Auto-Match Language:** Always discuss, answer, and write all deliverables (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`, `OPS.md`, UI copy) in the exact language the user writes in.
-2. **Lazy Load (Save Tokens):** Detect what the user needs (or which Operating Profile they pick) and read **ONLY** the single matching `SKILL.md` below. Never load all 10 skills at once. If unclear, ask in one concise sentence listing the menu.
-3. **Any Order, Any Count:** Users can run 1 skill standalone or combine several in any order. Every skill reads only files/canvases that actually exist and links via stable canonical IDs (`GOAL-*`, `FEAT-*`, `REQ-*`, `BR-*`, `STATE-*`, `SCR-*`, `CMP-*`, `AST-*`, `MOD-*`, `BOUND-*`, `ADR-*`, `FIT-*`, `TBL-*`, `POL-*`, `Q-*`, `MIG-*`, `TC-*`, `BUG-*`, `THREAT-*`, `SECREQ-*`, `VULN-*`, `CHAIN-*`, `OPS-*`).
+1. **Language Separation:** Discuss and write engineering docs (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`, `OPS.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
+2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 10 skills at once. If unclear, ask in one concise sentence listing the options. *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
+3. **Any Order, Any Count:** Users can invoke 1 skill standalone or combine several in any order. Every skill reads only files/canvases that actually exist.
 
 ## Capability Map *(Read ONLY the Matching Skill)*
 
-| User Intent / SDLC Capability | Read ONLY This File | Primary Artifact |
+| User Intent / Task | Target Skill | Primary Artifact |
 | :--- | :--- | :--- |
-| Product discovery, problem validation, & requirements engineering | `../softflow-prd/SKILL.md` | `PRD.md` |
-| UI/UX design, reference copy + `AST-*` assets, or redesign (MCP optional) | `../softflow-design/SKILL.md` | `DESIGN.md` + Canvas |
-| System architecture, tech stack, API contracts, `MOD-*`, `ADR-*`, `FIT-*` | `../softflow-arch/SKILL.md` | `ARCHITECTURE.md` |
-| Database schema, anti-race constraints, RLS `POL-*`, `EXPLAIN`, `MIG-*` | `../softflow-db/SKILL.md` | `DATABASE.md` |
-| Atomic implementation roadmap (`<=5` files/task, `[ ] -> [x]`) | `../softflow-plan/SKILL.md` | `PLAN.md` |
-| Persistent repo memory, verified commands, & sensitivity self-audit | `../softflow-agents/SKILL.md` | `AGENTS.md` |
-| Production coding, feature additions, refactoring, & bugfixes (FE/BE/Full-Stack) | `../softflow-build/SKILL.md` | Real Code + Tests |
-| QA engineering: test strategy, 7 test design techniques, automation, & regression | `../softflow-qa/SKILL.md` | `QA.md` + Test Suite |
-| Defensive AppSec: threat model, M1–M16 audit, Anomaly Hunt, & diff-only retest | `../softflow-security/SKILL.md` | `SECURITY.md` |
-| DevOps & reliability: CI/CD, deploy/rollback, observability, & incident runbook | `../softflow-ops/SKILL.md` | `OPS.md` + CI/Deploy |
+| Clarify idea, scope, requirements, acceptance criteria | `../softflow-prd/SKILL.md` | `PRD.md` |
+| Design UI/UX, copy a reference screenshot, redesign screens | `../softflow-design/SKILL.md` | `DESIGN.md` + Canvas |
+| Choose tech stack, system boundaries, API contracts, ADRs | `../softflow-arch/SKILL.md` | `ARCHITECTURE.md` |
+| Design database tables, constraints, RLS, indexes, migrations | `../softflow-db/SKILL.md` | `DATABASE.md` |
+| Break work into an ordered implementation checklist | `../softflow-plan/SKILL.md` | `PLAN.md` |
+| Create or sync persistent repo instructions for AI agents | `../softflow-agents/SKILL.md` | `AGENTS.md` |
+| Write code, add features, refactor, or fix a known bug | `../softflow-build/SKILL.md` | Code + Tests |
+| Plan/write/run tests, investigate an unknown bug, check regressions | `../softflow-qa/SKILL.md` | `QA.md` + Tests |
+| Threat model, security audit, vulnerability triage, patch retest | `../softflow-security/SKILL.md` | `SECURITY.md` |
+| Set up CI/CD, deploy/rollback, env hygiene, healthchecks, runbooks | `../softflow-ops/SKILL.md` | `OPS.md` + CI/Deploy |
+
+**Bug Routing Tie-Breaker:** Need reproduction steps, root-cause triage, or a bug report first -> `softflow-qa` (Mode D). Root cause is clear and ready to patch code -> `softflow-build` (Mode B/C).
 
 ## Operating Profiles *(Optional Role Lens — Never a Hard Cage)*
 
-If the user asks to work as a specific role, prioritize the matching skills on demand (still lazy-load **one** skill per active step; users can cross into any other skill anytime):
-
-| Operating Profile | Primary Capability Sequence | Default Focus |
+| Operating Profile | Typical Sequence (Lazy-Loaded 1 at a Time) | Default Focus |
 | :--- | :--- | :--- |
 | **Product Engineer** | `prd` -> `design` -> `arch` -> `build` -> `qa` | User value end-to-end, fast verified shipping |
 | **Full-Stack Engineer** | `plan` -> `build` -> `qa` -> `security` | Cohesive FE/BE/DB delivery, surgical diffs |
 | **Frontend Engineer** | `design` -> `build` -> `qa` | Design Bible fidelity, a11y, responsive `1440->320px` |
 | **Backend / API Engineer** | `arch` -> `db` -> `build` -> `qa` -> `security` | API contracts, DB integrity, auth/RLS, idempotency |
-| **Software Architect** | `prd` -> `arch` -> `db` -> `plan` | `MOD-*`, `BOUND-*`, `ADR-*` exit costs, `FIT-*` |
-| **QA Engineer** | `qa` *(reads `PRD.md`, `DESIGN.md`, `PLAN.md`)* | Risk-based test cases, edge cases, regression, `QA.md` |
-| **Security Engineer** | `security` *(reads `ARCHITECTURE.md`, `DATABASE.md`, code)* | Threat model, M1–M16, Anomaly Hunt, `CHAIN-*` |
-| **DevOps / SRE** | `ops` + `agents` + `security` | CI/CD, env hygiene, deploy/rollback, monitoring |
+| **Software Architect** | `prd` -> `arch` -> `db` -> `plan` | Boundaries, data flow, `ADR-*` exit costs, `FIT-*` |
+| **QA Engineer** | `qa` *(reads existing docs/code)* | Risk-based tests, edge cases, automation, regression |
+| **Security Engineer** | `security` *(reads existing docs/code)* | Threat modeling, M1–M16, Anomaly Hunt, `CHAIN-*` |
+| **DevOps / SRE** | `ops` + `agents` + `security` | CI/CD, env hygiene, deploy/rollback, observability |
 
-## Shared Coordination Rules *(Apply Across All 10 Skills)*
+## Canonical ID Registry *(Single-Owner Traceability Across All 10 Skills)*
 
-### 1. Four Standard Verification Statuses *(Never Confuse Missing Tools With Failure or Safety)*
-- **`PASS`:** Actually executed with real passing evidence (include command/tool + date).
-- **`FAIL`:** Actually executed and failed (include exact error/symptom; do not hide or soften).
-- **`NOT RUN`:** Intentionally skipped or not executed yet + concise reason.
-- **`BLOCKED`:** Could not execute due to missing tool, MCP, credentials, or environment limits.
+- **`PRD.md`:** `GOAL-*`, `FEAT-*`, `REQ-*`, `BR-*`, `STATE-*`, `FLOW-*`, `SCR-*`, `NFR-*`, `FUTURE-*`, `RISK-*`
+- **`DESIGN.md`:** `DS / 01..06`, `SCR-*` *(visual spec)*, `CMP-*`, `AST-*`
+- **`ARCHITECTURE.md`:** `MOD-*`, `API-*`, `BOUND-*`, `ADR-*`, `FIT-*`, `RISK-ARCH-*`
+- **`DATABASE.md`:** `TBL-*`, `POL-*`, `Q-*`, `MIG-*`, `VER-DB-*`
+- **`PLAN.md`:** `T-*`, `T-QA-*`, `T-SEC-*`
+- **`QA.md`:** `TC-*`, `BUG-*` *(severity `S0–S3`)*, `VER-QA-*`
+- **`SECURITY.md`:** `THREAT-*`, `SECREQ-*`, `VULN-*`, `CHAIN-*`, `VER-SEC-*`
+- **`OPS.md`:** `OPS-*`, `OPS-ENV-*`, `OPS-CI-*`, `OPS-RB-*`, `OPS-OBS-*`, `OPS-INC-*`, `VER-OPS-*`
 
-### 2. 5-Step Conflict Resolution Protocol
-When two documents or code disagree (e.g., `PRD.md` vs. `ARCHITECTURE.md` vs. `DATABASE.md` vs. `PLAN.md`):
-1. **Never overwrite any document automatically.**
-2. **Identify the exact conflicting IDs** (e.g., `REQ-003` vs. `ADR-002` vs. `POL-04`).
-3. **Show the concrete impact** of option A vs. option B.
-4. **Name the single-owner document(s)** that must be updated.
-5. **Wait for user approval** before changing a prior decision.
+## Shared Coordination Rules
 
-### 3. Risk-Scaled Quality Gates *(Pragmatic, Not Bureaucratic)*
-Match gate rigor to change risk—never force a 1-line typo fix through 7 gates:
-- **Trivial / Hotfix (`<=3` files, no schema/auth change):** Surgical diff + `typecheck/lint/test` (`PASS`).
-- **Standard Feature / Update:** Pre-Flight Impact Map -> Implementation + Regression Test -> QA check (`PASS`).
-- **High-Risk / Release (new product, auth/RBAC, money, DB schema, public launch):** Product/Requirements -> Architecture/DB -> Implementation -> Scoped QA Gate -> Scoped Security Gate -> Ops/Release readiness.
-
-### 4. Zero Lost Brain-Dump & Zero Re-Interview Handoff
-- If the user dumps tech stack, design style, database ideas, security rules, or hosting preferences inside `PRD.md` (`Technical Preferences & Downstream Handoff` / `[USER PREFERENCE]`), `softflow-prd` **captures everything without discarding it**.
-- Every downstream skill (`design`, `arch`, `db`, `plan`, `qa`, `security`, `ops`) **automatically absorbs those preferences from `PRD.md`** and promotes them into its own canonical document—**never re-interviewing the user** on decisions already answered in `PRD.md`. Ask only if a detail is genuinely missing, ambiguous, or creates a high-risk trade-off. Once synced, the downstream document becomes the single canonical owner of that domain.
+1. **Four Verification Statuses:** **`PASS`** (executed & passed with command/date) · **`FAIL`** (executed & failed with exact error) · **`NOT RUN`** (skipped/pending + reason) · **`BLOCKED`** (missing tool/MCP/env/credentials).
+2. **5-Step Conflict Resolution Protocol:** When documents or code disagree: (1) never overwrite silently -> (2) cite exact conflicting IDs -> (3) show impact of options -> (4) name single-owner doc -> (5) wait for user approval. *(Also summarized inside every individual skill for standalone use).*
+3. **Risk-Scaled Quality Gates:** Trivial/Hotfix (`<=3` files, no schema/auth) -> surgical diff + build/test `PASS`. Standard Feature -> Impact Map + implementation + regression test + QA `PASS`. High-Risk/Release (auth/RBAC, money, DB schema, public launch) -> full applicable chain (`prd/arch/db -> build -> Scoped QA Gate -> Scoped Security Gate -> ops`).
+4. **Zero Lost Brain-Dump & Zero Re-Interview:** Technical/stack/hosting/design preferences captured in `PRD.md` (`Technical Preferences & Downstream Handoff`) are absorbed automatically by all downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`, `ops`) without re-asking answered questions. Once promoted, the downstream doc becomes the canonical owner.

@@ -1,0 +1,6 @@
+Follow the attached softflow-ops SKILL.md (or invoke /softflow-ops in a CLI agent).
+
+Mode: [A. CI/CD & Deploy Setup / B. Pre-Release Ops Audit / C. Observability & Reliability / D. Incident & Rollback Runbook]
+Hosting / CI stack: [Auto-detect from repo/PRD.md, or specify e.g. GitHub Actions + Vercel / Cloudflare / Docker]
+
+Keep production read-only, print zero real secret values, document rehearsed rollback steps + release tagging, and write OPS.md with honest PASS/FAIL/NOT RUN/BLOCKED verification statuses.
