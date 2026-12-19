@@ -70,7 +70,7 @@ Tell the router (`softflow`) which role you want—or just describe your task di
 
 ### Option 1 — Universal Skills CLI (Recommended)
 ```bash
-npx skills add JanuarcProject/softflow-skills
+npx skills add JanuarcProject/SoftFlow-Skills
 ```
 
 ### Option 2 — Google Antigravity
@@ -78,8 +78,8 @@ Copy the `skills/softflow*` folders into your global skills directory:
 - **macOS / Linux:** `~/.gemini/config/skills/`
 - **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/JanuarcProject/softflow-skills.git
-Copy-Item -Recurse -Force .\softflow-skills\skills\softflow* "$env:USERPROFILE\.gemini\config\skills\"
+git clone https://github.com/JanuarcProject/SoftFlow-Skills.git
+Copy-Item -Recurse -Force .\SoftFlow-Skills\skills\softflow* "$env:USERPROFILE\.gemini\config\skills\"
 ```
 Invoke directly via `/softflow`, `/softflow-prd`, `/softflow-design`, `/softflow-qa`, `/softflow-build`, etc.
 

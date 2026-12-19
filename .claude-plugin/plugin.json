@@ -4,7 +4,7 @@
   "description": "Modular AI Software Engineering Workflow Skills (1 lightweight router + 10 single-file capability skills with Operating Profiles, PASS/FAIL/NOT RUN/BLOCKED verification, 5-Step Conflict Resolution, and Risk-Scaled Quality Gates).",
   "author": "JanuarcProject",
   "license": "MIT",
-  "repository": "https://github.com/JanuarcProject/softflow-skills",
+  "repository": "https://github.com/JanuarcProject/SoftFlow-Skills",
   "skills": [
     "skills/softflow/SKILL.md",
     "skills/softflow-prd/SKILL.md",
