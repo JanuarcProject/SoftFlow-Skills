@@ -13,7 +13,7 @@ Built for **real software UI production**: keep one consistent, vivid, non-slop,
 
 ## 0. Authority Hierarchy & Random-Order Interop
 
-- **Standalone & Any Order:** Auto-discover existing workspace files/canvases (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, or existing repo). Works 100% without a PRD. Links across SoftFlow via `SCR-*`, `CMP-*`, `AST-*`. Follow the 5-Step Conflict Protocol in `softflow` if docs conflict.
+- **Standalone, Any Order, & Zero Re-Interview:** Auto-discover existing workspace files/canvases (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, or existing repo). Works 100% without a PRD. If `PRD.md` already contains `[USER PREFERENCE]` / `Downstream Handoff` notes on visual style, viewports, or screens, absorb them directly without re-asking answered questions. Links across SoftFlow via `SCR-*`, `CMP-*`, `AST-*`. Follow the 5-Step Conflict Protocol in `softflow` if docs conflict.
 
 When rules conflict, obey this strict priority order:
 1. **Priority #1 — Existing Project Design Bible (Path 1) / Reference Image (Path 2) + User Intent:**

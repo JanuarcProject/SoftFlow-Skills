@@ -21,7 +21,7 @@ SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, discip
 | Skill | Role in SDLC | Primary Output | Highlights |
 | :--- | :--- | :--- | :--- |
 | **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill | Operating Profiles, 4 verification statuses (`PASS/FAIL/NOT RUN/BLOCKED`), 5-Step Conflict Resolution, Risk-Scaled Quality Gates |
-| **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech scopes (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full` depth, QA-testable Positive+Negative AC |
+| **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech scopes (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full`, QA-testable Positive+Negative AC, **Zero Lost Brain-Dump** handoff (`[USER PREFERENCE]`) |
 | **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), 4-level reference copy + `AST-*`, batch approval for `>4` screens, native prototype wiring (FigCraft/Figma) + anti-spaghetti rules, Chat-Only fallback |
 | **`softflow-arch`** | System Architecture & API Contracts | `ARCHITECTURE.md` | `MOD-*`, `API-*`, `BOUND-*`, `ADR-*` with exit costs, `FIT-*` fitness checks, zero premature microservices |
 | **`softflow-db`** | Database Engineering & Integrity | `DATABASE.md` | `TBL-*`, anti-race SQL constraints, RLS `POL-*`, `Q-*` + `EXPLAIN ANALYZE`, expand-and-contract `MIG-*` |
@@ -63,6 +63,8 @@ Tell the router (`softflow`) which role you want—or just describe your task di
    `softflow-qa` verifies *"Does it work accurately and without regressions?"* while `softflow-security` verifies *"Can an attacker exploit or bypass it?"* Both use bounded **Diff-Only Retests** and explicit 4-line scoped stop gates (`SCOPED QA GATE PASSED` / `SCOPED AUDIT GATE PASSED`) so agents never trap you in endless nitpick loops or claim unqualified "100% secure / bug-free".
 5. **Context-Based Rules (Not Dogma):**
    Rules adapt to context (for example, monospace fonts are avoided as decorative styling in business/consumer UIs, but allowed naturally in code blocks, terminals, logs, developer tools, or existing design systems).
+6. **Zero Lost Brain-Dump & Zero Re-Interview Handoff:**
+   Dump all your ideas, tech stack preferences, hosting, DB hints, and constraints once in `PRD.md` (`Technical Preferences & Downstream Handoff`). Downstream skills (`arch`, `db`, `design`, `plan`, `qa`, `security`, `ops`) absorb and sync those decisions directly into their canonical docs without asking you the same questions twice.
 
 ---
 

@@ -14,6 +14,7 @@ Act as a **Principal Database Engineer & Data Architect** producing one living *
 ## 0. Flexibility & Interop
 
 - Auto-discover existing docs/files (`PRD.md`, `ARCHITECTURE.md`, `SECURITY.md`, `DESIGN.md`, `DATABASE.md`, migrations/ORM schema). Works 100% standalone. Follow the 5-Step Conflict Protocol in `softflow` if docs disagree.
+- **Zero Re-Interview Handoff:** Automatically absorb DB engine preferences, entities, and rules already recorded in `PRD.md` (`[USER PREFERENCE]` / `Downstream Handoff`) and `ARCHITECTURE.md` into `DATABASE.md` without re-asking answered questions; ask only on genuine ambiguities or destructive risks.
 - Single owner of `TBL-*`, `Q-*`, `POL-*`, `MIG-*`, and `VER-DB-*`.
 
 ## 1. Ten Core Rules

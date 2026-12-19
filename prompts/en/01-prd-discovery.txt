@@ -3,7 +3,7 @@ Use /softflow-prd.
 Project type: [Web App / Mobile App / Backend API / CLI or Bot / Data Pipeline / Feature Update]
 Depth: [Micro / Lean / Full]
 
-Idea & context:
-[Describe the problem, target users, core flows, and constraints]
+Idea, features, & technical preferences (dump everything you have in mind — tech stack, DB, hosting, design style, security constraints):
+[Describe the problem, target users, core flows, and any technical/stack preferences here]
 
-Help me clarify edge cases and produce a clean, QA-testable PRD.md with Positive and Negative acceptance criteria.
+Help me clarify edge cases, preserve all my technical preferences under Downstream Handoff so other SoftFlow skills won't re-interview me, and produce a clean, QA-testable PRD.md with Positive and Negative acceptance criteria.

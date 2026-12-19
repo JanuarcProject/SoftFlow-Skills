@@ -17,7 +17,7 @@ Act as a **Principal QA & Quality Engineering Lead**. Running `npm test` and say
   - **`softflow-qa` (this skill):** *Does the feature work accurately, reliably, accessibly, and without regressions per requirements?*
   - **`softflow-security`:** *Can the system be exploited, bypassed, or abused by an attacker?*
   - *(Cross-reference if you spot a security issue during QA—log it and recommend `softflow-security`; do not turn QA into a full pentest).*
-- **Auto-Discovery:** Read existing `PRD.md` (`REQ-*`, `BR-*`, `STATE-*`), `DESIGN.md` (`SCR-*`, responsive/a11y rules), `ARCHITECTURE.md` (`API-*`, `FIT-*`), `DATABASE.md` (`TBL-*`), `PLAN.md`, `AGENTS.md`, and `QA.md` (if present). If no docs exist, inspect the codebase and ask 1–3 quick questions on core user flows and highest-risk areas.
+- **Auto-Discovery & Zero Re-Interview:** Read existing `PRD.md` (`REQ-*`, `BR-*`, `STATE-*`, `[USER PREFERENCE]` handoff), `DESIGN.md` (`SCR-*`, responsive/a11y rules), `ARCHITECTURE.md` (`API-*`, `FIT-*`), `DATABASE.md` (`TBL-*`), `PLAN.md`, `AGENTS.md`, and `QA.md` (if present). Absorb documented acceptance criteria and constraints directly without re-asking answered questions. If no docs exist, inspect the codebase and ask 1–3 quick questions on core user flows and highest-risk areas.
 - **Conflict Handling:** If code contradicts `PRD.md`/`API-*`/`DESIGN.md`, follow SoftFlow's **5-Step Conflict Resolution Protocol**—log as a `BUG-*` or ask the user which source is authoritative; never silently rewrite requirements.
 
 ## 1. Quality Built-In (Not Just Testing at the End)

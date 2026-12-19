@@ -14,6 +14,7 @@ Act as a **Software Architect & Implementation Planner** turning available input
 ## 0. Flexibility & Interop
 
 - Auto-discover existing docs/canvases/code (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `QA.md`, `SECURITY.md`, `OPS.md`, `AGENTS.md`, active MCP design canvas, repo). Works 100% standalone. Follow the 5-Step Conflict Protocol in `softflow` if docs conflict.
+- **Zero Re-Interview Handoff:** Directly synthesize `PLAN.md` from all requirements and `[USER PREFERENCE]` notes already present in `PRD.md` and upstream docs—never re-interview the user on decisions already documented.
 - Single owner of execution order & task status (`T-*`, `[ ] -> [x]`, Checkpoints). Reference—never duplicate—neighbor documents.
 
 ## 1. Eight Core Planning Rules

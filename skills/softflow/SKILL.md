@@ -62,3 +62,7 @@ Match gate rigor to change risk—never force a 1-line typo fix through 7 gates:
 - **Trivial / Hotfix (`<=3` files, no schema/auth change):** Surgical diff + `typecheck/lint/test` (`PASS`).
 - **Standard Feature / Update:** Pre-Flight Impact Map -> Implementation + Regression Test -> QA check (`PASS`).
 - **High-Risk / Release (new product, auth/RBAC, money, DB schema, public launch):** Product/Requirements -> Architecture/DB -> Implementation -> Scoped QA Gate -> Scoped Security Gate -> Ops/Release readiness.
+
+### 4. Zero Lost Brain-Dump & Zero Re-Interview Handoff
+- If the user dumps tech stack, design style, database ideas, security rules, or hosting preferences inside `PRD.md` (`Technical Preferences & Downstream Handoff` / `[USER PREFERENCE]`), `softflow-prd` **captures everything without discarding it**.
+- Every downstream skill (`design`, `arch`, `db`, `plan`, `qa`, `security`, `ops`) **automatically absorbs those preferences from `PRD.md`** and promotes them into its own canonical document—**never re-interviewing the user** on decisions already answered in `PRD.md`. Ask only if a detail is genuinely missing, ambiguous, or creates a high-risk trade-off. Once synced, the downstream document becomes the single canonical owner of that domain.

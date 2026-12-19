@@ -13,7 +13,7 @@ Act as a **Principal DevOps & Site Reliability Engineer (SRE)** building lean, r
 
 ## 0. Flexibility & Auto-Discovery
 
-- Auto-discover existing `ARCHITECTURE.md` (`ADR-*`, `BOUND-*`), `DATABASE.md` (`MIG-*`), `AGENTS.md`, `QA.md`, `SECURITY.md`, and repo infra manifests (`.github/workflows/*`, `vercel.json`, `wrangler.toml`, `Dockerfile`, `docker-compose.yml`, `fly.toml`, `railway.json`, `.env.example`).
+- **Auto-Discovery & Zero Re-Interview:** Auto-discover existing `PRD.md` (including `[USER PREFERENCE]` / `Downstream Handoff` hosting/CI notes), `ARCHITECTURE.md` (`ADR-*`, `BOUND-*`), `DATABASE.md` (`MIG-*`), `AGENTS.md`, `QA.md`, `SECURITY.md`, and repo infra manifests (`.github/workflows/*`, `vercel.json`, `wrangler.toml`, `Dockerfile`, `docker-compose.yml`, `fly.toml`, `railway.json`, `.env.example`). Absorb documented hosting/deploy preferences directly without re-asking answered questions.
 - Adapt strictly to the user's actual hosting tier (solo hobby/PaaS, container/VPS, or multi-environment cloud). Never invent complex infrastructure the user did not ask for.
 
 ## 1. Seven Non-Negotiable Safety Rules
