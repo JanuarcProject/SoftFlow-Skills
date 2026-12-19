@@ -1,16 +1,16 @@
 # SoftFlow Skills
 
-> **Modular AI Software Engineering Workflow Skills** — structured, lightweight, single-file agent skills covering the software engineering lifecycle from product discovery and UI/UX design to architecture, database engineering, planning, implementation, QA testing, defensive security auditing, and DevOps/SRE.
+> **Modular AI Software Engineering Workflow Skills:** structured, lightweight, single-file agent skills covering the software engineering lifecycle from product discovery and UI/UX design to architecture, database engineering, planning, implementation, QA testing, defensive security auditing, and DevOps/SRE.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills: 1 Router + 10 Capabilities](https://img.shields.io/badge/Skills-1_Router_%2B_10_Capabilities-10b981.svg)](#the-11-skills)
 [![Agents: Universal SKILL.md](https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Codex_%7C_Web_Chat-6366f1.svg)](#installation)
 
-SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, disciplined, and verifiable—without forcing a heavy runtime framework or locking you into one coding agent.
+SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, disciplined, and verifiable without forcing a heavy runtime framework or locking you into one coding agent.
 
 - **1 Lightweight Router + 10 Self-Contained Skills:** Each skill is a single concise `SKILL.md` file with zero subfolder bloat, lazy-loaded on demand to save context tokens.
-- **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), combine 2–3, or run the full software lifecycle on greenfield or brownfield repos.
-- **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, Security Engineer, or DevOps/SRE—as a flexible lens, never a hard cage.
+- **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), combine 2-3, or run the full software lifecycle on greenfield or brownfield repos.
+- **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, Security Engineer, or DevOps/SRE as a flexible lens, never a hard cage.
 - **Any Language (`language: auto`):** Core instructions are in English, while every skill automatically responds and writes deliverables in whatever language you write in (English, Indonesian, Japanese, Spanish, Arabic/RTL, etc.).
 - **Tool- & MCP-Agnostic:** Works with MCP design tools (FigCraft, Figma, Canva, etc.), CLI coding agents, **or plain web chats** (Gemini, ChatGPT, Claude Web) with automatic zero-MCP fallbacks.
 
@@ -36,7 +36,7 @@ SoftFlow keeps **vibe coding and AI-assisted software engineering** fast, discip
 
 ## Operating Profiles
 
-Tell the router (`softflow`) which role you want—or just describe your task directly:
+Tell the router (`softflow`) which role you want, or just describe your task directly:
 
 | Operating Profile | Typical Skill Sequence | Default Focus |
 | :--- | :--- | :--- |
@@ -56,7 +56,7 @@ Tell the router (`softflow`) which role you want—or just describe your task di
 1. **Four Honest Verification Statuses (`PASS` | `FAIL` | `NOT RUN` | `BLOCKED`):**
    Agents must never confuse a missing test runner or unreachable environment with a pass or failure. Every check reports real evidence.
 2. **5-Step Conflict Resolution Protocol:**
-   When two documents or code disagree (e.g., `PRD.md` vs. `ARCHITECTURE.md`), the agent stops, cites exact conflicting IDs, explains option impacts, names the single-owner document, and waits for your approval—never overwriting silently.
+   When two documents or code disagree (e.g., `PRD.md` vs. `ARCHITECTURE.md`), the agent stops, cites exact conflicting IDs, explains option impacts, names the single-owner document, and waits for your approval instead of overwriting silently.
 3. **Risk-Scaled Quality Gates:**
    A 1-line typo fix does not go through 7 gates; an auth/payment/schema release does.
 4. **Strict Separation Between QA and Security:**
@@ -70,12 +70,12 @@ Tell the router (`softflow`) which role you want—or just describe your task di
 
 ## Installation
 
-### Option 1 — Universal Skills CLI (Recommended)
+### Option 1: Universal Skills CLI (Recommended)
 ```bash
 npx skills add JanuarcProject/SoftFlow-Skills
 ```
 
-### Option 2 — Google Antigravity
+### Option 2: Google Antigravity
 Copy the `skills/softflow*` folders into your global skills directory:
 - **macOS / Linux:** `~/.gemini/config/skills/`
 - **Windows (PowerShell):**
@@ -85,13 +85,13 @@ Copy-Item -Recurse -Force .\SoftFlow-Skills\skills\softflow* "$env:USERPROFILE\.
 ```
 Invoke directly via `/softflow`, `/softflow-prd`, `/softflow-design`, `/softflow-qa`, `/softflow-build`, etc.
 
-### Option 3 — Claude Code
+### Option 3: Claude Code
 Install as a plugin or copy `skills/softflow*` into `.claude/skills/` (project) or `~/.claude/skills/` (global). Manifest included at `.claude-plugin/plugin.json`.
 
-### Option 4 — Cursor, Codex CLI, Windsurf, or Other Agents
+### Option 4: Cursor, Codex CLI, Windsurf, or Other Agents
 Copy the `skills/` folders into your agent's skills/rules directory (e.g., `.cursor/skills/` or `.agents/skills/`).
 
-### Option 5 — Plain Web Chat (Gemini, ChatGPT, Claude Web — No MCP Required)
+### Option 5: Plain Web Chat (Gemini, ChatGPT, Claude Web, No MCP Required)
 No CLI or MCP setup needed:
 1. Upload **1** `SKILL.md` file directly into chat (e.g., `skills/softflow-design/SKILL.md` or `skills/softflow-qa/SKILL.md`).
 2. Attach your reference image, screenshot, or code snippet if relevant.
@@ -134,7 +134,7 @@ More ready-to-use prompts are in [`prompts/en/`](prompts/en/).
 ## Repository Structure
 
 ```text
-softflow-skills/
+SoftFlow-Skills/
 ├── .claude-plugin/
 │   └── plugin.json
 ├── prompts/
@@ -169,10 +169,10 @@ softflow-skills/
 ## Troubleshooting & FAQ
 
 - **Do I need to install MCP servers to use `softflow-design`?**
-  No. If an MCP design tool (FigCraft, Figma, Canva, etc.) is active, `softflow-design` uses it automatically. If not—such as in Gemini/ChatGPT/Claude web chats—it switches seamlessly to Chat-Only mode and still delivers a full `DESIGN.md` + `AST-*` asset specs.
+  No. If an MCP design tool (FigCraft, Figma, Canva, etc.) is active, `softflow-design` uses it automatically. If not (such as in Gemini, ChatGPT, or Claude web chats), it switches seamlessly to Chat-Only mode and still delivers a full `DESIGN.md` + `AST-*` asset specs.
 - **Do I have to use all 10 skills in order?**
   No. Start anywhere. Every skill inspects only the files that actually exist in your repo and never blocks you over missing optional docs.
-- **My repo has no test runner yet—will `softflow-qa` or `softflow-build` fail?**
+- **My repo has no test runner yet. Will `softflow-qa` or `softflow-build` fail?**
   No. They auto-detect your stack, run lightweight native checks when possible (e.g., `node --test`, `tsc`, `go test`), ask before installing new devDependencies, and honestly label missing suites `NOT RUN` or `BLOCKED`.
 - **How do I use SoftFlow in Indonesian or another language?**
   Just write your prompt in Indonesian (or any language). Every skill enforces `language: auto` and will discuss and produce all artifacts in your language.
@@ -187,12 +187,12 @@ Contributions, issue reports, and benchmark test cases are welcome! Please keep 
 
 ## License
 
-MIT License — Copyright (c) 2026 [JanuarcProject](https://github.com/JanuarcProject). See [LICENSE](LICENSE).
+MIT License. Copyright (c) 2026 [JanuarcProject](https://github.com/JanuarcProject). See [LICENSE](LICENSE).
 
 ## Acknowledgments
 
 SoftFlow's methodology is original work authored under the MIT License, informed by ideas and public engineering discussions from the open-source AI agent community, including:
-- `unslop` (Damir Sokolovsky, CC BY 4.0) — deterministic UI craft and anti-slop guardrails
-- `andrej-karpathy-skills` — Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution
-- Anthropic `frontend-design`, `impeccable`, `design-taste-frontend`, `antislop-ui` — anti-generic visual design standards
-- `Claude-BugHunter` — developer-psychology anomaly hunting and attack-chaining inspiration
+- `unslop` (Damir Sokolovsky, CC BY 4.0): deterministic UI craft and anti-slop guardrails
+- `andrej-karpathy-skills`: Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution
+- Anthropic `frontend-design`, `impeccable`, `design-taste-frontend`, `antislop-ui`: anti-generic visual design standards
+- `Claude-BugHunter`: developer-psychology anomaly hunting and attack-chaining inspiration
