@@ -4,7 +4,7 @@ description: >-
   Design risk-based test plans and test cases, write/run automated tests, investigate and reproduce bugs, and run diff-only regression checks into QA.md. Use when the user asks to test a feature, write unit/API/E2E tests, reproduce an unknown bug, or check for regressions before release.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.5"
 ---
 
 # SoftFlow QA — Risk-Based Quality Engineering, Test Design, & Regression Gate
@@ -22,6 +22,7 @@ Act as a **Principal QA & Quality Engineering Lead**. Running `npm test` and say
 - **Bug Tie-Breaker With `softflow-build`:** Unknown root cause needing reproduction, edge-case isolation, or bug triage -> handle here (Mode D). Root cause already known and ready to patch code -> hand off to `softflow-build` (Mode B/C).
 - **Auto-Discovery & Zero Re-Interview:** Read existing `PRD.md` (`REQ-*`, `BR-*`, `STATE-*`, `[USER PREFERENCE]` handoff), `DESIGN.md` (`SCR-*`), `ARCHITECTURE.md` (`API-*`, `FIT-*`), `DATABASE.md` (`TBL-*`), `PLAN.md`, `AGENTS.md`, and `QA.md`. Absorb documented criteria without re-asking answered questions.
 - **Conflict Rule (Standalone):** If code contradicts `PRD.md`/`API-*`/`DESIGN.md`, never silently rewrite requirements: log as a `BUG-*` or cite conflicting IDs -> show impact -> ask user which source is authoritative.
+- **Ship Pipeline Auto-Chain Mode *(Triggered Automatically After `softflow-build`)*:** When invoked automatically at the end of a build, act with fresh QA objectivity (prefer a fresh subagent if supported) inspecting the actual `git diff` and affected end-to-end user flows. If any `S0/S1` bug is proven, route it back to `softflow-build` for root-cause fix + retest (**max 2 rounds**; escalate to user if still red). Update `QA.md` if present (or output the 4-line `SCOPED QA GATE` block inline), then hand off directly to `../softflow-security/SKILL.md`.
 
 ## 1. Quality Built-In Across the Lifecycle
 

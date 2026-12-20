@@ -1,24 +1,35 @@
 ---
 name: softflow
 description: >-
-  Route software engineering tasks across 9 modular development workflow skills with optional role profiles, Foundation Pack fast-track, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of building software.
+  Route software engineering tasks across 9 modular development workflow skills with optional role profiles, Foundation Pack (planning), Ship Pipeline (auto-chained Build -> QA -> Security), shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of building software.
 license: MIT
 metadata:
-  version: "1.3"
+  version: "1.5"
 ---
 
 # SoftFlow — Modular Software Engineering Workflow Router
 
 1. **Language Separation:** Discuss and write engineering docs (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
-2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 9 skills at once. If unclear, ask in one concise sentence listing the options. *(Exception: **Foundation Pack Mode** below loads core planning skills sequentially **only after** explicit user confirmation).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
-3. **Any Order, Any Count:** Users can invoke 1 skill standalone, run the **Foundation Pack** for fast greenfield/major-feature kickoff, or combine any subset in any order. Every skill reads only files/canvases that actually exist.
+2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 9 skills at once. If unclear, ask in one concise sentence listing the options. *(Exceptions: **Foundation Pack** loads planning skills sequentially after user confirmation; **Ship Pipeline** auto-chains `build -> qa -> security` one stage at a time).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
+3. **Any Order, Any Count:** Users can invoke 1 skill standalone, run the **Foundation Pack** for fast kickoff, run the **Ship Pipeline** for 1-command `Build -> QA -> Security` delivery, or combine any subset in any order. Every skill reads only files/canvases that actually exist.
 
-## Optional Fast-Track: Foundation Pack Mode *(Mandatory User Confirmation)*
+## Optional Fast-Track 1: Foundation Pack Mode *(Planning — Mandatory User Confirmation)*
 
 When a user dumps a full project idea + tech preferences and wants to avoid invoking 5 planning skills manually one by one:
 1. **Discovery & Unified Summary First (Never Auto-Dump Silently):** Recap the proposed **PRD scope**, **Architecture/Tech Stack**, **Core DB Entities**, **Key Security Threats**, and **High-Level Plan** in one concise summary.
 2. **Mandatory Confirmation Gate:** Ask explicitly: *"Confirm to generate the synced Foundation Pack (`PRD.md` -> `ARCHITECTURE.md` -> `DATABASE.md` -> `SECURITY.md` Shift-Left -> `PLAN.md`), adjust anything first, or write `PRD.md` only?"*
 3. **Sequential Synced Execution:** Only after explicit approval (`"go"` / `"gas"` / `"go default"`), generate each applicable doc in order (skipping inapplicable ones, e.g., skip `DATABASE.md` for static frontend-only builds) with linked canonical IDs. **Keep `softflow-design` separate** so UI design stays interactive and visual.
+
+## Optional Fast-Track 2: Ship Pipeline *(Execution — Auto-Chain `Build -> QA -> Security`)*
+
+When building a new app, continuing `PLAN.md`, or implementing a non-trivial feature, avoid forcing the user to manually invoke 3 skills one by one—run them **sequentially in one flow** (loaded one stage at a time):
+1. **Stage 1 — Build (`../softflow-build/SKILL.md`):** Implement real code + lint/typecheck/build + UI anti-slop gates.
+2. **Stage 2 — QA (`../softflow-qa/SKILL.md` — Auto-Chain):** Switch cleanly to a fresh QA reviewer *(use a fresh read-only/test subagent when the agent runtime supports subagents; otherwise perform an explicit role switch inspecting actual `git diff` and running real commands)*. Test core flows, boundary/edge cases, and regressions. If `S0/S1` bugs appear -> auto-fix via `build` and retest (**max 2 rounds**, then escalate to user).
+3. **Stage 3 — Security (`../softflow-security/SKILL.md` — Auto-Chain):** Switch cleanly to a fresh AppSec reviewer *(fresh subagent if supported)* on the `git diff` and touched trust boundaries (auth/RBAC/RLS, inputs, secrets, data exposure, payments). If `Critical/High` findings appear -> auto-patch via `build` + sibling sweep + Mode E diff-only retest (**max 2 rounds**, then escalate to user).
+4. **Smart Risk Scaling & Opt-Out:**
+   - **Quick Patch (`<= 3` files, no auth/DB/money/uploads/public endpoints):** Run `build` + 1 regression test; skip full Security unless sensitive surfaces were touched.
+   - **User Opt-Out:** If the user explicitly says *"build only"* (or pauses at Checkpoint 1 UI review), stop after Build and skip the auto-chain.
+5. **Single Unified Ship Report:** Emit one concise final summary combining `BUILD` + `SCOPED QA` + `SCOPED SECURITY` statuses (`PASS | FAIL | NOT RUN | BLOCKED`)—never claiming "100% bug-free" or "100% secure".
 
 ## Workspace MCP Selection Awareness *(Optional)*
 If a connected workspace or design MCP exposes active user selections or review comments, read them first so revisions target the exact lines, canonical IDs, or design nodes the user selected.

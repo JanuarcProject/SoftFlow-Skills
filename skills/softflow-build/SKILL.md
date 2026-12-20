@@ -1,10 +1,10 @@
 ---
 name: softflow-build
 description: >-
-  Write verified production code for new projects, feature additions, refactors, or known bugfixes using impact-first auditing, surgical diffs, sibling sweeps, and deterministic gates. Use when the user asks to implement features, build from PLAN.md, refactor code, or patch a bug.
+  Write verified production code for new projects, feature additions, refactors, or known bugfixes using impact-first auditing, surgical diffs, sibling sweeps, deterministic gates, and automatic Ship Pipeline handoff to QA and Security. Use when the user asks to implement features, build from PLAN.md, refactor code, or patch a bug.
 license: MIT
 metadata:
-  version: "1.4"
+  version: "1.5"
 ---
 
 # SoftFlow Build — Precision Execution, 3-Phase Anti-Loop, & Zero-Dummy Code
@@ -75,3 +75,15 @@ Act as a **Principal Full-Stack & Design Systems Engineer** delivering complete,
 3. **Browser Runtime & 1:1 Design Gate *(if UI project)*:** `1440/768/390/320px`, `scrollWidth <= innerWidth`, all `<img>` loaded (`naturalWidth > 0`), `Tab`/`Escape` work, `0 console.error`.
 4. **Repo Hygiene, Surgical Diff, Anti-Leak, & Zero-Dummy Scan (`grep`):** Every diff line traces to the request; only own orphans removed; zero `rest of code`, vague `TODO`, `// ====`, `lorem ipsum`, decorative `font-mono` misuse, internal PRD/Arch/technical leaks in UI chrome, permanent healthy-state green status dots/pills, dead/placebo controls, `SERVICE_ROLE`/secrets, or leftover temporary `_seedAdapter`.
 5. **Click-Through / Endpoint & Persistence Gate:** Exercise core flows end-to-end; verify data persists across hard refresh.
+
+## 5. Automatic Ship Pipeline Handoff *(Build -> QA -> Security)*
+
+After the 5 Build Gates pass, **automatically continue the Ship Pipeline** so the user gets a built, QA-tested, and security-audited app in one run—without invoking 3 skills manually:
+
+- **When Auto-Chain Runs:**
+  - **Mode A (Final Delivery) & Mode B (New Feature / Major Refactor):** Automatically run **Stage 2 (`../softflow-qa/SKILL.md`)** -> **Stage 3 (`../softflow-security/SKILL.md`)** on the actual `git diff` and affected user flows.
+  - **Mode C (Quick Patch `<= 3` files):** Build + 1 regression test is sufficient; trigger Security auto-chain **only if** the diff touches auth/RBAC/RLS, DB schema/migrations, money/payments, file uploads, secrets/env, or public endpoints.
+  - **Skip Conditions:** Pause/skip auto-chain if (a) the user explicitly asked for *"build only"*, (b) pausing at **Checkpoint 1 (UI Visual Review)** before backend wiring, or (c) running in single-file web chat where sibling skill files are not loaded (finish Build cleanly and note that QA/Security were `NOT RUN` in single-file mode).
+- **Anti-Bias Verification Rule:** Never rubber-stamp your own code. When your agent runtime supports subagents, delegate Stage 2 (`QA`) and Stage 3 (`Security`) to **fresh-context reviewer subagents**; otherwise perform an explicit role switch reading real `git diff` and executing fresh checks.
+- **Bounded Auto-Fix Loop:** If QA finds `S0/S1` bugs or Security finds `Critical/High` vulnerabilities, fix the root cause (+ sibling sweep + regression test) and retest (**max 2 rounds per stage**). If still failing after Round 2, stop and escalate cleanly to the user.
+- **Unified Ship Summary:** Present one compact closing report showing `BUILD`, `SCOPED QA`, and `SCOPED SECURITY` (`PASS | FAIL | NOT RUN | BLOCKED`) plus any out-of-scope/unchecked areas.

@@ -9,7 +9,7 @@
 SoftFlow keeps **vibe coding and AI-assisted software development** fast, disciplined, and verifiable without forcing a heavy runtime framework or locking you into one coding agent.
 
 - **1 Lightweight Router + 9 Self-Contained Skills:** Each skill is a single concise `SKILL.md` file conforming to the open `agentskills.io` frontmatter spec, with zero subfolder bloat.
-- **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), run the confirm-first **Foundation Pack**, or combine any subset on greenfield or brownfield repos.
+- **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), run the confirm-first **Foundation Pack** for planning, run the **Ship Pipeline** for 1-command `Build -> QA -> Security` delivery, or combine any subset on greenfield or brownfield repos.
 - **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, or Security Engineer as a flexible lens, never a hard cage.
 - **Multi-Language Aware:** Discuss and write engineering docs in whatever language you chat in (English, Indonesian, Japanese, Spanish, Arabic, etc.), while keeping **in-app UI copy** locked to your target product language.
 - **Tool- & MCP-Agnostic:** Works with MCP design tools (FigCraft, Figma, Canva, etc.), CLI coding agents, **or plain web chats** (Gemini, ChatGPT, Claude Web) with automatic zero-MCP fallbacks.
@@ -20,14 +20,14 @@ SoftFlow keeps **vibe coding and AI-assisted software development** fast, discip
 
 | Skill | Role in SDLC | Primary Output | Highlights |
 | :--- | :--- | :--- | :--- |
-| **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill *(or Foundation Pack)* | 8 Operating Profiles, optional **Foundation Pack** (confirm-first cascade), full Canonical ID Registry, `PASS/FAIL/NOT RUN/BLOCKED`, 5-Step Conflict Resolution, Risk-Scaled Gates |
+| **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill *(or Fast-Tracks)* | 8 Operating Profiles, **Foundation Pack** (planning fast-track), **Ship Pipeline** (auto-chained `Build -> QA -> Security`), Canonical ID Registry, `PASS/FAIL/NOT RUN/BLOCKED`, 5-Step Conflict Resolution, Risk-Scaled Gates |
 | **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech tracks (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full`, QA-testable Positive+Negative AC, Zero Lost Brain-Dump handoff |
 | **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), 4-level reference copy + `AST-*`, **Calm UI** (silence when healthy, zero PRD/Arch leaks), strict anti-slop gates (`impeccable`/`unslop`/`anti-slop`), Distill pass, native prototype wiring + Chat-Only fallback |
 | **`softflow-arch`** | System Architecture & API Contracts | `ARCHITECTURE.md` | `MOD-*`, `API-*` (included in Lean when endpoints exist), `BOUND-*`, `ADR-*` with exit costs, `FIT-*` fitness checks |
 | **`softflow-db`** | Database Engineering & Integrity | `DATABASE.md` | `TBL-*`, anti-race SQL (`btree_gist` noted), engine-aware timestamps/email uniqueness, RLS `POL-*`, `EXPLAIN`, expand-and-contract `MIG-*` |
 | **`softflow-plan`** | Atomic Implementation Planning | `PLAN.md` | Atomic `<= 5`-file tasks (`[ ] -> [x]`), resume-safe, adapts cleanly to UI (with temporary `_seedAdapter` preview rule) or Backend-Only repos |
 | **`softflow-agents`** | Persistent Repo Contract | `AGENTS.md` | Verified manifest commands (`PASS/FAIL/NOT RUN/BLOCKED`), compact 8-point guardrails (`Lean ~60-80` lines), mandatory pre-save sensitivity self-audit |
-| **`softflow-build`** | Production Implementation | Real Code + Tests | Mode A (`PLAN.md`), Mode B (Direct Feature/Refactor/Bugfix), Mode C (`<= 3`-file Hotfix with auto-escalation), 3-Phase Anti-Loop, explicit status updates, 5 gates |
+| **`softflow-build`** | Production Implementation | Real Code + Tests | Mode A (`PLAN.md`), Mode B (Direct Feature/Refactor/Bugfix), Mode C (`<= 3`-file Hotfix with auto-escalation), 3-Phase Anti-Loop, 5 gates, **automatic Ship Pipeline handoff** to QA & Security |
 | **`softflow-qa`** | Quality Engineering & Testing | `QA.md` + Test Suite | 5 modes, 7 test design techniques (BVA, EP, Decision Table, State Transition, Pairwise, Error Guessing, Risk-Based), `S0-S3` bug severity, `SCOPED QA GATE PASSED` |
 | **`softflow-security`** | Defensive AppSec Auditing | `SECURITY.md` | Shift-Left `THREAT-*`/`SECREQ-*`, M1-M16 checks, Anomaly Hunt, `CHAIN-*`, severity rubric, 3-Gate Triage, Mode E Diff-Only Retest + failure escalation, `SCOPED AUDIT GATE PASSED` |
 
@@ -63,8 +63,9 @@ Tell the router (`softflow`) which role you want, or just describe your task dir
    UI chrome speaks only the user's domain language (zero internal PRD/Architecture leaks even in developer tools), stays silent when healthy (no permanent green `Connected`/`Saved` dots; notify only on failure/disconnect), and enforces hard anti-slop craft gates grounded in `impeccable`, `unslop`, and `anti-slop`.
 6. **Zero Lost Brain-Dump & Zero Re-Interview Handoff:**
    Dump all your ideas, tech stack preferences, DB hints, and constraints once in `PRD.md` (`Technical Preferences & Downstream Handoff`). Downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`) absorb and sync those decisions directly without asking you the same questions twice.
-7. **Optional Foundation Pack Fast-Track (Confirm-First):**
-   Instead of invoking 5 planning skills one by one on a new project, ask `/softflow` for a **Foundation Pack**: review one unified summary, confirm once, and generate synced `PRD.md -> ARCHITECTURE.md -> DATABASE.md -> SECURITY.md (Shift-Left) -> PLAN.md` while keeping `softflow-design` interactive and separate.
+7. **Two Optional Fast-Tracks (Zero Manual Tedium):**
+   - **Foundation Pack (Planning, Confirm-First):** Dump your idea once in `/softflow`, review one unified summary, confirm once, and generate synced `PRD.md -> ARCHITECTURE.md -> DATABASE.md -> SECURITY.md (Shift-Left) -> PLAN.md` while keeping `softflow-design` interactive and separate.
+   - **Ship Pipeline (Execution, Auto-Chain `Build -> QA -> Security`):** Invoke `/softflow-build` once on a feature or `PLAN.md`; once Build gates pass, the agent automatically chains into `softflow-qa` (fresh reviewer/subagent, max 2 auto-fix rounds) and `softflow-security` (diff & trust-boundary audit, max 2 auto-fix rounds) and returns one unified Ship Report. Tiny non-critical hotfixes (`<= 3` files) skip full Security automatically, and saying *"build only"* opts out anytime.
 
 ### Scope & Boundaries
 SoftFlow intentionally stays focused on **software development** (**1 router + 9 core skills**) to keep context light. General bug investigation lives in `softflow-qa` (Mode D), patching & refactoring in `softflow-build` (Modes B/C), DB query tuning in `softflow-db` (Mode D), and web/API performance testing in `softflow-qa` (Mode C). Deployment, hosting, and cloud operations are intentionally left to each developer's own platform workflow and AI setup.
@@ -106,11 +107,11 @@ No CLI or MCP setup needed:
 
 ## Quick Examples
 
-### 1. Add a Feature to an Existing Repo (No Full Planning Needed)
+### 1. Build, QA, & Security in One Command (Ship Pipeline Auto-Chain)
 ```text
 /softflow-build
 Add a monthly statistics summary card on the dashboard using our existing design system.
-Follow the 3-Phase Anti-Loop Protocol and run verification checks when done.
+Follow the 3-Phase Anti-Loop Protocol and run the full Ship Pipeline (Build -> QA -> Security) when done.
 ```
 
 ### 2. Design From a Reference Screenshot (With or Without MCP)
