@@ -23,7 +23,7 @@ Act as a **Principal Engineer & Developer Experience Lead** crafting one compact
 
 1. **Only What Cannot Be Guessed from Code:** Test every line: *"If deleted, would an agent make a mistake or waste time?"* Never copy READMEs, full file trees, or rules already enforced by linters/formatters.
 2. **Verify Commands for Real:** Every command must exist in manifests (`package.json`, `Makefile`, `pyproject.toml`, `go.mod`, etc.) and be executed directly (use `--help`/definition-only for dangerous commands like migrate/deploy). Label every command: **`PASS` (YYYY-MM-DD)**, **`FAIL` (red baseline)**, **`NOT RUN` (reason)**, or **`BLOCKED` (reason)**.
-3. **Reference, Never Copy:** Map *when to read which doc*; never duplicate `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `QA.md`, or `SECURITY.md`.
+3. **Reference, Never Copy:** Map *when to read which doc*; never duplicate `RESEARCH.md`, `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `QA.md`, or `SECURITY.md`.
 4. **Stay Concise:** Target **~60–80 lines (`Lean`)** and **~120–150 lines (`Full`)**.
 5. **Imperative & Testable:** Write concrete commands (*"Run `npm run typecheck` before finishing"*), not vague slogans.
 6. **Zero Secrets, Zero Attack Maps, & Mandatory Sensitivity Self-Audit:**

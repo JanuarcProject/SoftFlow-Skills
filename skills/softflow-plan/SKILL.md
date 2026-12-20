@@ -15,7 +15,7 @@ Act as a **Software Architect & Implementation Planner** turning available input
 
 ## 0. Flexibility, Standalone Interop, & Conflict Rule
 
-- Auto-discover existing docs/canvases/code (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `QA.md`, `SECURITY.md`, `AGENTS.md`, active MCP design canvas, repo). Works 100% standalone.
+- Auto-discover existing docs/canvases/code (`RESEARCH.md`, `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `QA.md`, `SECURITY.md`, `AGENTS.md`, active MCP design canvas, repo). Works 100% standalone.
 - **Zero Re-Interview Handoff:** Directly synthesize `PLAN.md` from requirements and `[USER PREFERENCE]` notes already documented in `PRD.md` and upstream docs—never re-ask answered questions.
 - **Status Ownership Handoff:** `softflow-plan` defines task order (`T-*`, `T-QA-*`, `T-SEC-*`) and initial `[ ]` checkboxes; `softflow-build` marks completed tasks `[x]` during execution.
 - **Conflict Rule (Standalone):** Never overwrite existing docs silently: cite conflicting IDs -> show option impacts -> name the single-owner doc -> wait for user approval.
