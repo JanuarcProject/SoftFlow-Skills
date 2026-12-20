@@ -3,12 +3,12 @@
 > **Modular AI Software Development Workflow Skills:** structured, lightweight, single-file agent skills covering the software development lifecycle from product discovery and UI/UX design to architecture, database engineering, planning, implementation, QA testing, and defensive security auditing.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills: 1 Router + 9 Capabilities](https://img.shields.io/badge/Skills-1_Router_%2B_9_Capabilities-10b981.svg)](#the-10-skills)
+[![Skills: 1 Router + 10 Capabilities](https://img.shields.io/badge/Skills-1_Router_%2B_10_Capabilities-10b981.svg)](#the-11-skills)
 [![Agents: Universal SKILL.md](https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Codex_%7C_Web_Chat-6366f1.svg)](#installation)
 
 SoftFlow keeps **vibe coding and AI-assisted software development** fast, disciplined, and verifiable without forcing a heavy runtime framework or locking you into one coding agent.
 
-- **1 Lightweight Router + 9 Self-Contained Skills:** Each skill is a single concise `SKILL.md` file conforming to the open `agentskills.io` frontmatter spec, with zero subfolder bloat.
+- **1 Lightweight Router + 10 Self-Contained Skills:** Each skill is a single concise `SKILL.md` file conforming to the open `agentskills.io` frontmatter spec, with zero subfolder bloat.
 - **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), run the confirm-first **Foundation Pack** for planning, run the **Ship Pipeline** for 1-command `Build -> QA -> Security` delivery, or combine any subset on greenfield or brownfield repos.
 - **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, or Security Engineer as a flexible lens, never a hard cage.
 - **Multi-Language Aware:** Discuss and write engineering docs in whatever language you chat in (English, Indonesian, Japanese, Spanish, Arabic, etc.), while keeping **in-app UI copy** locked to your target product language.
@@ -16,11 +16,12 @@ SoftFlow keeps **vibe coding and AI-assisted software development** fast, discip
 
 ---
 
-## The 10 Skills
+## The 11 Skills
 
 | Skill | Role in SDLC | Primary Output | Highlights |
 | :--- | :--- | :--- | :--- |
 | **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill *(or Fast-Tracks)* | 8 Operating Profiles, **Foundation Pack** (planning fast-track), **Ship Pipeline** (auto-chained `Build -> QA -> Security`), Canonical ID Registry, `PASS/FAIL/NOT RUN/BLOCKED`, 5-Step Conflict Resolution, Risk-Scaled Gates |
+| **`softflow-research`** | Lawful Product, API, & OSS Discovery | `RESEARCH.md` | Autonomous full-agent or Chat-Only research across UX flows (`FLOW-REF-*`), public API/SDK/ecosystems (`TECH-REF-*`), OSS equivalents & licenses (`OSS-*`), clean-room `GAP-*`, strict `[OBSERVED]/[DERIVED]/[INFERRED]/[UNKNOWN]` evidence labels, redacted captures, anti-prompt-injection |
 | **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech tracks (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full`, QA-testable Positive+Negative AC, Zero Lost Brain-Dump handoff |
 | **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), **6-Category Taste Engine** (Landing Page, Brand/E-Commerce, Mobile App, Web App/Dashboard, Place/Service, Editorial/Media + hybrid support + 3 taste dials), Priority #1 reference/URL copy + `AST-*`, **Calm UI** (silence when healthy, zero PRD/Arch leaks), Distill pass, native prototype wiring + Chat-Only fallback |
 | **`softflow-arch`** | System Architecture & API Contracts | `ARCHITECTURE.md` | `MOD-*`, `API-*` (included in Lean when endpoints exist), `BOUND-*`, `ADR-*` with exit costs, `FIT-*` fitness checks |
@@ -39,11 +40,11 @@ Tell the router (`softflow`) which role you want, or just describe your task dir
 
 | Operating Profile | Typical Skill Sequence | Default Focus |
 | :--- | :--- | :--- |
-| **Product Engineer** | `prd` -> `design` -> `arch` -> `build` -> `qa` | End-to-end user value, fast verified shipping |
+| **Product Engineer** | `(research)` -> `prd` -> `design` -> `arch` -> `build` -> `qa` | End-to-end user value, fast verified shipping |
 | **Full-Stack Engineer** | `plan` -> `build` -> `qa` -> `security` | Cohesive FE/BE/DB delivery, surgical diffs |
 | **Frontend Engineer** | `design` -> `build` -> `qa` | 1:1 Design Bible fidelity, a11y, responsive `1440->320px` |
-| **Backend / API Engineer** | `arch` -> `db` -> `build` -> `qa` -> `security` | API contracts, DB integrity, auth/RLS, idempotency |
-| **Software Architect** | `prd` -> `arch` -> `db` -> `plan` | Boundaries, data flow, `ADR-*` exit costs, `FIT-*` |
+| **Backend / API Engineer** | `(research)` -> `arch` -> `db` -> `build` -> `qa` -> `security` | API contracts, DB integrity, auth/RLS, idempotency |
+| **Software Architect** | `(research)` -> `prd` -> `arch` -> `db` -> `plan` | Boundaries, data flow, `ADR-*` exit costs, `FIT-*` |
 | **QA Engineer** | `qa` *(reads existing docs/code)* | Risk-based `TC-*`, edge cases, automation, regression |
 | **Security Engineer** | `security` *(reads existing docs/code)* | Threat modeling, M1-M16, Anomaly Hunt, `CHAIN-*` |
 
@@ -62,13 +63,13 @@ Tell the router (`softflow`) which role you want, or just describe your task dir
 5. **Calm, Anti-Slop, Category-Aware UI Taste:**
    User references always remain Priority #1, while greenfield screens auto-select from **6 Category Taste Profiles** (Landing Page, Brand/E-Commerce, Mobile Consumer App, Web App/Dashboard/Dev-Tool, Place/Local Service, Editorial/Portfolio/Media; with hybrid multi-surface support, Split Typography, 3 taste dials, and URL brand extraction). UI chrome speaks only the user's domain language (zero internal PRD/Architecture leaks), stays silent when healthy (no permanent green `Connected`/`Saved` dots), and enforces hard anti-slop craft gates.
 6. **Zero Lost Brain-Dump & Zero Re-Interview Handoff:**
-   Dump all your ideas, tech stack preferences, DB hints, and constraints once in `PRD.md` (`Technical Preferences & Downstream Handoff`). Downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`) absorb and sync those decisions directly without asking you the same questions twice.
+   Research findings in `RESEARCH.md` (`Downstream Handoff`) and ideas/tech preferences dumped once in `PRD.md` (`Technical Preferences & Downstream Handoff`) are absorbed automatically by downstream skills (`prd`, `design`, `arch`, `db`, `plan`, `qa`, `security`) without asking you the same questions twice.
 7. **Two Optional Fast-Tracks (Zero Manual Tedium):**
    - **Foundation Pack (Planning, Confirm-First):** Dump your idea once in `/softflow`, review one unified summary, confirm once, and generate synced `PRD.md -> ARCHITECTURE.md -> DATABASE.md -> SECURITY.md (Shift-Left) -> PLAN.md` while keeping `softflow-design` interactive and separate.
    - **Ship Pipeline (Execution, Auto-Chain `Build -> QA -> Security`):** Invoke `/softflow-build` once on a feature or `PLAN.md`; once Build gates pass, the agent automatically chains into `softflow-qa` (fresh reviewer/subagent, max 2 auto-fix rounds) and `softflow-security` (diff & trust-boundary audit, max 2 auto-fix rounds) and returns one unified Ship Report. Tiny non-critical hotfixes (`<= 3` files) skip full Security automatically, and saying *"build only"* opts out anytime.
 
 ### Scope & Boundaries
-SoftFlow intentionally stays focused on **software development** (**1 router + 9 core skills**) to keep context light. General bug investigation lives in `softflow-qa` (Mode D), patching & refactoring in `softflow-build` (Modes B/C), DB query tuning in `softflow-db` (Mode D), and web/API performance testing in `softflow-qa` (Mode C). Deployment, hosting, and cloud operations are intentionally left to each developer's own platform workflow and AI setup.
+SoftFlow intentionally stays focused on **software development** (**1 router + 10 core skills**) to keep context light. Lawful pre-PRD/ecosystem discovery lives in `softflow-research`, general bug investigation in `softflow-qa` (Mode D), patching & refactoring in `softflow-build` (Modes B/C), DB query tuning in `softflow-db` (Mode D), and web/API performance testing in `softflow-qa` (Mode C). Deployment, hosting, and cloud operations are intentionally left to each developer's own platform workflow and AI setup.
 
 ---
 
@@ -133,7 +134,7 @@ run existing automated tests, and write the report into QA.md.
 2. Run `/softflow-build` -> fixes `VULN-*` (marks `Fixed (Needs Retest)`) + adds regression tests.
 3. Run `/softflow-security` (Mode E Diff-Only Retest) -> verifies patches and stops at `SCOPED AUDIT GATE PASSED` (or escalates cleanly if a patch fails).
 
-All 11 starter prompts are in [`prompts/en/`](prompts/en/), and validation/trigger test scenarios are in [`evals/scenarios.md`](evals/scenarios.md).
+All 12 starter prompts are in [`prompts/en/`](prompts/en/), and validation/trigger test scenarios are in [`evals/scenarios.md`](evals/scenarios.md).
 
 ---
 
@@ -160,11 +161,13 @@ SoftFlow-Skills/
 │       ├── 07-agents-contract.txt
 │       ├── 08-build-feature.txt
 │       ├── 09-qa-testing.txt
-│       └── 10-security-audit-retest.txt
+│       ├── 10-security-audit-retest.txt
+│       └── 11-research-discovery.txt
 ├── scripts/
 │   └── validate.mjs
 ├── skills/
 │   ├── softflow/SKILL.md
+│   ├── softflow-research/SKILL.md
 │   ├── softflow-prd/SKILL.md
 │   ├── softflow-design/SKILL.md
 │   ├── softflow-arch/SKILL.md
@@ -193,9 +196,9 @@ It checks YAML frontmatter syntax, allowed `agentskills.io` keys, `description` 
 
 ## Troubleshooting & FAQ
 
-- **Do I need to install MCP servers to use `softflow-design`?**
-  No. If an MCP design tool (FigCraft, Figma, Canva, etc.) is active, `softflow-design` checks its live schema and uses it automatically. If not (such as in Gemini, ChatGPT, or Claude web chats), it switches seamlessly to Chat-Only mode and still delivers a complete `DESIGN.md` + `AST-*` asset specs.
-- **Do I have to use all 9 skills in order?**
+- **Do I need to install MCP servers to use `softflow-design` or `softflow-research`?**
+  No. If an MCP design tool (FigCraft, Figma, Canva, etc.) or Search MCP (Brave, Tavily, Exa, Firecrawl, Context7, GitHub) is active, SoftFlow uses it automatically alongside built-in web search/browser tools. If not (such as in plain offline web chats), both skills switch seamlessly to Chat-Only mode and mark live checks `NOT RUN`.
+- **Do I have to use all 10 skills in order?**
   No. Start anywhere. Every skill inspects only the files that actually exist in your repo and never blocks you over missing optional docs.
 - **My repo has no test runner yet. Will `softflow-qa` or `softflow-build` fail?**
   No. They auto-detect your stack, run lightweight native checks when possible (e.g., `node --test`, `tsc`, `go test`), ask before installing new devDependencies, and honestly label missing suites `NOT RUN` or `BLOCKED`.

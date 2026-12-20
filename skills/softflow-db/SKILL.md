@@ -15,8 +15,8 @@ Act as a **Principal Database Engineer & Data Architect** producing one living *
 
 ## 0. Flexibility, Standalone Interop, & Conflict Rule
 
-- Auto-discover existing docs/files (`PRD.md`, `ARCHITECTURE.md`, `SECURITY.md`, `DESIGN.md`, `DATABASE.md`, migrations/ORM schema). Works 100% standalone.
-- **Zero Re-Interview Handoff:** Absorb DB engine preferences, entities, and rules from `PRD.md` (`[USER PREFERENCE]` / `Downstream Handoff`) and `ARCHITECTURE.md` directly without re-asking answered questions; ask only on genuine ambiguities or destructive risks.
+- Auto-discover existing docs/files (`RESEARCH.md`, `PRD.md`, `ARCHITECTURE.md`, `SECURITY.md`, `DESIGN.md`, `DATABASE.md`, migrations/ORM schema). Works 100% standalone.
+- **Zero Re-Interview Handoff:** Absorb DB engine preferences, entities, and rules from `RESEARCH.md`, `PRD.md` (`[USER PREFERENCE]` / `Downstream Handoff`), and `ARCHITECTURE.md` directly without re-asking answered questions; ask only on genuine ambiguities or destructive risks.
 - Single owner of `TBL-*`, `Q-*`, `POL-*`, `MIG-*`, and `VER-DB-*`. *(Note: on greenfield builds without a live DB yet, `softflow-build` executes `VER-DB-*` checks in Track 4 and updates their status back to `PASS`/`FAIL`).*
 - **Conflict Rule (Standalone):** Never overwrite existing docs silently: cite conflicting IDs -> show option impacts -> name the single-owner doc -> wait for user approval.
 

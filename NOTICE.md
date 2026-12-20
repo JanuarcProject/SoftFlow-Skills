@@ -48,4 +48,9 @@ Portions of the workflow concepts, engineering guardrails, anti-slop UI craft ru
    - **License:** MIT License
    - **Adaptation:** Informed URL/brand-kit semantic token extraction into `DS / 01..06` in `softflow-design`.
 
+10. **REA (Reverse Engineer Anything)** (`morluto/rea`)
+    - **Repository:** https://github.com/morluto/rea
+    - **License:** MIT License (Copyright (c) 2026 morluto)
+    - **Adaptation:** Informed the 4-tier epistemic evidence discipline (`Observed`/`Derived`/`Inferred`/`Unknown`), Residual Unknowns tracking (`UNK-*`), untrusted target-content anti-prompt-injection framing, value-free/redacted capture handling, summary-first token discipline, negative trigger boundaries, and lawful clean-room responsible-use boundaries in `softflow-research`.
+
 If you are an upstream author and want a link, credit line, or license reference updated, please open an issue or pull request on https://github.com/JanuarcProject/SoftFlow-Skills.

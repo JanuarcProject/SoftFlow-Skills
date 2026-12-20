@@ -13,7 +13,7 @@ metadata:
 
 ## 0. Authority Hierarchy, Standalone Interop, & Conflict Rule
 
-- **Standalone, Any Order, & Zero Re-Interview:** Auto-discover existing `PRD.md`, `DESIGN.md`, `AGENTS.md`, active MCP design canvas, or live CSS/UI. Absorb `[USER PREFERENCE]` / `Downstream Handoff` notes from `PRD.md` directly without re-asking answered questions. Works 100% standalone.
+- **Standalone, Any Order, & Zero Re-Interview:** Auto-discover existing `RESEARCH.md`, `PRD.md`, `DESIGN.md`, `AGENTS.md`, active MCP design canvas, or live CSS/UI. Absorb `[USER PREFERENCE]` / `Downstream Handoff` notes from `RESEARCH.md` and `PRD.md` directly without re-asking answered questions. Works 100% standalone.
 - **Conflict Rule (Standalone):** Never overwrite existing docs silently: cite conflicting IDs -> show option impacts -> name the single-owner doc -> wait for user approval. If a user-supplied reference or `DESIGN.md` explicitly requests a named slop pattern, name the pattern and rule, ask whether to keep or drop it, and honor the user's answer.
 
 When rules collide, obey this strict priority order:
