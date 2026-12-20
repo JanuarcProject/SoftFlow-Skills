@@ -1,16 +1,16 @@
 ---
 name: softflow
 description: >-
-  Route software engineering tasks across 10 modular development workflow skills (from lawful product/API/OSS research through PRD, design, arch, DB, plan, agents, build, QA, and security) with optional role profiles, Foundation Pack, Ship Pipeline, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of building software.
+  Route software engineering tasks across 11 modular development workflow skills (research, PRD, Design Suite [design + motion], arch, DB, plan, agents, build, QA, and security) with optional role profiles, Foundation Pack, Ship Pipeline, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of building software.
 license: MIT
 metadata:
-  version: "1.9"
+  version: "2.0"
 ---
 
 # SoftFlow — Modular Software Engineering Workflow Router
 
-1. **Language Separation:** Discuss and write engineering docs (`RESEARCH.md`, `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
-2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 10 skills at once. If unclear, ask in one concise sentence listing the options. *(Exceptions: **Foundation Pack** loads planning skills sequentially after user confirmation; **Ship Pipeline** auto-chains `build -> qa -> security` one stage at a time).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
+1. **Language Separation:** Discuss and write engineering docs (`RESEARCH.md`, `PRD.md`, `DESIGN.md`, `MOTION.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
+2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 11 skills at once. If unclear, ask in one concise sentence listing the options. *(Exceptions: **Foundation Pack** loads planning skills sequentially after user confirmation; **Ship Pipeline** auto-chains `build -> qa -> security` one stage at a time).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
 3. **Any Order, Any Count:** Users can invoke 1 skill standalone, run the **Foundation Pack** for fast kickoff, run the **Ship Pipeline** for 1-command `Build -> QA -> Security` delivery, or combine any subset in any order. Every skill reads only files/canvases that actually exist.
 
 ## Optional Fast-Track 1: Foundation Pack Mode *(Planning — Mandatory User Confirmation)*
@@ -40,7 +40,8 @@ If a connected workspace or design MCP exposes active user selections or review 
 | :--- | :--- | :--- |
 | Lawful research on reference websites/apps, design/motion inspiration, public APIs, OSS libs | `../softflow-research/SKILL.md` | `RESEARCH.md` |
 | Clarify idea, scope, requirements, acceptance criteria | `../softflow-prd/SKILL.md` | `PRD.md` |
-| Design UI/UX, copy a reference screenshot, redesign screens | `../softflow-design/SKILL.md` | `DESIGN.md` + Canvas |
+| Design UI/UX, copy a reference screenshot, redesign screens *(Design Suite)* | `../softflow-design/SKILL.md` | `DESIGN.md` + Canvas |
+| Add/choreograph scroll animations, staggered reveals, smooth scroll, micro-motion *(Design Suite)* | `../softflow-motion/SKILL.md` | `MOTION.md` / Motion Layer |
 | Choose tech stack, system boundaries, API contracts, ADRs | `../softflow-arch/SKILL.md` | `ARCHITECTURE.md` |
 | Design database tables, constraints, RLS, indexes, migrations | `../softflow-db/SKILL.md` | `DATABASE.md` |
 | Break work into an ordered implementation checklist | `../softflow-plan/SKILL.md` | `PLAN.md` |
@@ -57,17 +58,17 @@ If a connected workspace or design MCP exposes active user selections or review 
 | :--- | :--- | :--- |
 | **Product Engineer** | `(research)` -> `prd` -> `design` -> `arch` -> `build` -> `qa` | User value end-to-end, fast verified shipping |
 | **Full-Stack Engineer** | `plan` -> `build` -> `qa` -> `security` | Cohesive FE/BE/DB delivery, surgical diffs |
-| **Frontend Engineer** | `design` -> `build` -> `qa` | Design Bible fidelity, a11y, responsive `1440->320px` |
+| **Frontend Engineer** | `design` -> `build` -> `(motion)` -> `qa` | Design Bible fidelity, 60fps motion, a11y, responsive `1440->320px` |
 | **Backend / API Engineer** | `(research)` -> `arch` -> `db` -> `build` -> `qa` -> `security` | API contracts, DB integrity, auth/RLS, idempotency |
 | **Software Architect** | `(research)` -> `prd` -> `arch` -> `db` -> `plan` | Boundaries, data flow, `ADR-*` exit costs, `FIT-*` |
 | **QA Engineer** | `qa` *(reads existing docs/code)* | Risk-based tests, edge cases, automation, regression |
 | **Security Engineer** | `security` *(reads existing docs/code)* | Threat modeling, M1–M16, Anomaly Hunt, `CHAIN-*` |
 
-## Canonical ID Registry *(Single-Owner Traceability Across All 10 Skills)*
+## Canonical ID Registry *(Single-Owner Traceability Across All 11 Skills)*
 
 - **`RESEARCH.md`:** `COMP-*`, `FLOW-REF-*`, `TECH-REF-*`, `DES-REF-*`, `MOTION-REF-*`, `OSS-*`, `GAP-*`, `UNK-*`
 - **`PRD.md`:** `GOAL-*`, `FEAT-*`, `REQ-*`, `BR-*`, `STATE-*`, `FLOW-*`, `SCR-*`, `NFR-*`, `FUTURE-*`, `RISK-*`
-- **`DESIGN.md`:** `DS / 01..06`, `SCR-*` *(visual spec)*, `CMP-*`, `AST-*`
+- **`DESIGN.md` & `MOTION.md` *(Design Suite)*:** `DS / 01..06`, `SCR-*` *(visual spec)*, `CMP-*`, `AST-*`, `MOT-*`
 - **`ARCHITECTURE.md`:** `MOD-*`, `API-*`, `BOUND-*`, `ADR-*`, `FIT-*`, `RISK-ARCH-*`
 - **`DATABASE.md`:** `TBL-*`, `POL-*`, `Q-*`, `MIG-*`, `VER-DB-*`
 - **`PLAN.md`:** `T-*`, `T-QA-*`, `T-SEC-*`

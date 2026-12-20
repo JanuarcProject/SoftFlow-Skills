@@ -4,7 +4,7 @@ description: >-
   Design distinctive, non-slop UI/UX systems from scratch using 6 category-specific taste profiles, copy or adapt reference screenshots and brand URLs (Priority #1), extend existing app UIs, and wire interactive prototypes into a verified DESIGN.md (with or without MCP tools). Use when the user asks to design screens, copy a reference UI, create a design system, or unslop/redesign an interface.
 license: MIT
 metadata:
-  version: "1.9"
+  version: "2.0"
 ---
 
 # SoftFlow Design — Reference-Faithful, Anti-Slop, & Verified UI/UX
@@ -73,7 +73,7 @@ When rules collide, obey this strict priority order:
 - **Step 2 — 3 Taste Dials *(Auto-Set by Category; Overridable Anytime in Chat)*:**
   - **`Layout Variance (1–10)`:** `1–3` crisp symmetry · `4–6` structured grids · `7–9` editorial/asymmetric (**Anti-Center Bias:** ban generic centered Hero/H1).
   - **`Visual Density (1–10)`:** `1–3` airy/editorial · `4–6` balanced UI · `7–9` dense operational (**Anti-Card Overuse:** replace boxed cards with hairline dividers + whitespace).
-  - **`Motion Intensity (1–10)`:** `1–3` instant/calm (Category `#4` operational tools) · `4–6` tactile (`120–180ms`, `:active` press feedback) · `7–9` user-triggered **scroll & entrance choreography** for `#1 Landing Page`, `#2 Brand & E-Commerce`, & `#6 Editorial` *(sticky section storytelling, scroll-linked scale/fade, staggered reveal, swatch crossfade — GPU `transform`/`opacity` only via CSS `animation-timeline: view()`, `Motion`, or `GSAP ScrollTrigger`, zero native-scroll hijacking, zero looping decorative slop, mandatory `prefers-reduced-motion` fallback)*.
+  - **`Motion Intensity (1–10)`:** `1–3` instant/calm (Category `#4` operational tools) · `4–6` tactile (`120–180ms`, `:active` press feedback) · `7–9` user-triggered **scroll & entrance choreography** for `#1 Landing Page`, `#2 Brand & E-Commerce`, & `#6 Editorial` *(for full scroll choreography, smooth scroll, staggered reveals, and Design x Motion compatibility checks, hand off to the Design Suite companion **`../softflow-motion/SKILL.md`** after the static layout is locked)*.
 - **Step 3 — 4-Line Direction + Logo-Swap Test *(Never Skip)*:**
   1. **Product:** What it does and for whom in 1 plain sentence.
   2. **Character:** 2–3 concrete words (e.g., `calm, exact, tactile` — ban empty clichés: *clean, modern, sleek, minimal, premium*).

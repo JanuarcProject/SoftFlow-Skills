@@ -1,0 +1,7 @@
+Follow the attached softflow-motion SKILL.md (or invoke /softflow-motion in a CLI agent).
+
+Target page / components: [e.g., Landing page hero, feature showcase, and product grid in src/pages/Home.tsx]
+Motion feel I want: [e.g., Smooth desktop scroll, 1-by-1 staggered card entrance reveals, sticky product showcase, and subtle tactile hover/press feedback]
+Reference (optional): [e.g., MOTION-REF-01 in RESEARCH.md, or attached 5-10s scroll video]
+
+Inspect the existing static layout first and run the Motion Compatibility Gate before writing code: if any requested animation conflicts with my layout or density, stop and offer Options A / B / C. Keep all motion GPU-only (transform/opacity), preserve native mobile touch scroll, clean up observers/ScrollTriggers on unmount, and enforce prefers-reduced-motion.

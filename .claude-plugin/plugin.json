@@ -1,7 +1,7 @@
 {
   "name": "softflow-skills",
-  "version": "1.9.1",
-  "description": "Modular AI Software Development Workflow Skills (1 lightweight router + 10 single-file capability skills from lawful research through PRD, design, arch, DB, plan, agents, build, QA, and security with Foundation Pack, Ship Pipeline, PASS/FAIL/NOT RUN/BLOCKED verification, and conflict resolution).",
+  "version": "2.0.0",
+  "description": "Modular AI Software Development Workflow Skills (1 lightweight router + 11 single-file capability skills covering research, PRD, Design Suite [design + motion], arch, DB, plan, agents, build, QA, and security with Foundation Pack, Ship Pipeline, PASS/FAIL/NOT RUN/BLOCKED verification, and conflict resolution).",
   "author": {
     "name": "JanuarcProject",
     "url": "https://github.com/JanuarcProject"
@@ -13,6 +13,7 @@
     "./skills/softflow-research",
     "./skills/softflow-prd",
     "./skills/softflow-design",
+    "./skills/softflow-motion",
     "./skills/softflow-arch",
     "./skills/softflow-db",
     "./skills/softflow-plan",
