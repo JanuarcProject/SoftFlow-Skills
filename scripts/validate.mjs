@@ -124,7 +124,25 @@ for (const folder of skillFolders) {
   }
   totalDescChars += desc.length;
   const words = raw.trim().split(/\s+/).length;
-  info.push(`  ${folder.padEnd(18)} | desc=${String(desc.length).padStart(3)} chars | total=${String(words).padStart(4)} words`);
+
+  // Validate progressive-disclosure child references (references/*.md)
+  const refMatches = [...new Set([...raw.matchAll(/references\/([a-z0-9-]+\.md)/g)].map((m) => m[1]))];
+  const refsDir = path.join(skillsDir, folder, "references");
+  const diskRefs = fs.existsSync(refsDir)
+    ? fs.readdirSync(refsDir).filter((f) => f.endsWith(".md")).sort()
+    : [];
+  for (const refName of refMatches) {
+    if (!fs.existsSync(path.join(refsDir, refName))) {
+      fail(`skills/${folder}/SKILL.md: broken child reference references/${refName}`);
+    }
+  }
+  for (const diskRef of diskRefs) {
+    if (!refMatches.includes(diskRef)) {
+      fail(`skills/${folder}/references/${diskRef}: orphan child file not linked from SKILL.md`);
+    }
+  }
+  const refNote = diskRefs.length > 0 ? ` | refs=${diskRefs.length}` : "";
+  info.push(`  ${folder.padEnd(18)} | desc=${String(desc.length).padStart(3)} chars | total=${String(words).padStart(4)} words${refNote}`);
 }
 
 // 2. Validate router links in skills/softflow/SKILL.md

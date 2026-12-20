@@ -8,7 +8,7 @@
 
 SoftFlow keeps **vibe coding and AI-assisted software development** fast, disciplined, and verifiable without forcing a heavy runtime framework or locking you into one coding agent.
 
-- **1 Lightweight Router + 11 Self-Contained Skills:** Each skill is a single concise `SKILL.md` file conforming to the open `agentskills.io` frontmatter spec, with zero subfolder bloat.
+- **1 Lightweight Router + 11 Progressive-Disclosure Skills:** Conforms to the open `agentskills.io` spec. Every skill stays lean at ~700-1,600 words in `SKILL.md`; the 4 deepest skills (`research`, `design`, `build`, `security`) split specialized modules into auto-loaded `references/*.md` child files to save 40-55% tokens per session.
 - **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), run the confirm-first **Foundation Pack** for planning, run the **Ship Pipeline** for 1-command `Build -> QA -> Security` delivery, or combine any subset on greenfield or brownfield repos.
 - **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, or Security Engineer as a flexible lens, never a hard cage.
 - **Multi-Language Aware:** Discuss and write engineering docs in whatever language you chat in (English, Indonesian, Japanese, Spanish, Arabic, etc.), while keeping **in-app UI copy** locked to your target product language.
@@ -101,8 +101,8 @@ Copy the `skills/` folders into your agent's skills directory (e.g., `.cursor/sk
 
 ### Option 5: Plain Web Chat (Gemini, ChatGPT, Claude Web, No MCP Required)
 No CLI or MCP setup needed:
-1. Upload **1** `SKILL.md` file directly into chat (e.g., `skills/softflow-design/SKILL.md` or `skills/softflow-qa/SKILL.md`). Every skill is single-file and self-contained.
-2. Attach your reference image, screenshot, or code snippet if relevant.
+1. Upload the `SKILL.md` file directly into chat (e.g., `skills/softflow-design/SKILL.md` or `skills/softflow-qa/SKILL.md`). Core rules always work standalone. For `research`, `design`, `build`, or `security`, optionally also attach the 1 matching file from its `references/` folder when you need that specific deep track (e.g., `references/reference-copy.md` when copying a screenshot).
+2. Attach your reference image, screenshot, scroll video, or code snippet if relevant.
 3. Paste a starter prompt from [`prompts/en/`](prompts/en/) (works in both CLI agents and plain web chats) and write in your preferred language.
 
 ---
@@ -169,17 +169,17 @@ SoftFlow-Skills/
 │   └── validate.mjs
 ├── skills/
 │   ├── softflow/SKILL.md
-│   ├── softflow-research/SKILL.md
+│   ├── softflow-research/             # SKILL.md + references/{visual-motion-discovery,product-api-oss}.md
 │   ├── softflow-prd/SKILL.md
-│   ├── softflow-design/SKILL.md
+│   ├── softflow-design/               # SKILL.md + references/{reference-copy,taste-categories,mcp-prototypes}.md
 │   ├── softflow-motion/SKILL.md
 │   ├── softflow-arch/SKILL.md
 │   ├── softflow-db/SKILL.md
 │   ├── softflow-plan/SKILL.md
 │   ├── softflow-agents/SKILL.md
-│   ├── softflow-build/SKILL.md
+│   ├── softflow-build/                # SKILL.md + references/frontend-ui-guards.md
 │   ├── softflow-qa/SKILL.md
-│   └── softflow-security/SKILL.md
+│   └── softflow-security/             # SKILL.md + references/{audit-catalog-m1-m16,dynamic-chaining}.md
 ├── LICENSE
 ├── NOTICE.md
 └── README.md
@@ -193,7 +193,7 @@ Run the built-in validator locally (requires Node.js 18+):
 ```bash
 node scripts/validate.mjs
 ```
-It checks YAML frontmatter syntax, allowed `agentskills.io` keys, `description` length (`<= 1024` chars), folder-to-`name` match, `plugin.json` schema (`author` object + valid paths), router targets, and zero em dashes in `README.md`. The same check runs automatically on every push/PR via `.github/workflows/validate.yml`.
+It checks YAML frontmatter syntax, allowed `agentskills.io` keys, `description` length (`<= 1024` chars), folder-to-`name` match, `references/*.md` link integrity (zero broken or orphan child files), `plugin.json` schema (`author` object + valid paths), router targets, and zero em dashes in `README.md`. The same check runs automatically on every push/PR via `.github/workflows/validate.yml`.
 
 ---
 
@@ -212,7 +212,7 @@ It checks YAML frontmatter syntax, allowed `agentskills.io` keys, `description` 
 
 ## Contributing
 
-Contributions, issue reports, and benchmark test cases in `evals/scenarios.md` are welcome. Please keep every skill concise, single-file (`SKILL.md`), compliant with `node scripts/validate.mjs`, and grounded in verifiable engineering workflows.
+Contributions, issue reports, and benchmark test cases in `evals/scenarios.md` are welcome. Please keep every `SKILL.md` concise (splitting heavy optional modules into `references/*.md` when justified), compliant with `node scripts/validate.mjs`, and grounded in verifiable engineering workflows.
 
 ---
 
