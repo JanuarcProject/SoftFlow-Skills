@@ -4,7 +4,7 @@ description: >-
   Route software engineering tasks across 10 modular development workflow skills (from lawful product/API/OSS research through PRD, design, arch, DB, plan, agents, build, QA, and security) with optional role profiles, Foundation Pack, Ship Pipeline, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of building software.
 license: MIT
 metadata:
-  version: "1.8"
+  version: "1.9"
 ---
 
 # SoftFlow — Modular Software Engineering Workflow Router
@@ -38,7 +38,7 @@ If a connected workspace or design MCP exposes active user selections or review 
 
 | User Intent / Task | Target Skill | Primary Artifact |
 | :--- | :--- | :--- |
-| Lawful research on reference websites/apps, public APIs, ecosystems, OSS libs | `../softflow-research/SKILL.md` | `RESEARCH.md` |
+| Lawful research on reference websites/apps, design/motion inspiration, public APIs, OSS libs | `../softflow-research/SKILL.md` | `RESEARCH.md` |
 | Clarify idea, scope, requirements, acceptance criteria | `../softflow-prd/SKILL.md` | `PRD.md` |
 | Design UI/UX, copy a reference screenshot, redesign screens | `../softflow-design/SKILL.md` | `DESIGN.md` + Canvas |
 | Choose tech stack, system boundaries, API contracts, ADRs | `../softflow-arch/SKILL.md` | `ARCHITECTURE.md` |
@@ -65,7 +65,7 @@ If a connected workspace or design MCP exposes active user selections or review 
 
 ## Canonical ID Registry *(Single-Owner Traceability Across All 10 Skills)*
 
-- **`RESEARCH.md`:** `COMP-*`, `FLOW-REF-*`, `TECH-REF-*`, `OSS-*`, `GAP-*`, `UNK-*`
+- **`RESEARCH.md`:** `COMP-*`, `FLOW-REF-*`, `TECH-REF-*`, `DES-REF-*`, `MOTION-REF-*`, `OSS-*`, `GAP-*`, `UNK-*`
 - **`PRD.md`:** `GOAL-*`, `FEAT-*`, `REQ-*`, `BR-*`, `STATE-*`, `FLOW-*`, `SCR-*`, `NFR-*`, `FUTURE-*`, `RISK-*`
 - **`DESIGN.md`:** `DS / 01..06`, `SCR-*` *(visual spec)*, `CMP-*`, `AST-*`
 - **`ARCHITECTURE.md`:** `MOD-*`, `API-*`, `BOUND-*`, `ADR-*`, `FIT-*`, `RISK-ARCH-*`

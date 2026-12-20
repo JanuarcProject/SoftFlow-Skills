@@ -21,7 +21,7 @@ SoftFlow keeps **vibe coding and AI-assisted software development** fast, discip
 | Skill | Role in SDLC | Primary Output | Highlights |
 | :--- | :--- | :--- | :--- |
 | **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill *(or Fast-Tracks)* | 8 Operating Profiles, **Foundation Pack** (planning fast-track), **Ship Pipeline** (auto-chained `Build -> QA -> Security`), Canonical ID Registry, `PASS/FAIL/NOT RUN/BLOCKED`, 5-Step Conflict Resolution, Risk-Scaled Gates |
-| **`softflow-research`** | Lawful Product, API, & OSS Discovery | `RESEARCH.md` | Autonomous full-agent or Chat-Only research across UX flows (`FLOW-REF-*`), public API/SDK/ecosystems (`TECH-REF-*`), OSS equivalents & licenses (`OSS-*`), clean-room `GAP-*`, strict `[OBSERVED]/[DERIVED]/[INFERRED]/[UNKNOWN]` evidence labels, redacted captures, anti-prompt-injection |
+| **`softflow-research`** | Lawful Product, Design, API, & OSS Discovery | `RESEARCH.md` | Autonomous full-agent or Chat-Only research across UX flows (`FLOW-REF-*`), category design & scroll/motion references (`DES-REF-*`, `MOTION-REF-*`), public API/SDK/ecosystems (`TECH-REF-*`), OSS equivalents & licenses (`OSS-*`), clean-room `GAP-*`, strict `[OBSERVED]/[DERIVED]/[INFERRED]/[UNKNOWN]` evidence labels, redacted captures, anti-prompt-injection |
 | **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech tracks (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full`, QA-testable Positive+Negative AC, Zero Lost Brain-Dump handoff |
 | **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), **6-Category Taste Engine** (Landing Page, Brand/E-Commerce, Mobile App, Web App/Dashboard, Place/Service, Editorial/Media + hybrid support + 3 taste dials), Priority #1 reference/URL copy + `AST-*`, **Calm UI** (silence when healthy, zero PRD/Arch leaks), Distill pass, native prototype wiring + Chat-Only fallback |
 | **`softflow-arch`** | System Architecture & API Contracts | `ARCHITECTURE.md` | `MOD-*`, `API-*` (included in Lean when endpoints exist), `BOUND-*`, `ADR-*` with exit costs, `FIT-*` fitness checks |
@@ -197,7 +197,7 @@ It checks YAML frontmatter syntax, allowed `agentskills.io` keys, `description` 
 ## Troubleshooting & FAQ
 
 - **Do I need to install MCP servers to use `softflow-design` or `softflow-research`?**
-  No. If an MCP design tool (FigCraft, Figma, Canva, etc.) or Search MCP (Brave, Tavily, Exa, Firecrawl, Context7, GitHub) is active, SoftFlow uses it automatically alongside built-in web search/browser tools. If not (such as in plain offline web chats), both skills switch seamlessly to Chat-Only mode and mark live checks `NOT RUN`.
+  No. Both skills work out of the box with built-in web search/browser tools or in plain offline web chats (Chat-Only mode, marking live checks `NOT RUN`). If you want automated live token extraction or browser inspection, optional open-source MCPs such as `dembrandt` (MIT, design tokens), `playwright-mcp` (Apache 2.0), `chrome-devtools-mcp`, FigCraft, Figma, or Search MCPs (Brave, Tavily, Exa, Context7) are detected and used automatically.
 - **Do I have to use all 10 skills in order?**
   No. Start anywhere. Every skill inspects only the files that actually exist in your repo and never blocks you over missing optional docs.
 - **My repo has no test runner yet. Will `softflow-qa` or `softflow-build` fail?**

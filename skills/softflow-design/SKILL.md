@@ -4,7 +4,7 @@ description: >-
   Design distinctive, non-slop UI/UX systems from scratch using 6 category-specific taste profiles, copy or adapt reference screenshots and brand URLs (Priority #1), extend existing app UIs, and wire interactive prototypes into a verified DESIGN.md (with or without MCP tools). Use when the user asks to design screens, copy a reference UI, create a design system, or unslop/redesign an interface.
 license: MIT
 metadata:
-  version: "1.7"
+  version: "1.9"
 ---
 
 # SoftFlow Design — Reference-Faithful, Anti-Slop, & Verified UI/UX
@@ -37,7 +37,7 @@ When rules collide, obey this strict priority order:
 - **Full Redesign (Replaces — Only When Explicitly Requested):** Treat the old look as anti-reference and build a cohesive new Design System using Path 3.
 
 ### Path 2 — Copy / Adapt from Reference Image or Brand URL *(Design-System-First + 4 Fidelity Levels + 8D Assets)*
-- **URL / Brand-Kit Extraction *(Hue Method — When User Gives a Website URL or Brand Name)*:** Inspect or measure the live brand's real visual DNA (semantic roles: `bg`, `surface`, `ink`, `muted`, `border`, `accent`, font families/weights, corner radii, spacing rhythm, and tone of voice) directly into `DS / 01..06` so every new screen stays unmistakably on-brand rather than drifting to generic defaults. *(If live URL inspection is unavailable/blocked, ask for 1–2 screenshots or note visually estimated tokens honestly).*
+- **URL / Brand-Kit & Motion Extraction *(When User Gives a Website URL, Brand Name, or `RESEARCH.md` `DES-REF-*`/`MOTION-REF-*`)*:** Measure the live brand's real visual DNA (semantic roles: `bg`, `surface`, `ink`, `muted`, `border`, `accent`, font families/weights, corner radii, spacing rhythm, and tone of voice) using any active browser/DevTools/design-token MCP (`dembrandt`, `design-extract`, `chrome-devtools-mcp`, `playwright-mcp`) or absorb `DES-REF-*`/`MOTION-REF-*` from `RESEARCH.md` directly into `DS / 01..06` so every new screen stays on-brand. *(If live URL inspection is blocked by anti-bot/login or unavailable, stop without bypassing, ask for 1–2 screenshots or a 5–10s scroll clip if motion matters, or note visually estimated tokens honestly).*
 - **Step 1 — Dissect & Build Master Design System First *(Mandatory Before Drawing Any Screen)*:**
   - Dissect **all** references + `PRD.md`/brief together to list the full menu/screen inventory (`SCR-01..NN`) and every needed component (`CMP-*`), including PRD components absent from the reference.
   - Separate **Semantic UI Layers** (editable components) from **Raster/Visual Assets** (`AST-*`; never crop screenshots with baked UI text).
@@ -73,7 +73,7 @@ When rules collide, obey this strict priority order:
 - **Step 2 — 3 Taste Dials *(Auto-Set by Category; Overridable Anytime in Chat)*:**
   - **`Layout Variance (1–10)`:** `1–3` crisp symmetry · `4–6` structured grids · `7–9` editorial/asymmetric (**Anti-Center Bias:** ban generic centered Hero/H1).
   - **`Visual Density (1–10)`:** `1–3` airy/editorial · `4–6` balanced UI · `7–9` dense operational (**Anti-Card Overuse:** replace boxed cards with hairline dividers + whitespace).
-  - **`Motion Intensity (1–10)`:** `1–3` instant/calm · `4–6` tactile (`120–180ms`, `:active` press feedback) · `7–9` entrance choreography on landing/showcase *(never looping pulse/float/shimmer on chrome)*.
+  - **`Motion Intensity (1–10)`:** `1–3` instant/calm (Category `#4` operational tools) · `4–6` tactile (`120–180ms`, `:active` press feedback) · `7–9` user-triggered **scroll & entrance choreography** for `#1 Landing Page`, `#2 Brand & E-Commerce`, & `#6 Editorial` *(sticky section storytelling, scroll-linked scale/fade, staggered reveal, swatch crossfade — GPU `transform`/`opacity` only via CSS `animation-timeline: view()`, `Motion`, or `GSAP ScrollTrigger`, zero native-scroll hijacking, zero looping decorative slop, mandatory `prefers-reduced-motion` fallback)*.
 - **Step 3 — 4-Line Direction + Logo-Swap Test *(Never Skip)*:**
   1. **Product:** What it does and for whom in 1 plain sentence.
   2. **Character:** 2–3 concrete words (e.g., `calm, exact, tactile` — ban empty clichés: *clean, modern, sleek, minimal, premium*).
