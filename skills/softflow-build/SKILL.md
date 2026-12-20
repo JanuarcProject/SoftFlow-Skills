@@ -4,7 +4,7 @@ description: >-
   Write verified production code for new projects, feature additions, refactors, or known bugfixes using impact-first auditing, surgical diffs, sibling sweeps, deterministic gates, and automatic Ship Pipeline handoff to QA and Security. Use when the user asks to implement features, build from PLAN.md, refactor code, or patch a bug.
 license: MIT
 metadata:
-  version: "1.6"
+  version: "1.7"
 ---
 
 # SoftFlow Build — Precision Execution, 3-Phase Anti-Loop, & Zero-Dummy Code
@@ -60,7 +60,7 @@ Act as a **Principal Full-Stack & Design Systems Engineer** delivering complete,
 ## 3. UI Extraction & Frontend Craft Guards *(When Project Has UI)*
 
 - **Asset Export:** Follow the active MCP tool's live export schema *(for FigCraft or single-target tools, export 1 `node_id` per call)*.
-- **UI Guards *(Synced with `softflow-design` v1.6 — Zero Slop)*:**
+- **UI Guards *(Synced with `softflow-design` v1.7 — Zero Slop)*:**
   - **Inherit Existing Design Bible:** Never overwrite an existing app's palette, font, radii, shell, or component family into a sterile gray wireframe.
   - **Zero Internal, PRD, or Architecture Leaks *(Even in Developer Tools)*:** Never expose internal spec IDs (`REQ-*`, `SCR-*`, `MOD-*`, `API-*`, `TBL-*`, `ADR-*`, `NFR-*`, `SECREQ-*`, `VULN-*`), backend/infrastructure plumbing (file-system/concurrency/cache/queue internals, `HttpOnly`, `RLS`, `JWT`, `RBAC`, `ORM`, `SSR`, `snake_case` table/column names, `/api/...` routes, internal host/port bindings, raw error enums like `ERR_CONFLICT`, stack traces, or default credentials) in UI chrome, labels, subtitles, badges, or error headlines. **Only exception:** actual user-owned content/input being viewed or edited (e.g., an open document, code editor, or terminal log)—never your own app chrome.
   - **Calm UI — Silence When Healthy:** Never render permanent green dots, pulsing rings, or persistent pills (`● Connected`, `● Synced`, `● Saved`, `● Live`, `● Online`, `● Active`, `● Verified`) in headers, sidebars, or footers just to report normal operation. Show a calm, actionable notice **only** when disconnected, degraded, or needing user action.
