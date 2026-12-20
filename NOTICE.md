@@ -2,23 +2,30 @@
 
 SoftFlow Skills is licensed under the [MIT License](LICENSE), Copyright (c) 2026 JanuarcProject.
 
-Portions of the workflow concepts, engineering guardrails, and UI/security audit principles in this repository were adapted or inspired by open-source community work. Where third-party methodologies informed our rules, all instructions in `skills/` have been rewritten and restructured for SoftFlow's modular SDLC architecture.
+Portions of the workflow concepts, engineering guardrails, anti-slop UI craft rules, and security audit principles in this repository were adapted or inspired by open-source community work. Where third-party methodologies informed our rules, all instructions in `skills/` have been rewritten and integrated into SoftFlow's modular single-file architecture.
 
-## Community References & Licenses
+## Community References & Verified Licenses
 
-1. **unslop** by Damir Sokolovsky
+1. **unslop** by Damir Sokolovsky (`@heydamir`)
+   - **Repository:** https://github.com/heydamir/unslop
    - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
-   - **Reference:** https://github.com/damirsokolovsky/unslop (verify latest upstream URL if moved)
-   - **Changes / Adaptation:** Informed deterministic UI contrast checks, anti-generic layout craft, and responsive/RTL frontend polish in `softflow-design` and `softflow-build`; rewritten into SoftFlow's context-based priority hierarchy and single-file format.
+   - **Changes / Adaptation:** Informed quiet-chrome color ramp discipline, 4-line product direction, `4px` spacing rhythm, nested radius math, restrained typography/motion, anti-template visual checks, and RTL frontend polish in `softflow-design` and `softflow-build`.
 
-2. **andrej-karpathy-skills** (community skill distillations of Andrej Karpathy's LLM coding guidelines)
-   - **Adaptation:** Informed the pre-coding clarification, minimal/surgical diff, and goal-driven verification principles in `softflow-agents` and `softflow-build`; rewritten concisely in original phrasing.
+2. **impeccable** by Paul Bakaus (`pbakaus`)
+   - **Repository:** https://github.com/pbakaus/impeccable
+   - **License:** Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+   - **Changes / Adaptation:** Informed the Craft Floor hard bans (no kicker/eyebrow pills above `H1`, no nested cards, no decorative colored left stripes), Distill subtraction pass, surface modes (`Operate`/`Persuade`/`Read`/`Experience`), and actionable UI copy/error principles (`clarify`) in `softflow-design` and `softflow-build`.
 
-3. **Anthropic `frontend-design`**, **`impeccable`**, **`design-taste-frontend`**, **`antislop-ui`**
-   - **Adaptation:** Informed anti-generic visual craft principles and avoiding sterile wireframes in `softflow-design`.
+3. **anti-slop (`antislop`)** by Miqdad Badjuber (`miqdadbadjuber`)
+   - **Repository:** https://github.com/miqdadbadjuber/anti-slop
+   - **License:** MIT License (Copyright (c) 2026 Miqdad Badjuber)
+   - **Changes / Adaptation:** Informed the Hard Gate vs. Purpose-Gate distinction, Logo-Swap uniqueness test, anti-sterile balance, zero dead/placebo controls, anti-decorative status dot & AI copywriting bans, and accessible semantics/performance mechanisms in `softflow-design` and `softflow-build`.
 
-4. **Claude-BugHunter** (`elementalsouls/Claude-BugHunter`)
-   - **Reference:** https://github.com/elementalsouls/Claude-BugHunter
+4. **andrej-karpathy-skills** (community skill distillations of Andrej Karpathy's LLM coding guidelines)
+   - **Adaptation:** Informed pre-coding clarification, minimal/surgical diffs, and goal-driven verification principles in `softflow-agents` and `softflow-build`; rewritten concisely in original phrasing.
+
+5. **Claude-BugHunter** (`elementalsouls/Claude-BugHunter`)
+   - **Repository:** https://github.com/elementalsouls/Claude-BugHunter
    - **Adaptation:** Informed developer-psychology Anomaly Hunt patterns, Attack Chaining (`CHAIN-*`), and 3-gate triage in `softflow-security`.
 
 If you are an upstream author and want a link, credit line, or license reference updated, please open an issue or pull request on https://github.com/JanuarcProject/SoftFlow-Skills.

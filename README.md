@@ -22,7 +22,7 @@ SoftFlow keeps **vibe coding and AI-assisted software development** fast, discip
 | :--- | :--- | :--- | :--- |
 | **`softflow`** | Workflow Router & Shared Rules | Lazy-loads 1 skill *(or Foundation Pack)* | 8 Operating Profiles, optional **Foundation Pack** (confirm-first cascade), full Canonical ID Registry, `PASS/FAIL/NOT RUN/BLOCKED`, 5-Step Conflict Resolution, Risk-Scaled Gates |
 | **`softflow-prd`** | Product Discovery & Requirements | `PRD.md` | Software/tech tracks (Web, Mobile, API/Backend-Only, CLI/Bot, Data/ETL), `Micro`/`Lean`/`Full`, QA-testable Positive+Negative AC, Zero Lost Brain-Dump handoff |
-| **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), 4-level reference copy + `AST-*`, batch approval for `>4` screens, live-schema MCP + native prototype wiring + Chat-Only fallback |
+| **`softflow-design`** | UI/UX Engineering & Reference Copy | `DESIGN.md` + Canvas | Design-System-First (`DS / 01..06`), 4-level reference copy + `AST-*`, **Calm UI** (silence when healthy, zero PRD/Arch leaks), strict anti-slop gates (`impeccable`/`unslop`/`anti-slop`), Distill pass, native prototype wiring + Chat-Only fallback |
 | **`softflow-arch`** | System Architecture & API Contracts | `ARCHITECTURE.md` | `MOD-*`, `API-*` (included in Lean when endpoints exist), `BOUND-*`, `ADR-*` with exit costs, `FIT-*` fitness checks |
 | **`softflow-db`** | Database Engineering & Integrity | `DATABASE.md` | `TBL-*`, anti-race SQL (`btree_gist` noted), engine-aware timestamps/email uniqueness, RLS `POL-*`, `EXPLAIN`, expand-and-contract `MIG-*` |
 | **`softflow-plan`** | Atomic Implementation Planning | `PLAN.md` | Atomic `<= 5`-file tasks (`[ ] -> [x]`), resume-safe, adapts cleanly to UI (with temporary `_seedAdapter` preview rule) or Backend-Only repos |
@@ -59,8 +59,8 @@ Tell the router (`softflow`) which role you want, or just describe your task dir
    A 1-line typo fix does not go through 7 gates; an auth/payment/schema release does.
 4. **Strict Separation Between QA and Security:**
    `softflow-qa` verifies *"Does it work accurately and without regressions?"* (`BUG-*`, `S0-S3`) while `softflow-security` verifies *"Can an attacker exploit or bypass it?"* (`VULN-*`, `Critical/High/Medium/Low`). Both use bounded Diff-Only Retests and explicit 4-line scoped stop gates (`SCOPED QA GATE PASSED` / `SCOPED AUDIT GATE PASSED`).
-5. **Context-Based Rules (Not Dogma):**
-   Rules adapt to context: monospace and technical labels are avoided as decoration in consumer/business UIs, but allowed naturally in developer tools, terminals, API consoles, or existing design systems.
+5. **Calm, Anti-Slop, Context-Aware UI:**
+   UI chrome speaks only the user's domain language (zero internal PRD/Architecture leaks even in developer tools), stays silent when healthy (no permanent green `Connected`/`Saved` dots; notify only on failure/disconnect), and enforces hard anti-slop craft gates grounded in `impeccable`, `unslop`, and `anti-slop`.
 6. **Zero Lost Brain-Dump & Zero Re-Interview Handoff:**
    Dump all your ideas, tech stack preferences, DB hints, and constraints once in `PRD.md` (`Technical Preferences & Downstream Handoff`). Downstream skills (`design`, `arch`, `db`, `plan`, `qa`, `security`) absorb and sync those decisions directly without asking you the same questions twice.
 7. **Optional Foundation Pack Fast-Track (Confirm-First):**
