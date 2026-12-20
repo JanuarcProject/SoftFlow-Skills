@@ -21,7 +21,7 @@ When a user dumps a full project idea + tech preferences and wants to avoid invo
 3. **Sequential Synced Execution:** Only after explicit approval (`"go"` / `"gas"` / `"go default"`), generate each applicable doc in order (skipping inapplicable ones, e.g., skip `DATABASE.md` for static frontend-only builds) with linked canonical IDs. **Keep `softflow-design` separate** so UI design stays interactive and visual.
 
 ## Workspace MCP Selection Awareness *(Optional)*
-If a connected workspace MCP exposes active user selections or review comments (e.g., `sf_get_selection` / `sf_get_pending_reviews` from SoftFlow Studio), read them first so revisions target the exact lines, canonical IDs, or design nodes the user sliced.
+If a connected workspace or design MCP exposes active user selections or review comments, read them first so revisions target the exact lines, canonical IDs, or design nodes the user selected.
 
 ## Capability Map *(Read ONLY the Matching Skill)*
 
