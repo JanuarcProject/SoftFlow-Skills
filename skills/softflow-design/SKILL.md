@@ -1,10 +1,10 @@
 ---
 name: softflow-design
 description: >-
-  Design consistent, non-slop UI/UX systems, copy or adapt reference screenshots, extend existing app UIs, and wire interactive prototypes into a verified DESIGN.md (with or without MCP design tools). Use when the user asks to design screens, copy a reference UI, create a design system, or unslop/redesign an interface.
+  Design distinctive, non-slop UI/UX systems from scratch using built-in domain design taste, copy or adapt reference screenshots and brand URLs, extend existing app UIs, and wire interactive prototypes into a verified DESIGN.md (with or without MCP tools). Use when the user asks to design screens, copy a reference UI, create a design system, or unslop/redesign an interface.
 license: MIT
 metadata:
-  version: "1.4"
+  version: "1.6"
 ---
 
 # SoftFlow Design — Reference-Faithful, Anti-Slop, & Verified UI/UX
@@ -36,7 +36,8 @@ When rules collide, obey this strict priority order:
 - **Local Revision (Preserves):** State brief assumptions (ask if ambiguous); preserve 100% of existing tokens and touch **only** the requested screen/area. Never flatten an existing brand into a gray wireframe.
 - **Full Redesign (Replaces — Only When Explicitly Requested):** Treat the old look as anti-reference and build a cohesive new Design System using Path 3.
 
-### Path 2 — Copy / Adapt from Reference Image *(Design-System-First + 4 Fidelity Levels + 8D Assets)*
+### Path 2 — Copy / Adapt from Reference Image or Brand URL *(Design-System-First + 4 Fidelity Levels + 8D Assets)*
+- **URL / Brand-Kit Extraction *(Hue Method — When User Gives a Website URL or Brand Name)*:** Inspect or measure the live brand's real visual DNA (semantic roles: `bg`, `surface`, `ink`, `muted`, `border`, `accent`, font families/weights, corner radii, spacing rhythm, and tone of voice) directly into `DS / 01..06` so every new screen stays unmistakably on-brand rather than drifting to generic defaults. *(If live URL inspection is unavailable/blocked, ask for 1–2 screenshots or note visually estimated tokens honestly).*
 - **Step 1 — Dissect & Build Master Design System First *(Mandatory Before Drawing Any Screen)*:**
   - Dissect **all** references + `PRD.md`/brief together to list the full menu/screen inventory (`SCR-01..NN`) and every needed component (`CMP-*`), including PRD components absent from the reference.
   - Separate **Semantic UI Layers** (editable components) from **Raster/Visual Assets** (`AST-*`; never crop screenshots with baked UI text).
@@ -53,14 +54,37 @@ When rules collide, obey this strict priority order:
 - **8-Dimension Asset Protocol (`AST-*`):** Before generating raster/3D assets, propose per `AST-*`: target `SCR-*`, mode (`Exact Reference Match` or `Modified Subject/Color/Style`), aspect ratio + background, and an 8-dim prompt *(subject, angle, lighting, hex palette, material/style, composition, ratio, background — zero baked text/watermarks)*. Inspect every generated PNG before placing.
 - **Unmatched PRD Screens:** Keep 100% of the locked Design System and design the best usable layout (Section 3). Label `Follow Reference Shape` vs. `Adapted Best Layout (Same DS)`.
 
-### Path 3 — Design from Scratch *(Direction-First, Anti-Slop, Anti-Sterile)*
+### Path 3 — Design from Scratch *(Built-In Design Taste Engine — No Reference Required)*
 - Read `PRD.md`/brief strictly for behind-the-scenes user goals and map the full menu/screen inventory (`SCR-01..NN`).
-- **Write the 4-Line Direction Before Drawing *(Never Skip — Unslop + Anti-Slop Principle)*:**
+- **Step 1 — Classify Business Kind First *(Business Kind Decides Visual Language)*:**
+  - **`Software / SaaS / Fintech / Dev-Tool`:** Real product UI and live data lead; sharp or subtle radii (`4–8px`); flat/stepped surfaces; light or dark theme grounded in real usage context.
+  - **`E-Commerce / Physical Product`:** Large, clear product photography leads every key screen; neutral warm/crisp grounds; 1 clear transaction CTA; vary section composition so no two adjacent bands repeat.
+  - **`Place / Local Brand` *(Cafe, Bakery, Clinic, Hotel, School, Studio)*:** **Strictly ban dark-tech, neon, and shader effects.** Lead with real space/people photography, confident typography, and organic grounded colors from the physical world.
+  - **`Service / Agency / Portfolio`:** Real work, case studies, and outcomes lead; editorial rhythm; zero generic 3-column icon-box filler.
+  - **`Content / Docs / Media`:** Reading measure `60–75ch`, strong typographic hierarchy, minimal card chrome.
+- **Step 2 — Calibrate the 3 Taste Dials *(Auto-Set by Kind; Overridable Anytime in Chat)*:**
+  - **`Layout Variance (1–10)`:** `1–3` crisp symmetry (banking/compliance) · `4–6` structured grids (SaaS/apps) · `7–9` editorial/asymmetric (**activates Anti-Center Bias:** ban generic centered Hero/H1—use split, left-anchored, or asymmetric compositions).
+  - **`Visual Density (1–10)`:** `1–3` airy/editorial · `4–6` balanced product UI · `7–9` dense cockpit/dashboard (**activates Anti-Card Overuse:** never wrap every metric or block inside a bordered box—group with hairline dividers, alignment, and negative space).
+  - **`Motion Intensity (1–10)`:** `1–3` calm/instant (daily tools) · `4–6` subtle tactile (`120–180ms`, physical `:active` press feedback) · `7–9` purposeful entrance choreography on marketing/showcase screens *(never looping pulse/float/shimmer on chrome)*.
+- **Step 3 — Curated 8-Domain Taste Matrix *(Prevent Generic Inter + Gray-Box Defaults)*:**
+
+| Domain | Aesthetic Direction | Type Pairing *(Avoid Default `Inter`)* | Neutral Tint & Accent | Default Dials *(Var / Den / Mot)* | Visual Lead |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Fintech / Banking** | Precision calm, high trust | `Geist` or `Plus Jakarta Sans` + `tabular-nums` | Cool slate/paper neutral + deep forest or navy | `3 / 6 / 3` (`4–6px` radii) | Account ledger, real balances, crisp tables |
+| **SaaS / Productivity** | Quiet operational clarity | `Instrument Sans` or `Satoshi` + `tabular-nums` | Warm stone or zinc neutral + 1 restrained ink/cobalt | `5 / 6 / 4` (`6–8px` radii) | Live workspace canvas, keyboard-first actions |
+| **Developer Tool / Infra** | Exact, utilitarian, fast | `Geist` or `IBM Plex Sans` + functional mono *(code only)* | Deep charcoal or crisp off-white + 1 sharp signal | `4 / 7 / 3` (`4–6px` radii) | Real code/diff/log output, divider-led layout |
+| **E-Commerce / Fashion** | Editorial, tactile, product-first | Expressive serif (`Playfair`/`Newsreader`) + clean sans (`DM Sans`) | Warm alabaster/ivory + charcoal ink + 1 muted accent | `7 / 3 / 5` (`0–6px` radii) | Full-bleed product photography, swatch switch |
+| **Healthcare / Education** | Warm clarity, calm reassurance | `Plus Jakarta Sans` or `Source Sans 3` | Soft warm paper + calm teal or sage | `4 / 5 / 3` (`8–12px` radii) | Clear schedules, plain-language forms, high contrast |
+| **Food / Hospitality / Place** | Material warmth, grounded | `Fraunces` or `Lora` + `DM Sans` | Cream/terracotta/linen neutral + earth/olive accent | `7 / 3 / 4` (`0–8px` radii) | Real atmosphere/food photos, address/booking lead |
+| **Creative Studio / Editorial** | Bold typographic rhythm | `Space Grotesk`/`Syne` or display serif + crisp sans | Stark paper/ink contrast + 1 bold editorial accent | `8 / 3 / 6` (`0–4px` radii) | Oversized display type, asymmetric case grids |
+| **Gaming / Media** | Immersive, focal key-art | Geometric display + high-legibility sans | Deep obsidian neutral + 1 vivid focal accent | `7 / 4 / 7` (`4–8px` radii) | Key art / media frame leads; chrome recedes |
+
+- **Step 4 — Write the 4-Line Direction & Pass Logo-Swap Test *(Never Skip)*:**
   1. **Product:** What it does and for whom in 1 plain sentence.
   2. **Character:** 2–3 concrete words (e.g., `calm, exact, tactile` — ban empty clichés: *clean, modern, sleek, minimal, premium*).
-  3. **World:** The physical material/place it belongs to (sets the neutral tint, accent, and visual language).
+  3. **World:** The physical material/place it belongs to (sets neutral tint, accent, and visual language).
   4. **Signature Moment:** 1–2 focal places where color/craft lives while all surrounding chrome stays quiet.
-- **2-Pass Plan + Design-System-First:** (1) Draft `DS / 01..06` + ASCII layout; (2) **Logo-Swap Uniqueness Test** — *"If we swapped the logo and product name for another product, would this screen still fit?"* If yes, sharpen direction before presenting. Wait for approval (`"go default"` allowed) + batch choice (`> 4` screens).
+  - **2-Pass Plan + Design-System-First:** (1) Draft `DS / 01..06` + ASCII layout using the chosen Domain/Dials; (2) **Logo-Swap Uniqueness Test** — *"If we swapped the logo and product name for another product, would this screen still fit?"* If yes, sharpen direction before presenting. Wait for approval (`"go default"` allowed) + batch choice (`> 4` screens).
 
 ## 2. Context-Separated Design System & Shared Shell Lock
 
@@ -86,7 +110,8 @@ Place on **`Page: 00 — Design System`** (or matching sections in `DESIGN.md` f
 ### 3.2 Typography, Spacing, & Anti-Template Layout
 - **Typography:** 1 main family (+ at most 1 partner: display or functional mono). Use weights **`400` and `500`** (`600` max — avoid `700–900` bloated headings); hierarchy comes from size & contrast, not brute weight. **Sentence case everywhere** (avoid wide-tracked `ALL CAPS` labels unless locked by reference). More space above a heading than below it. Body & mobile `<input>` **`>= 16px`**; dense desktop tables/sidebars **`13–14px`** (`tabular-nums`, one consistent number format, `>= 4.5:1`); no functional text `< 12px`; zero negative tracking on small text; zero italic emphasis.
 - **Spacing & Geometry:** Strict **`4px` grid** (zero arbitrary `13px`/`11px`); sibling list rows share identical height & gap; tighter spacing inside groups than between groups; aligned icon columns (`8–10px` gap); concentric radii `r_inner = max(4px, r_outer - padding)` (not everything a pill). Responsive `1440 -> 768 -> 390px` (safe to `320px`, tap targets `>= 44px`/`48dp`, `0` horizontal overflow).
-- **No Template Scaffolds:** Reject copy-paste equal-width icon+heading+text card grids, unmotivated bento grids, `01/02/03` decorative numbering, forced 3-step "How It Works", forced 3-tier "Most Popular" pricing, sparklines stuffed into every stat card, or fake terminal windows. Vary section rhythm and card widths to reflect real hierarchy.
+- **No Template Scaffolds & Anti-Card Overuse:** Reject copy-paste equal-width icon+heading+text card grids, unmotivated bento grids, `01/02/03` decorative numbering, forced 3-step "How It Works", forced 3-tier "Most Popular" pricing, sparklines stuffed into every stat card, or fake terminal windows. On dense apps (`Visual Density >= 7`), group data with hairline dividers and whitespace instead of boxing every widget in a card. Vary section rhythm and card widths to reflect real hierarchy.
+- **Greenfield Ecosystem Suggestions *(Optional — Never Override Existing Stack)*:** If starting a new UI repo with no icon/component library chosen yet, recommend 1 uniform SVG icon set (`Lucide` or `Tabler Icons`, locked to one `strokeWidth`), copy-in unstyled/token primitives (`shadcn/ui` for React or pure semantic CSS variables), and `Motion` only when `Motion Intensity >= 6`.
 
 ### 3.3 Actionable, Human UI Copy *(No Nanny Callouts, No AI Prose)*
 - **Say Each Idea Once:** If the heading already explains the state, delete the redundant intro/helper banner. Zero explanatory banners stating obvious or automatic rules.

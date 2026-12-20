@@ -28,4 +28,24 @@ Portions of the workflow concepts, engineering guardrails, anti-slop UI craft ru
    - **Repository:** https://github.com/elementalsouls/Claude-BugHunter
    - **Adaptation:** Informed developer-psychology Anomaly Hunt patterns, Attack Chaining (`CHAIN-*`), and 3-gate triage in `softflow-security`.
 
+6. **Anthropic `frontend-design`** (`anthropics/skills`)
+   - **Repository:** https://github.com/anthropics/skills/tree/main/skills/frontend-design
+   - **License:** Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+   - **Adaptation:** Informed explicit aesthetic commitment, distinctive type pairings, and memorable focal craft in `softflow-design`.
+
+7. **taste-skill** (`Leonxlnx/taste-skill`)
+   - **Repository:** https://github.com/Leonxlnx/taste-skill
+   - **License:** MIT License
+   - **Adaptation:** Informed Business-Kind visual classification, the 3 taste calibration dials (Layout Variance, Visual Density, Motion Intensity), Anti-Center Bias, Anti-Card Overuse on dense dashboards, and `100dvh` viewport stability in `softflow-design` and `softflow-build`.
+
+8. **ui-ux-pro-max-skill** (`nextlevelbuilder/ui-ux-pro-max-skill`)
+   - **Repository:** https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+   - **License:** MIT License
+   - **Adaptation:** Informed the curated domain-specific Design Taste Matrix (aesthetic direction, font pairings, neutral/accent character) distilled into single-file form in `softflow-design`.
+
+9. **Hue** (`dominikmartn/hue`)
+   - **Repository:** https://github.com/dominikmartn/hue
+   - **License:** MIT License
+   - **Adaptation:** Informed URL/brand-kit semantic token extraction into `DS / 01..06` in `softflow-design`.
+
 If you are an upstream author and want a link, credit line, or license reference updated, please open an issue or pull request on https://github.com/JanuarcProject/SoftFlow-Skills.
