@@ -4,7 +4,7 @@ description: >-
   Break software specs, designs, or existing codebases into an ordered, resume-safe PLAN.md of atomic <=5-file implementation tasks with clear verification checks. Use when the user asks to create a build plan, break down a feature into tasks, or roadmap an implementation.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "0.9-beta"
 ---
 
 # SoftFlow Plan — Atomic Execution Roadmap & Dependency Mapping

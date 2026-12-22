@@ -51,15 +51,15 @@ Portions of the workflow concepts, engineering guardrails, anti-slop UI craft ru
 10. **REA (Reverse Engineer Anything)** (`morluto/rea`)
     - **Repository:** https://github.com/morluto/rea
     - **License:** MIT License (Copyright (c) 2026 morluto)
-    - **Adaptation:** Informed the 4-tier epistemic evidence discipline (`Observed`/`Derived`/`Inferred`/`Unknown`), Residual Unknowns tracking (`UNK-*`), untrusted target-content anti-prompt-injection framing, value-free/redacted capture handling, summary-first token discipline, negative trigger boundaries, and lawful clean-room responsible-use boundaries in `softflow-research`.
+    - **Adaptation:** Informed the 4-tier epistemic evidence discipline (`Observed`/`Derived`/`Inferred`/`Unknown`), Residual Unknowns tracking (`UNK-*`), untrusted target-content anti-prompt-injection framing, value-free/redacted capture handling, summary-first token discipline, and negative trigger boundaries in `softflow-research`.
 
 11. **Emil Kowalski Animation Guidance (`emilkowalski-motion`)**
     - **Reference:** https://emilkowal.ski/skill
-    - **Adaptation:** Informed static-first motion sequencing, unified motion language, product-grade restraint, interruptible micro-interactions, small-group stagger limits, and reduced-motion accessibility in `softflow-motion`.
+    - **Adaptation:** Informed static-first motion sequencing, unified motion language, product-grade restraint, interruptible micro-interactions, small-group stagger limits, and reduced-motion accessibility in `softflow-design` (`references/motion-choreography.md`).
 
 12. **GSAP Official Performance Skills (`greensock/gsap-skills`)**
     - **Repository:** https://github.com/greensock/gsap-skills
     - **License:** MIT License
-    - **Adaptation:** Informed compositor-only `transform`/`opacity` animation rules, selective `will-change`, DOM read/write batching, `ScrollTrigger` pinning/refresh restraint, `gsap.quickTo()`, and strict unmount cleanup in `softflow-motion`.
+    - **Adaptation:** Informed compositor-only `transform`/`opacity` animation rules, selective `will-change`, DOM read/write batching, `ScrollTrigger` pinning/refresh restraint, `gsap.quickTo()`, and strict unmount cleanup in `softflow-design` (`references/motion-choreography.md`).
 
 If you are an upstream author and want a link, credit line, or license reference updated, please open an issue or pull request on https://github.com/JanuarcProject/SoftFlow-Skills.

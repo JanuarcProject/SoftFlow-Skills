@@ -4,7 +4,7 @@ description: >-
   Turn raw product ideas or undocumented repos into a clear, testable PRD.md with measurable acceptance criteria and technical handoff notes. Use when the user wants to write a PRD, define project scope, plan features, clarify requirements, or reverse-engineer specs from existing code.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "0.9-beta"
 ---
 
 # SoftFlow PRD — Product Discovery & Requirements Engineering

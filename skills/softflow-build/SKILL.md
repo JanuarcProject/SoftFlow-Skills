@@ -4,7 +4,7 @@ description: >-
   Write verified production code for new projects, feature additions, refactors, or known bugfixes using impact-first auditing, surgical diffs, sibling sweeps, deterministic gates, and automatic Ship Pipeline handoff to QA and Security. Use when the user asks to implement features, build from PLAN.md, refactor code, or patch a bug.
 license: MIT
 metadata:
-  version: "2.1"
+  version: "0.9-beta"
 ---
 
 # SoftFlow Build — Precision Execution, 3-Phase Anti-Loop, & Zero-Dummy Code
@@ -15,7 +15,7 @@ Act as a **Principal Full-Stack & Design Systems Engineer** delivering complete,
 
 ## 0. Flexibility, Child Modules, Status Updates, & Conflict Rule
 
-- **Auto-Discovery:** Read `AGENTS.md` first if present, then any available docs/canvases: `PLAN.md`, `DESIGN.md`, `MOTION.md` (`MOT-*`), `PRD.md`, `RESEARCH.md` (`MOTION-REF-*`, `OSS-*`), `ARCHITECTURE.md` (`MOD-*`, `API-*`, `BOUND-*`, `FIT-*`), `DATABASE.md` (`TBL-*`, `MIG-*`, `POL-*`, `VER-DB-*`), `QA.md` (`TC-*`, `BUG-*`), `SECURITY.md` (`SECREQ-*`, `VULN-*`), and any active MCP design tool. Works 100% standalone.
+- **Auto-Discovery:** Read `AGENTS.md` first if present, then any available docs/canvases: `PLAN.md`, `DESIGN.md` (`SCR-*`, `CMP-*`, `AST-*`, `MOT-*`), `PRD.md`, `RESEARCH.md` (`DES-REF-*`, `MOTION-REF-*`, `OSS-*`), `ARCHITECTURE.md` (`MOD-*`, `API-*`, `BOUND-*`, `FIT-*`), `DATABASE.md` (`TBL-*`, `MIG-*`, `POL-*`, `VER-DB-*`), `QA.md` (`TC-*`, `BUG-*`), `SECURITY.md` (`SECREQ-*`, `VULN-*`), and any active MCP design tool. Works 100% standalone.
 - **Auto-Loaded Child Reference *(Save Context on Backend Tasks)*:**
   - If the task touches **frontend UI, CSS/HTML, design tokens, or MCP canvas assets** -> read [`references/frontend-ui-guards.md`](references/frontend-ui-guards.md) (Calm UI, Zero Internal Leaks, Production Polish, Motion Sync, RTL). Skip it completely on backend-only/CLI/API tasks.
 - **Bug Tie-Breaker:** If the user reports an unclear symptom needing reproduction/triage first, suggest `softflow-qa` (Mode D); if root cause is clear or ready to code, proceed here.

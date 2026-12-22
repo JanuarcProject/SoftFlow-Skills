@@ -4,7 +4,7 @@ description: >-
   Design, audit, and evolve production database schemas, constraints, row-level access policies, query indexes, and safe migrations in DATABASE.md. Use when the user asks to design database tables, write SQL/Prisma/Drizzle schemas, optimize slow queries, configure RLS, or plan migrations.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "0.9-beta"
 ---
 
 # SoftFlow Database — Production Schema, Integrity, & Safe Migrations

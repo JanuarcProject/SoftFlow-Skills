@@ -4,7 +4,7 @@ description: >-
   Design, document, or audit software system architecture, tech stack choices, module boundaries, API contracts, and ADRs in one ARCHITECTURE.md. Use when the user asks to pick a tech stack, structure a codebase, design REST/GraphQL/RPC APIs, or review system architecture.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "0.9-beta"
 ---
 
 # SoftFlow Architecture — System Design, API Contracts, `ADR-*`, & Fitness Checks

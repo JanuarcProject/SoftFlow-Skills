@@ -1,24 +1,24 @@
 ---
 name: softflow-design
 description: >-
-  Design distinctive, non-slop UI/UX systems from scratch using 6 category-specific taste profiles, copy or adapt reference screenshots and brand URLs (Priority #1), extend existing app UIs, and wire interactive prototypes into a verified DESIGN.md (with or without MCP tools). Use when the user asks to design screens, copy a reference UI, create a design system, or unslop/redesign an interface.
+  Design distinctive, non-slop UI/UX systems and per-element scroll/interaction motion into one unified DESIGN.md: absorb RESEARCH.md findings, copy or adapt reference screenshots/URLs/HTML (Priority #1), design from scratch with 6 category taste profiles, wire prototypes, or polish motion on existing UIs. Use when the user asks to design screens, copy a reference UI, create a design system, unslop a UI, or add scroll/stagger/micro-interaction animations.
 license: MIT
 metadata:
-  version: "2.1"
+  version: "0.9-beta"
 ---
 
-# SoftFlow Design — Reference-Faithful, Anti-Slop, & Verified UI/UX *(Design Suite)*
+# SoftFlow Design — Unified UI/UX, Reference Adaptation, & Motion Engine
 
 **Language Rule:** Discuss and write `DESIGN.md` notes in the user's chat language. Write **all in-UI copy** in the **target product language** (specified by user/`PRD.md`/existing app; default to chat language only if unspecified).
 
 ## 0. Authority Hierarchy, Child Modules, & Conflict Rule
 
-- **Standalone, Any Order, & Zero Re-Interview:** Auto-discover existing `RESEARCH.md`, `PRD.md`, `DESIGN.md`, `AGENTS.md`, active MCP design canvas, or live CSS/UI. Absorb `[USER PREFERENCE]` / `Downstream Handoff` notes from `RESEARCH.md` and `PRD.md` directly without re-asking answered questions. Works 100% standalone.
+- **Standalone, Any Order, & Zero Re-Interview:** Auto-discover existing `RESEARCH.md` (`DES-REF-*`, `MOTION-REF-*`), `PRD.md`, `DESIGN.md`, `AGENTS.md`, active MCP design canvas, or live CSS/UI. Absorb findings from `RESEARCH.md` and `PRD.md` directly without re-asking answered questions. Works 100% standalone.
 - **Auto-Loaded Child References *(Read ONLY What Matches This Task — Save Context)*:**
-  - User gives **reference screenshot(s), website URL, brand name, or `DES-REF-*`** (Path 2) -> read [`references/reference-copy.md`](references/reference-copy.md).
+  - User gives **reference screenshot(s), URL, HTML, or `RESEARCH.md` `DES-REF-*`** (Path 2) -> read [`references/reference-copy.md`](references/reference-copy.md).
   - Designing **from scratch without a visual reference** (Path 3) or adding unmatched screens -> read [`references/taste-categories.md`](references/taste-categories.md).
+  - Task involves **scroll choreography, smooth scroll, staggered reveals, element motion `MOT-*`, or motion polish on an existing UI** -> read [`references/motion-choreography.md`](references/motion-choreography.md).
   - **MCP design canvas is active** (FigCraft/Figma/etc.) or wiring interactive prototypes -> read [`references/mcp-prototypes.md`](references/mcp-prototypes.md).
-  - User wants **scroll choreography, smooth scroll, staggered reveals, or motion polish** -> hand off to Design Suite companion `../softflow-motion/SKILL.md`.
 - **Conflict Rule (Standalone):** Never overwrite existing docs silently: cite conflicting IDs -> show option impacts -> name the single-owner doc -> wait for user approval. If a user-supplied reference or `DESIGN.md` explicitly requests a named slop pattern, name the pattern and rule, ask whether to keep or drop it, and honor the user's answer.
 
 When rules collide, obey this strict priority order:
@@ -69,4 +69,4 @@ node -e 'const hex=h=>{let s=h.replace("#","");if(s.length===3)s=[...s].map(c=>c
 ```
 *(PowerShell 5.1: pipe via `@' ... '@ | node -`).*
 2. **PNG & Anti-Slop Gate (`PASS` | `FAIL` | `NOT RUN` | `BLOCKED`):** Verify (a) `DS / 01..06` separated + identical Shared Shell + clean prototype flows (`references/mcp-prototypes.md` if MCP active); (b) **Zero PRD/Arch/technical leaks**; (c) **Calm UI** (no permanent green healthy dots, no eyebrow pills, no nested cards, no emojis, no dead controls); (d) **Distill & Logo-Swap Pass** done; (e) Contrast `PASS` (or `NOT RUN` in Chat-Only), zero clipped/`0px` layers, `4px` scale, mobile inputs `>= 16px`.
-3. **`DESIGN.md` Structure:** Frontmatter (`name`, `version`, `target_ui_language`, `design_tool`, `source_path`, `prd_ref`, `mode`, `category_profile`, `colors`, `typography`, `radius`, `spacing`, `screens`, `components`, `assets`) + 5 sections: **1. Direction & Locked Design System (`DS / 01..06`)** · **2. Screen Inventory & Flow/Prototype Matrix (`SCR-*`)** · **3. Contrast Proof** · **4. Copy, Calm UI, & Anti-Slop Guards** · **5. Reflow, Derived States (`Empty`/`Loading`/`Error`/`:focus-visible`), Browser Surfaces, & Motion (`-> softflow-motion`)**.
+3. **`DESIGN.md` Structure *(Single Unified Visual + Motion Spec)*:** Frontmatter (`name`, `version`, `target_ui_language`, `design_tool`, `source_path`, `prd_ref`, `research_ref`, `mode`, `category_profile`, `colors`, `typography`, `radius`, `spacing`, `screens`, `components`, `assets`) + 5 sections: **1. Direction & Locked Design System (`DS / 01..06`)** · **2. Screen Inventory & Flow/Prototype Matrix (`SCR-*`)** · **3. Contrast Proof** · **4. Copy, Calm UI, & Anti-Slop Guards** · **5. Reflow, Derived States (`Empty`/`Loading`/`Error`/`:focus-visible`), Browser Surfaces, & Element/Scroll Motion (`MOT-*`)**.

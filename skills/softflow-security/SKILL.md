@@ -4,7 +4,7 @@ description: >-
   Run defensive application security work on user-owned assets: threat modeling, cross-stack vulnerability audits, attack chaining, and bounded diff-only patch retests into SECURITY.md. Use when the user asks to threat-model a design, audit security/auth/RLS/XSS/SQLi, check leaked secrets, or retest security fixes.
 license: MIT
 metadata:
-  version: "2.1"
+  version: "0.9-beta"
 ---
 
 # SoftFlow Security — Shift-Left Threat Modeling, Full Audit, & Bounded Retest

@@ -17,7 +17,7 @@ Select the matching category below (never ask the user to memorize category name
 ## 2. Three Taste Calibration Dials *(Auto-Set by Category; Overridable Anytime in Chat)*
 - **`Layout Variance (1–10)`:** `1–3` crisp symmetry · `4–6` structured grids · `7–9` editorial/asymmetric (**Anti-Center Bias:** ban generic centered Hero/H1).
 - **`Visual Density (1–10)`:** `1–3` airy/editorial · `4–6` balanced UI · `7–9` dense operational (**Anti-Card Overuse:** replace boxed cards with hairline dividers + whitespace).
-- **`Motion Intensity (1–10)`:** `1–3` instant/calm (Category `#4` operational tools) · `4–6` tactile (`120–180ms`, `:active` press feedback) · `7–9` user-triggered **scroll & entrance choreography** for `#1 Landing Page`, `#2 Brand & E-Commerce`, & `#6 Editorial` *(hand off full scroll/stagger choreography and compatibility checks to Design Suite companion `../softflow-motion/SKILL.md` once the static layout is locked)*.
+- **`Motion Intensity (1–10)`:** `1–3` instant/calm (Category `#4` operational tools) · `4–6` tactile (`120–180ms`, `:active` press feedback) · `7–9` user-triggered **scroll & entrance choreography** for `#1 Landing Page`, `#2 Brand & E-Commerce`, & `#6 Editorial` *(read [`references/motion-choreography.md`](motion-choreography.md) for full `MOT-*` specs and the Motion Compatibility Gate)*.
 
 ## 3. Four-Line Direction & Logo-Swap Uniqueness Test *(Never Skip)*
 1. **Product:** What it does and for whom in 1 plain sentence.

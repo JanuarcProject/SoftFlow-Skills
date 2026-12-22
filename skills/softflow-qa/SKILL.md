@@ -4,7 +4,7 @@ description: >-
   Design risk-based test plans and test cases, write/run automated tests, investigate and reproduce bugs, and run diff-only regression checks into QA.md. Use when the user asks to test a feature, write unit/API/E2E tests, reproduce an unknown bug, or check for regressions before release.
 license: MIT
 metadata:
-  version: "1.5"
+  version: "0.9-beta"
 ---
 
 # SoftFlow QA — Risk-Based Quality Engineering, Test Design, & Regression Gate

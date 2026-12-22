@@ -4,7 +4,7 @@ description: >-
   Create, update, or sync a concise, verified AGENTS.md repository contract with real build/test commands, conventions, proven traps, and a pre-save sensitivity audit. Use when the user asks to generate AGENTS.md, document repo rules for AI coding agents, or sync stale agent instructions.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "0.9-beta"
 ---
 
 # SoftFlow Agents — Persistent Repo Memory & Verified Agent Contract

@@ -1,0 +1,42 @@
+# Motion Choreography, Scroll Physics, & Element Transitions *(Child of `softflow-design`)*
+
+Read this file **only** when designing or polishing UI animations, scroll choreography, smooth scroll, staggered reveals, or element transitions (`MOT-*`) inside `DESIGN.md` or directly on an existing frontend page.
+
+## 1. Static-First Rule & Category Restraint
+- **Static-First, Motion-Second:** Never layer complex scroll or entrance choreography onto a broken or unverified layout. Lock static desktop & mobile layout first, then specify or inject motion cleanly on top.
+- **Two Working Modes *(Auto-Selected)*:**
+  - **Spec Mode *(Writing `DESIGN.md`)*:** Document per-screen and per-element `MOT-*` specs directly inside `DESIGN.md` Section 5 (unified with visual design—never split into a separate `MOTION.md`).
+  - **Polish Mode *(On Existing Frontend Code)*:** Inspect real DOM/CSS/components + `package.json`, run the **Motion Compatibility Gate** below, and add/refine 60fps GPU motion without redrawing static UI.
+- **Category Restraint:** On `#4 Web App, Dashboard, & Dev-Tool`, keep motion fast and tactile (`120–180ms`)—never add slow scroll theatrics to daily operational tools. Reserve rich scroll choreography for `#1 Landing Page`, `#2 Brand & E-Commerce`, `#5 Place`, and `#6 Editorial/Portfolio`.
+
+## 2. Mandatory Motion Compatibility Gate *(Solving Design A x Animation B Conflicts)*
+Before implementing any scroll, sticky, or stagger animation, inspect the target design/code against the requested motion for **5 real compatibility hazards**:
+1. **Sticky-Breaking Ancestors:** `overflow: hidden` or CSS `transform`/`filter` on an ancestor kills `position: sticky` and breaks pinned scroll scenes *(fix: use `overflow-x: clip` on outer wrappers instead)*.
+2. **Vertical Runway Deficit:** Scroll-scrub, parallax, or sticky storytelling needs breathing room (`100dvh–200dvh`); cramming it into a short, dense section causes overlap or late triggers.
+3. **Stagger Fatigue:** Sequential 1-by-1 reveals look crisp on 3–6 hero/highlight items, but feel sluggish on long catalogs, tables, or grids.
+4. **Touch & Low-RAM Friction:** Aggressive smooth-scroll hijacking feels laggy on mobile touchscreens, trackpads, and 4 GB RAM machines; excessive pinned layers drop FPS.
+5. **Category Mismatch:** Expressive campaign physics clash with dense utility dashboards/forms.
+
+**When a conflict is detected -> STOP and present 3 clear options (`"go default"` allowed):**
+- **Option A — Adapt the Motion *(Keep Design A 100% Intact — Default)*:** Scale heavy scroll-pinning down to crisp viewport reveals (`translateY(14px) + opacity`, `260–320ms`, short stagger `30–60ms` capped `<= 400ms`, `once: true`) + tactile hover/press feedback.
+- **Option B — Adjust 1–2 Key Sections of Design A *(Make Stage for Animation B)*:** Expand only the Hero or 1 Showcase section to `min-h-[100dvh]` with `overflow-x: clip`, leaving all other sections untouched.
+- **Option C — Hybrid Motion Zones *(Recommended for Flagship Sites)*:** Full scroll/stagger choreography in Hero & Story Showcase bands; instant tactile `120–180ms` in Catalog, Forms, Tables, and Footer.
+
+## 3. Unified Motion Language & Core Patterns (`MOT-*`)
+Define **one** cohesive motion grammar per product (absorb `MOTION-REF-*` from `RESEARCH.md` when present):
+- **Easing & 3 Duration Tiers:** Crisp decelerating ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`) or one consistent spring profile. **`Fast` (`120–180ms`)** controls/hover/tooltips · **`Base` (`240–360ms`)** entrances/modals/tabs/swatches · **`Slow` (`450–700ms`)** flagship hero or scroll-linked storytelling. Rapid hover/click/toggle interactions must be **interruptible**.
+- **5 Core Patterns:**
+  1. **Staggered Entrance Reveals *(1-by-1)*:** `once: true`, step `30–60ms`, total group cap `<= 400ms`, small groups (`<= 6` items) or visible batches only.
+  2. **Smooth Scroll *(Optional)*:** Lightweight smoothing on **desktop pointer devices only** (`@media (pointer: fine)` + not reduced-motion); keep **100% native OS scrolling on mobile/touch** and never hijack native wheel/trackpad velocity.
+  3. **Sticky Storytelling & Scroll-Scrub:** `overflow-x: clip` ancestors, `min-h-[100dvh]` stages, GPU `transform`/`opacity` only, modest scrub (`0.5–1s`), debounced `ScrollTrigger.refresh()`.
+  4. **State & Shared-Element Transitions:** Tab indicator slides, accordion clip reveals, drawer/sheet entry+exit, and swatch/image crossfades.
+  5. **Tactile Micro-Interactions:** Subtle card/link hover step (`-2px` lift or `1.02` image zoom inside clipped frame), `:active` press (`scale(0.98)`), clear `:focus-visible`.
+
+## 4. Progressive Tech Ladder, 60fps Performance, & Reduced-Motion Gates
+Inspect `package.json` first and pick the simplest tier that fits *(ask before installing new dependencies)*:
+1. Native CSS transitions/`@keyframes` + `IntersectionObserver` -> 2. CSS Scroll-Driven Animations (`animation-timeline: view()` / `scroll()`) -> 3. `Motion` (`motion/react` / `motion`) -> 4. `GSAP` + `ScrollTrigger` / `gsap.quickTo()`.
+
+- **Hard Performance & Cleanup Gates:** Animate **only `transform` and `opacity`** (never `top`/`left`/`width`/`height`/`margin`/`padding`, never `transition-all`); apply `will-change` selectively only on actively animating elements; batch DOM reads before writes; never leave hero/critical content stuck at `opacity: 0` if JS fails; disconnect `IntersectionObserver`, cancel `rAF`, and revert `gsap.context()` / kill `ScrollTrigger` on unmount.
+- **Zero Motion Slop:** Ban endless decorative loops (`animate-pulse` on cards/status dots, perpetual floating icons, auto-advancing carousels), noisy particle backgrounds, and lagging custom cursors.
+- **Mandatory `prefers-reduced-motion: reduce`:** Disable parallax, smooth-scroll inertia, slides, and scroll-scrub; fall back to instant state or minimal `<= 150ms` opacity dissolve.
+- **Verification (`PASS` | `FAIL` | `NOT RUN` | `BLOCKED`):** Verify `1440/768/390/320px` zero overflow, working `position: sticky`, zero elements stuck invisible, clean `prefers-reduced-motion`, native mobile touch scroll, unmount cleanup, and `0 console.error`.
