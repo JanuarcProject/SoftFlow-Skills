@@ -2,12 +2,11 @@
 
 Read this file **only** when the user provides reference screenshots, a live website URL, a brand name, or `RESEARCH.md` `DES-REF-*`/`MOTION-REF-*` entries (Path 2).
 
-## 1. URL / Brand-Kit & Motion Extraction *(Live Web / `dembrandt` / DevTools)*
-- Measure the live brand's real visual DNA (semantic roles: `bg`, `surface`, `ink`, `muted`, `border`, `accent`, font families/weights, corner radii, spacing rhythm, and tone of voice) using any active browser/DevTools/design-token MCP (`dembrandt`, `design-extract`, `chrome-devtools-mcp`, `playwright-mcp`) or absorb `DES-REF-*`/`MOTION-REF-*` from `RESEARCH.md` directly into `DS / 01..06` so every new screen stays on-brand.
-- **MCP Contract Guard (`dembrandt` / `design-extract`):**
-  - Treat extracted outputs strictly as raw **`[OBSERVED]`** input.
-  - Prefer selective tools (`check_robots`, `get_color_palette`, `get_typography`, `get_spacing`, `get_surfaces`, `get_component_styles`, `get_motion`, `check_contrast`, `compute_drift`) to stay token-light.
-  - **Never** let `generate_design_md` overwrite SoftFlow's `DESIGN.md` contract (`DS / 01..06`, `SCR-*`, Calm UI, Clean-Room) or leak the reference's brand name, copyrighted assets, copy, or slop patterns into the user's product.
+## 1. URL / Brand-Kit & Motion Extraction *(Live Web / `craft-anything` / `dembrandt` / DevTools)*
+- Measure the live brand's real visual DNA (semantic roles: `bg`, `surface`, `ink`, `muted`, `border`, `accent`, font families/weights, corner radii, spacing rhythm, and tone of voice) using any active inspection MCP (**`craft-anything`**, **`dembrandt`**, `design-extract`, `chrome-devtools-mcp`, `playwright-mcp`, or built-in browser) or absorb `DES-REF-*`/`MOTION-REF-*` from `RESEARCH.md` directly into `DS / 01..06` so every new screen stays on-brand.
+- **MCP Contract Guard (`craft-anything` / `dembrandt` / `design-extract`):**
+  - If `craft-anything` MCP is active, use its live tool schema for multi-viewport visual/structural captures and pair with `dembrandt` selective tools (`check_robots`, `get_color_palette`, `get_typography`, `get_spacing`, `get_surfaces`, `get_component_styles`, `get_motion`, `check_contrast`, `compute_drift`) to stay token-light.
+  - Treat extracted outputs strictly as raw **`[OBSERVED]`** input; **never** let `generate_design_md` overwrite SoftFlow's `DESIGN.md` contract (`DS / 01..06`, `SCR-*`, Calm UI, Anti-Slop gates) and adapt content/brand according to the user's chosen Fidelity Level (Section 3).
 - **Blocked / Offline Fallback:** If live URL inspection is blocked by anti-bot/CAPTCHA/login or unavailable, **stop without bypassing**, ask for 1–2 screenshots (or a 5–10s scroll clip if motion matters), or note visually estimated tokens honestly (`NOT RUN` for automated extraction).
 
 ## 2. Step-by-Step Reference Dissection & Design-System-First Workflow

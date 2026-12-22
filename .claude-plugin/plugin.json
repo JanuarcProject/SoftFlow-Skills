@@ -1,6 +1,6 @@
 {
   "name": "softflow-skills",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Modular AI Software Development Workflow Skills (1 lightweight router + 11 progressive-disclosure capability skills with auto-loaded references/, Design Suite [design + motion], Foundation Pack, Ship Pipeline, PASS/FAIL/NOT RUN/BLOCKED verification, and conflict resolution).",
   "author": {
     "name": "JanuarcProject",

@@ -4,7 +4,7 @@ description: >-
   Route software engineering tasks across 11 modular development workflow skills (research, PRD, Design Suite [design + motion], arch, DB, plan, agents, build, QA, and security) with optional role profiles, Foundation Pack, Ship Pipeline, shared verification statuses, and conflict resolution. Use when the user wants help deciding where to start, switching roles, or coordinating multiple stages of building software.
 license: MIT
 metadata:
-  version: "2.0"
+  version: "2.2"
 ---
 
 # SoftFlow — Modular Software Engineering Workflow Router
@@ -38,7 +38,7 @@ If a connected workspace or design MCP exposes active user selections or review 
 
 | User Intent / Task | Target Skill | Primary Artifact |
 | :--- | :--- | :--- |
-| Lawful research on reference websites/apps, design/motion inspiration, public APIs, OSS libs | `../softflow-research/SKILL.md` | `RESEARCH.md` |
+| Research reference websites/apps, design/motion inspiration, public APIs, OSS libs | `../softflow-research/SKILL.md` | `RESEARCH.md` |
 | Clarify idea, scope, requirements, acceptance criteria | `../softflow-prd/SKILL.md` | `PRD.md` |
 | Design UI/UX, copy a reference screenshot, redesign screens *(Design Suite)* | `../softflow-design/SKILL.md` | `DESIGN.md` + Canvas |
 | Add/choreograph scroll animations, staggered reveals, smooth scroll, micro-motion *(Design Suite)* | `../softflow-motion/SKILL.md` | `MOTION.md` / Motion Layer |
