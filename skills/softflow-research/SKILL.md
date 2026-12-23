@@ -48,6 +48,7 @@ Execute the strongest available layer automatically **without forcing users to i
    - Analyze user-provided **HTML/CSS code**, **video recordings**, **photos/screenshots**, `.har` files, docs, or local repos directly; label live web checks `NOT RUN`.
 
 - **4 Mandatory Evidence Labels:** **`[OBSERVED]`** (directly seen in cited URL, HTML/CSS, video, image, or MCP capture + date) · **`[DERIVED]`** (computed/synthesized from observed facts) · **`[INFERRED]`** (architecture/implementation hypothesis + observable basis) · **`[UNKNOWN]` / `[BLOCKED]`** (not observable or gated — *never fabricate facts, URLs, or unseen backend internals*).
+- **Execution Efficiency & Workspace Hygiene:** Batch evidence reads into 1–2 concise passes (avoid repetitive browsing loops), and **always delete any temporary scratch extraction scripts** before finishing so the workspace stays spotless.
 - **Residual Unknowns Ledger (`UNK-*`):** List open technical/product questions and what input/decision would resolve them (e.g., user's custom backend rules).
 
 ## 3. Verification Statuses & `RESEARCH.md` Contract
@@ -62,4 +63,4 @@ Write **`RESEARCH.md`** with a header table (`Topic`, `Date`, `Inputs`, `Active 
 5. **Technical, Architecture, API, & Ecosystem Teardown (`TECH-REF-*`)** *(strictly tagged `[OBSERVED]`/`[DERIVED]`/`[INFERRED]`/`[UNKNOWN]` + sources)*
 6. **Open-Source Equivalents & Building Blocks (`OSS-*`)** *(repos, verified licenses, architecture fit)*
 7. **Synthesis, User Custom Ideas / Gaps (`GAP-*`), & Residual Unknowns (`UNK-*`)**
-8. **Downstream Handoff *(Zero Re-Interview)*:** Structured bullet takeaways routed cleanly (`-> prd` · `-> design` *(visual + `MOT-*` motion)* · `-> arch` · `-> db` · `-> security` · `-> plan`) so every downstream skill absorbs all findings automatically.
+8. **Downstream Handoff *(Zero Re-Interview — Non-Prescriptive)*:** Structured bullet takeaways routed cleanly (`-> prd` · `-> design` *(separate reusable UX/layout/motion patterns from optional reference colors/fonts, keeping Calm UI intact)* · `-> arch` *(present **2 concrete stack options with honest OS/native-build/RAM trade-offs** unless the user already locked a stack)* · `-> db` · `-> security` · `-> plan`) so downstream skills absorb findings without locking the user into the reference's stack or brand.

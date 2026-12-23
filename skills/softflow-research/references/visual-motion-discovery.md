@@ -12,16 +12,17 @@ Read this file **only** when studying how a website, app, HTML/CSS snippet, scre
 Extract exact visual and structural anatomy using the best available input & tool:
 
 1. **Live Website / App — Active MCPs First *(Automatic)*:**
-   - **`craft-anything` MCP:** Explore pages, capture multi-viewport states (desktop + mobile), and inspect real DOM/UI behavior.
+   - **`craft-anything` MCP:** Explore pages, capture multi-viewport states (desktop + mobile), inspect real DOM/UI behavior, and **actively click open public tabs, drawers, or share/demo views** (not just the initial load) so interactive screens are directly `[OBSERVED]`.
    - **`dembrandt` / `design-extract` MCP:** Call selective tools (`get_page_structure`, `get_color_palette`, `get_typography`, `get_spacing`, `get_surfaces`, `get_component_styles`, `get_motion`, `get_brand_identity`) to pull exact computed CSS tokens, radii, elevation, and motion curves without token bloat. Record outputs as `[OBSERVED]` evidence—**never** overwrite SoftFlow's `DESIGN.md` with `generate_design_md`.
-   - **Built-In Browser / Playwright / Chrome DevTools *(Fallback)*:** Open the URL, inspect section hierarchy, read computed CSS/fonts/colors/spacing, and capture screenshots if specialist MCPs are unavailable.
+   - **Built-In Browser / Playwright / Chrome DevTools *(Fallback)*:** Open the URL, click public tabs/states, inspect section hierarchy, read computed CSS/fonts/colors/spacing, and capture screenshots if specialist MCPs are unavailable.
 2. **HTML / CSS Code Input *(Direct Source Dissection)*:**
    - Parse semantic layout structure (`header`, `nav`, `main`, grids, sticky containers, breakpoints), `:root` custom properties, color palette, typography scale/font imports, border/shadow/radius tokens, `@keyframes`, `transition`, and scroll-driven CSS (`animation-timeline`, `scroll-snap`, transform classes). Tag directly read code as `[OBSERVED]`.
 3. **Photo / Screenshot Input *(Visual Dissection)*:**
    - Dissect page architecture, hero proportion, grid rhythm, typographic hierarchy & font personality, visually sampled color roles (canvas/surface/ink/accent/muted), card/nav/CTA anatomy, density level, and signature visual moments (`NOT RUN` for automated token extraction).
 
 ## 3. Per-Element Animation & Scroll Choreography Teardown (`MOTION-REF-*`)
-Observe motion from live browser/`craft-anything` scroll passes (`0% -> 25% -> 50% -> 75% -> 100%`), `dembrandt.get_motion`, **HTML/CSS `@keyframes`/JS motion code**, **or** a user-provided **video recording** *(note honestly when static photos cannot reveal motion curves)*.
+Observe motion from **active** live browser/`craft-anything` scroll passes (`0% -> 25% -> 50% -> 75% -> 100%`) and tab/state clicks (never stop at static CSS `@keyframes` alone when live scrolling is possible), paired with `dembrandt.get_motion`, **HTML/CSS `@keyframes`/JS motion code**, **or** a user-provided **video recording** *(note honestly when static photos cannot reveal motion curves)*.
+When handing off to `softflow-design`, clearly separate **reusable layout/UX/motion patterns** from **optional reference colors/fonts**, and keep Calm UI rules intact (active indicators appear only while busy, never as permanent healthy status dots).
 
 Document every motion pattern cleanly so **`softflow-design`** (`DESIGN.md` `MOT-*`) can absorb and implement or adapt it directly:
 - **`MOTION-REF-ID` & Element Target:** Exact section or component (e.g., Hero headline stagger, Sticky feature cards, Nav backdrop blur, CTA hover micro-interaction).

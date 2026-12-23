@@ -17,6 +17,7 @@ Read this file **only** when studying how a website, app, or system works functi
    - When reading user-provided `.har` captures or traces: extract route/payload/state shapes **only** and redact all tokens, cookies, API keys, and PII.
 3. **Layer 3 — Open-Source Equivalents & Building Blocks (`OSS-*`):**
    - Identify credible open-source projects and libraries implementing the same underlying mechanics (e.g., canvas engine, rich editor, scroll/motion engine, auth, queues, sync, scraping, UI primitives).
-   - For every candidate, record: **repo URL, verified license (`MIT`/`Apache-2.0`/`BSD` vs `GPL`/`AGPL` copyleft notice), maintenance health (recent commits/stars/issues), architecture takeaway, and fit/risk**. Never guess licenses—mark `[UNKNOWN]` if unverified.
-4. **Layer 4 — Synthesis, Custom Ideas, & Adaptation Notes (`GAP-*`):**
-   - Map side-by-side strengths, weaknesses, reusable patterns, and where the user's own backend/product ideas plug in cleanly—ready to feed `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `SECURITY.md`, and `PLAN.md` without re-interviewing.
+   - For every candidate, record: **repo URL, verified license (`MIT`/`Apache-2.0`/`BSD` vs `GPL`/`AGPL` copyleft notice), maintenance health (recent commits/stars/issues), architecture takeaway, and fit/risk** (explicitly flag cross-OS build hazards such as native C++/CGO compilation on Windows or high RAM overhead). Never guess licenses—mark `[UNKNOWN]` if unverified.
+4. **Layer 4 — Synthesis, Custom Ideas, & Non-Prescriptive Stack Options (`GAP-*`):**
+   - Map side-by-side strengths, weaknesses, reusable patterns, and where the user's own backend/product ideas plug in cleanly.
+   - Unless the user already locked a stack, present **2 concrete stack options with honest trade-offs** (never mirror the reference's tech stack blindly) so `PRD.md` and `ARCHITECTURE.md` stay 100% user-driven.
