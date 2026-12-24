@@ -34,30 +34,29 @@ Before implementing any scroll, sticky, or stagger animation, inspect the target
 - **Option B — Adjust 1–2 Key Sections of Design A *(Make Stage for Animation B)*:** Expand only the Hero or 1 Showcase section to `min-h-[100dvh]` with `overflow-x: clip`, leaving all other sections untouched.
 - **Option C — Hybrid Motion Zones *(Recommended for Flagship Sites)*:** Full scroll/stagger choreography in Hero & Story Showcase bands; instant tactile `120–180ms` in Catalog, Forms, Tables, and Footer.
 
-## 2.5 Layout-Aware Motion Storyboard *(Explain Enter, Scroll, & Exit Before Locking `MOT-*`)*
-Read the locked `DESIGN.md` / FigCraft layout first so every animation maps to **real sections and elements of this exact design** (never generic theory). Before finalizing `MOT-*` or writing code, present a plain-language **Section-by-Section Motion Storyboard** for user confirmation:
-- **Target Element & Role:** Which real element moves (e.g., Hero H1, Device Mockup `AST-01`, Feature Cards `1..3`) and which static elements deliberately stay still.
-- **Enter Choreography:** Exactly how it enters (e.g., per-letter/per-word masked reveal, stagger 1-by-1, scale/clip-path rise, exact timing & stagger).
-- **Scroll Behavior & Flow:** Free scroll vs. scroll-scrub vs. pinned/staged showcase (explicitly stating when the section pins, how each step progresses with scroll, and when it releases to continue scrolling—keeping touch/mobile scroll safe and never trapping users).
-- **Exit & Return Behavior:** How it exits on scroll-out or route leave (e.g., subtle parallax fade-out, reverse scrub, or stays settled with `once: true` when scrolling back up).
-- **Hover / Click Micro-Interaction:** Exact tactile response on interactive controls.
+## 2.5 Layout-Aware Motion Storyboard *(Unconstrained & Flexible — Before Locking `MOT-*`)*
+Read the locked `DESIGN.md` / FigCraft layout first so every animation uses the **actual design concept as its stage** (never generic theory). **Never lock the user into one animation style or a fixed checklist**—support any motion sourced from a Video, a URL, mixed references, **or designed freely without any reference** (whether text/clip reveals, scroll-scrub, pinned storytelling, parallax, shared-element morphing/FLIP, SVG path draw, image masks, 3D/Canvas/WebGL/Lottie, magnetic hover/cursor physics, or page transitions).
+
+Before finalizing `MOT-*` or writing code, present a clear, plain-language **Section-by-Section Motion Storyboard** tailored to what this specific design actually needs:
+- **What Moves & Why:** Map real design sections/elements to the exact motion ideas adapted from the reference (or proposed freely), noting which static elements deliberately stay calm.
+- **Full Motion Behavior *(Any Relevant Dimension)*:** Explain clearly in human terms how each animated element behaves—**Enter**, **Scroll/Pinned/Scrub Flow** (including when a pinned stage advances and releases cleanly), **Exit / Scroll-Back**, **Continuous/Parallax/3D/SVG/Morph effects**, and **Hover/Click/Gesture interactions**.
 Wait for user approval/tweaks on this storyboard before locking `MOT-*` into `DESIGN.md`.
 
-## 3. Unified Motion Language & Core Patterns (`MOT-*`)
-Define **one** cohesive motion grammar per product (absorb `MOTION-REF-*` from `RESEARCH.md` when present):
-- **Easing & 3 Duration Tiers:** Crisp decelerating ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`) or one consistent spring profile. **`Fast` (`120–180ms`)** controls/hover/tooltips · **`Base` (`240–360ms`)** entrances/modals/tabs/swatches · **`Slow` (`450–700ms`)** flagship hero or scroll-linked storytelling. Rapid hover/click/toggle interactions must be **interruptible**.
-- **5 Core Patterns:**
-  1. **Staggered Entrance Reveals *(1-by-1)*:** `once: true`, step `30–60ms`, total group cap `<= 400ms`, small groups (`<= 6` items) or visible batches only.
-  2. **Smooth Scroll *(Optional)*:** Lightweight smoothing on **desktop pointer devices only** (`@media (pointer: fine)` + not reduced-motion); keep **100% native OS scrolling on mobile/touch** and never hijack native wheel/trackpad velocity.
-  3. **Sticky Storytelling & Scroll-Scrub:** `overflow-x: clip` ancestors, `min-h-[100dvh]` stages, GPU `transform`/`opacity` only, modest scrub (`0.5–1s`), debounced `ScrollTrigger.refresh()`.
-  4. **State & Shared-Element Transitions:** Tab indicator slides, accordion clip reveals, drawer/sheet entry+exit, and swatch/image crossfades.
-  5. **Tactile Micro-Interactions:** Subtle card/link hover step (`-2px` lift or `1.02` image zoom inside clipped frame), `:active` press (`scale(0.98)`), clear `:focus-visible`.
+## 3. Unified Motion Language & Open Motion Palette (`MOT-*`)
+Define **one** cohesive motion feel per product (absorb `MOTION-REF-*` from `RESEARCH.md` when present, or compose freely to fit the design's personality):
+- **Easing & Duration Feel:** Commit to a coherent timing/physics family (crisp ease-out `cubic-bezier(0.22, 1, 0.36, 1)`, expressive editorial curves, or tuned spring physics) scaled by role (`Fast 120–180ms` controls · `Base 240–360ms` entrances/transitions · `Slow 450–800ms+` flagship storytelling/scrub). Rapid hover/click/toggle interactions must stay **interruptible**.
+- **Flexible Motion Vocabulary *(Non-Exhaustive — Mix Freely, Never Locked to One Pattern)*:**
+  1. **Typography & Staggered Reveals:** Split-letter/word/line clip masks, staggered element entrances (`once: true` or reverse scrub as intended; watch stagger fatigue on huge grids).
+  2. **Smooth Scroll *(Optional)*:** Lightweight smoothing on **desktop pointer devices only** (`@media (pointer: fine)` + not reduced-motion); keep **native OS scrolling smooth on mobile/touch**.
+  3. **Sticky Storytelling, Scroll-Scrub, & Parallax:** `overflow-x: clip` ancestors, `min-h-[100dvh]` stages, pinned step sequences, image mask/scale reveals, depth parallax, debounced `ScrollTrigger.refresh()`.
+  4. **Shared-Element Morphing, SVG, & Rich Visuals:** Layout FLIP/shared-element transitions, tab/accordion/drawer morphs, SVG stroke/path draw, Lottie/Rive, or Canvas/WebGL/3D scenes when the design or reference calls for them.
+  5. **Interactive & Tactile Physics:** Hover lifts/image zoom inside clipped frames, magnetic/pointer-follow micro-physics (`gsap.quickTo` / spring), `:active` press feedback, clear `:focus-visible`.
 
 ## 4. Progressive Tech Ladder, 60fps Performance, & Reduced-Motion Gates
-Inspect `package.json` first and pick the simplest tier that fits *(ask before installing new dependencies)*:
-1. Native CSS transitions/`@keyframes` + `IntersectionObserver` -> 2. CSS Scroll-Driven Animations (`animation-timeline: view()` / `scroll()`) -> 3. `Motion` (`motion/react` / `motion`) -> 4. `GSAP` + `ScrollTrigger` / `gsap.quickTo()`.
+Inspect `package.json` first and pick the simplest tier that delivers the chosen motion cleanly *(ask before installing new dependencies)*:
+1. Native CSS transitions/`@keyframes` + `IntersectionObserver` -> 2. CSS Scroll-Driven Animations (`animation-timeline: view()` / `scroll()`) -> 3. `Motion` (`motion/react` / `motion`) -> 4. `GSAP` + `ScrollTrigger` / `gsap.quickTo()` / `Lenis` -> 5. `Lottie` / `Rive` / `Canvas` / `Three.js` *(when 3D, shader, or vector character motion is needed)*.
 
-- **Hard Performance & Cleanup Gates:** Animate **only `transform` and `opacity`** (never `top`/`left`/`width`/`height`/`margin`/`padding`, never `transition-all`); apply `will-change` selectively only on actively animating elements; batch DOM reads before writes; never leave hero/critical content stuck at `opacity: 0` if JS fails; disconnect `IntersectionObserver`, cancel `rAF`, and revert `gsap.context()` / kill `ScrollTrigger` on unmount.
-- **Zero Motion Slop:** Ban endless decorative loops (`animate-pulse` on cards/status dots, perpetual floating icons, auto-advancing carousels), noisy particle backgrounds, and lagging custom cursors.
+- **Hard Performance & Cleanup Gates:** Prefer compositor-only `transform`, `opacity`, and `clip-path` (avoid layout-thrashing `top`/`left`/`width`/`height`/`margin`/`padding` and `transition-all`); apply `will-change` selectively; batch DOM reads before writes; never leave hero/critical content stuck at `opacity: 0` if JS fails; disconnect `IntersectionObserver`, cancel `rAF`, dispose Canvas/WebGL, and revert `gsap.context()` / kill `ScrollTrigger` on unmount.
+- **Zero Unrequested Motion Slop:** Ban cheap unrequested filler (`animate-pulse` on cards/status dots, jittery floating icons, laggy low-FPS custom cursors). Intentional flagship craft (e.g., smooth editorial marquee, pointer magnetic effect, 3D hero) is **allowed** whenever requested by the user or anchored in their motion reference, provided it maintains 60fps and clean reduced-motion fallback.
 - **Mandatory `prefers-reduced-motion: reduce`:** Disable parallax, smooth-scroll inertia, slides, and scroll-scrub; fall back to instant state or minimal `<= 150ms` opacity dissolve.
 - **Verification (`PASS` | `FAIL` | `NOT RUN` | `BLOCKED`):** Verify `1440/768/390/320px` zero overflow, working `position: sticky`, zero elements stuck invisible, clean `prefers-reduced-motion`, native mobile touch scroll, unmount cleanup, and `0 console.error`.
