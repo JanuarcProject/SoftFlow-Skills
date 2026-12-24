@@ -2,11 +2,12 @@
 
 Read this file **only** when designing or polishing UI animations, scroll choreography, smooth scroll, staggered reveals, or element transitions (`MOT-*`) inside `DESIGN.md` or directly on an existing frontend page.
 
-## 1. Static-First Rule & Category Restraint
-- **Static-First, Motion-Second:** Never layer complex scroll or entrance choreography onto a broken or unverified layout. Lock static desktop & mobile layout first, then specify or inject motion cleanly on top.
-- **Two Working Modes *(Auto-Selected)*:**
-  - **Spec Mode *(Writing `DESIGN.md`)*:** Document per-screen and per-element `MOT-*` specs directly inside `DESIGN.md` Section 5 (unified with visual design—never split into a separate `MOTION.md`).
-  - **Polish Mode *(On Existing Frontend Code)*:** Inspect real DOM/CSS/components + `package.json`, run the **Motion Compatibility Gate** below, and add/refine 60fps GPU motion without redrawing static UI.
+## 1. Layout-First Rule & Category Restraint
+- **Concept/Layout-First, Motion-Aligned Before Drawing *(Or Polish After)*:** Never improvise motion in a vacuum without knowing the layout. Use the agreed **design concept/section map** (from chat/`RESEARCH.md` before FigCraft) OR an already-built `DESIGN.md`/frontend layout as the stage—checking compatibility *before* drawing on FigCraft saves redrawing later!
+- **Three Flexible Entry Points *(Auto-Selected)*:**
+  - **Pre-Canvas Motion Alignment *(Recommended — Still in Chat, FigCraft Closed)*:** Analyze Video/URL/HTML/brief against the confirmed visual concept -> run Motion Compatibility Gate -> present Motion Storyboard for approval -> save `MOTION-REF-*`/`MOT-*` notes ready to merge into `DESIGN.md` when FigCraft executes.
+  - **Unified Spec Mode *(Writing `DESIGN.md`)*:** Merge finalized FigCraft visual design (`DS`, `SCR-*`, `CMP-*`, `AST-*`) + confirmed motion specs (`MOT-*`) into **one unified `DESIGN.md`** (never split into a separate `MOTION.md`).
+  - **Polish Mode *(On Existing Frontend Code / Canvas)*:** Inspect real DOM/CSS/components + `package.json`, run the **Motion Compatibility Gate**, and add/refine 60fps GPU motion without redrawing static UI.
 - **Category Restraint:** On `#4 Web App, Dashboard, & Dev-Tool`, keep motion fast and tactile (`120–180ms`)—never add slow scroll theatrics to daily operational tools. Reserve rich scroll choreography for `#1 Landing Page`, `#2 Brand & E-Commerce`, `#5 Place`, and `#6 Editorial/Portfolio`.
 
 ## 1.5 Forensic Video & Static-Photo Motion Extraction *(Measure, Never Guess)*
@@ -34,13 +35,13 @@ Before implementing any scroll, sticky, or stagger animation, inspect the target
 - **Option B — Adjust 1–2 Key Sections of Design A *(Make Stage for Animation B)*:** Expand only the Hero or 1 Showcase section to `min-h-[100dvh]` with `overflow-x: clip`, leaving all other sections untouched.
 - **Option C — Hybrid Motion Zones *(Recommended for Flagship Sites)*:** Full scroll/stagger choreography in Hero & Story Showcase bands; instant tactile `120–180ms` in Catalog, Forms, Tables, and Footer.
 
-## 2.5 Layout-Aware Motion Storyboard *(Unconstrained & Flexible — Before Locking `MOT-*`)*
-Read the locked `DESIGN.md` / FigCraft layout first so every animation uses the **actual design concept as its stage** (never generic theory). **Never lock the user into one animation style or a fixed checklist**—support any motion sourced from a Video, a URL, mixed references, **or designed freely without any reference** (whether text/clip reveals, scroll-scrub, pinned storytelling, parallax, shared-element morphing/FLIP, SVG path draw, image masks, 3D/Canvas/WebGL/Lottie, magnetic hover/cursor physics, or page transitions).
+## 2.5 Layout-Aware Motion Storyboard *(Unconstrained & Flexible — Before FigCraft / Locking `MOT-*`)*
+Read the confirmed **design concept/section map** (from chat/`RESEARCH.md`) OR existing `DESIGN.md`/FigCraft layout first so every animation uses the **actual design concept as its stage** (never generic theory). **Never lock the user into one animation style or a fixed checklist**—support any motion sourced from a Video, a URL, mixed references, **or designed freely without any reference** (whether text/clip reveals, scroll-scrub, pinned storytelling, parallax, shared-element morphing/FLIP, SVG path draw, image masks, 3D/Canvas/WebGL/Lottie, magnetic hover/cursor physics, or page transitions).
 
-Before finalizing `MOT-*` or writing code, present a clear, plain-language **Section-by-Section Motion Storyboard** tailored to what this specific design actually needs:
+Before opening FigCraft or finalizing `MOT-*`, present a clear, plain-language **Section-by-Section Motion Storyboard** tailored to what this specific design actually needs:
 - **What Moves & Why:** Map real design sections/elements to the exact motion ideas adapted from the reference (or proposed freely), noting which static elements deliberately stay calm.
 - **Full Motion Behavior *(Any Relevant Dimension)*:** Explain clearly in human terms how each animated element behaves—**Enter**, **Scroll/Pinned/Scrub Flow** (including when a pinned stage advances and releases cleanly), **Exit / Scroll-Back**, **Continuous/Parallax/3D/SVG/Morph effects**, and **Hover/Click/Gesture interactions**.
-Wait for user approval/tweaks on this storyboard before locking `MOT-*` into `DESIGN.md`.
+Wait for user approval/tweaks on this storyboard—once confirmed alongside the visual concept, execute FigCraft and merge both into one unified `DESIGN.md`.
 
 ## 3. Unified Motion Language & Open Motion Palette (`MOT-*`)
 Define **one** cohesive motion feel per product (absorb `MOTION-REF-*` from `RESEARCH.md` when present, or compose freely to fit the design's personality):

@@ -2,7 +2,8 @@
 
 Read this file **only** when working with an active MCP design canvas (FigCraft, Figma, Canva, etc.), wiring interactive prototype links, or verifying Chat-Only fallback output.
 
-## 1. Live MCP Schema First *(Never Assume Tool Capabilities)*
+## 1. Live MCP Schema First & Chat-First Gate *(Never Assume Tool Capabilities)*
+- **Wait for Concept Confirmation Before Canvas Drawing:** Do not open or draw on FigCraft/MCP canvas during early concept/motion discovery in chat. Begin canvas execution only after the user confirms the visual blueprint, Asset Triage (`AST-*`), and optional motion storyboard—then merge the finalized canvas spec + motion into one unified `DESIGN.md`.
 - Detect connected MCP tools at session start and inspect their **live tool schema** for node creation, native prototype links, export, and screenshots. Report unsupported capabilities honestly as `BLOCKED`.
 - **Canonical Naming:** `DS / 01..06` · `SCR-XX / Name / Viewport` · `CMP-XX / Name` · `AST-XX / Name`.
 - **Tool-Specific Pitfalls *(Apply ONLY When That Tool Is Active)*:**

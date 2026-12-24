@@ -8,16 +8,16 @@ Read this file **only** when the user provides reference screenshots, HTML/CSS, 
 - **MCP Guard (`dembrandt`):** Treat extracted outputs as raw **`[OBSERVED]`** tokens; prefer selective tools (`get_color_palette`, `get_typography`, `get_spacing`, `get_surfaces`, `get_component_styles`, `get_motion`, `check_contrast`, `compute_drift`) and **never** let `generate_design_md` overwrite SoftFlow's `DESIGN.md` contract (`DS / 01..06`, `SCR-*`, `MOT-*`, Calm UI).
 - **Blocked / Offline Fallback:** If live URL inspection is blocked or unavailable, ask for 1–2 screenshots (or a 5–15s video clip / HTML snippet) and note visually sampled tokens honestly (`NOT RUN` for automated extraction).
 
-## 2. How 1:1 Reference Copying Works *(Forensic Dissection -> Build -> Visual Diff Loop)*
-Never glance at a reference and improvise loosely. Follow this 4-stage precision pipeline:
-1. **Forensic Visual Blueprint *(Before Drawing Any Node)*:**
-   - Measure/map every section top-to-bottom: viewport width/height, grid column ratios (e.g., `55% / 45%`, 3-col bento), exact visual alignment, section heights, negative space rhythm, background layers (solid/gradient/grid/lighting), typography anatomy (font character, weight, size ratio, tracking, line-height, case), border/radius/shadow depth, and overlapping/floating details.
-   - Dissect **all** references + `PRD.md`/brief together into the full screen inventory (`SCR-01..NN`), component list (`CMP-*`), and **Asset Triage Table (`AST-*`, Section 4 below)**.
-2. **Design-System-First (`DS / 01..06`) + Asset Confirmation Gate (`"go default"` allowed):**
-   - Build the separated **Master Design System** (`DS / 01..06`) first, verify WCAG contrast (`PASS`) + PNG preview, and present **both** the DS summary AND the **Asset Triage & Generation Confirmation Gate** (Section 4) before drawing screens. *(For a single isolated screen/component, keep DS compact to only what is used).*
+## 2. How 1:1 Reference Copying Works *(Chat Concept First -> Motion Align -> FigCraft Build -> Visual Diff)*
+Never glance at a reference and jump straight into drawing on canvas. Follow this 4-stage precision pipeline:
+1. **Stage 1 — Chat-First Forensic Blueprint & Asset Triage *(DO NOT Open/Draw on FigCraft Yet)*:**
+   - Measure/map every section top-to-bottom in chat first: viewport width/height, grid column ratios (e.g., `55% / 45%`, 3-col bento), exact visual alignment, section heights, negative space rhythm, background layers (solid/gradient/grid/lighting), typography anatomy (font character, weight, size ratio, tracking, line-height, case), border/radius/shadow depth, and overlapping/floating details.
+   - Present the full screen inventory (`SCR-01..NN`), component list (`CMP-*`), and **Asset Triage Table (`AST-*`, Section 4 below)** in chat for confirmation (plus allow a separate **Motion Concept & Storyboard** turn before opening FigCraft so any layout adjustments needed for scroll/pinned motion happen *before* drawing!).
+2. **Stage 2 — Open FigCraft: Design-System-First (`DS / 01..06`) + Batch Gate (`"go default"` allowed):**
+   - Only after concept, assets (`AST-*`), and optional motion storyboard are confirmed -> open MCP canvas (`FigCraft`), build the separated **Master Design System** (`DS / 01..06`) first, verify WCAG contrast (`PASS`) + PNG preview, and confirm before drawing screens. *(For a single isolated screen/component, keep DS compact to only what is used).*
    - If the inventory has **`> 4` screens**, offer 3 choices before drawing: **(A) Batched 3–5 screens/round *(Recommended)***, **(B) Generate all at once**, or **(C) Selected priority screens first**. If `<= 4` screens, proceed right after approval.
-3. **Assemble Screens (`SCR-*`) + Wire Flows:** Build every screen strictly from locked tokens, `CMP-*`, and approved `AST-*` assets; run the **Distill Subtraction Pass**; wire interactive flows (`references/mcp-prototypes.md` if MCP active).
-4. **Mandatory Side-by-Side Visual Self-Critique Loop *(Before Delivering)*:**
+3. **Stage 3 — Assemble Screens (`SCR-*`) + Wire Flows + Unified `DESIGN.md`:** Build every screen strictly from locked tokens, `CMP-*`, and approved `AST-*` assets; run the **Distill Subtraction Pass**; wire interactive flows (`references/mcp-prototypes.md` if MCP active); and write **one unified `DESIGN.md`** merging the finalized FigCraft visual design (`DS`, `SCR-*`, `CMP-*`, `AST-*`) with the confirmed motion research/storyboard (`MOT-*`).
+4. **Stage 4 — Mandatory Side-by-Side Visual Self-Critique Loop *(Before Delivering)*:**
    - Render a PNG screenshot of every completed screen and compare it **side-by-side against the reference photo**.
    - Inspect proportions, spacing, typography weight/size, alignment, asset framing, overlap/clipping, and contrast. Fix visible gaps (up to 2 surgical polish passes) before presenting the result.
    - For unmatched PRD screens, keep 100% of the locked Design System and label `Follow Reference Shape` vs. `Adapted Best Layout (Same DS)`.
