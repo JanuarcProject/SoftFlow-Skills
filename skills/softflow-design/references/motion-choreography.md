@@ -12,8 +12,8 @@ Read this file **only** when designing or polishing UI animations, scroll choreo
 
 ## 1.5 Forensic Video & Static-Photo Motion Extraction *(Measure, Never Guess)*
 Because `craft-anything` and `dembrandt` only measure live URLs, apply this strict protocol whenever the user provides a **video recording** or **static photo**:
-- **Video Input (`.mp4`, `.mov`, `.webm`, `.gif`) — Frame-by-Frame Forensics:**
-  1. **Extract Real Chronological Frames:** Read the video via native multi-frame video inspection at **`2–4 FPS`** (or **`4–8 FPS`** on short `<= 10s` fast micro-interactions). If native multi-frame video reading is unavailable or too coarse, use local **`ffmpeg`** (if installed) into a temporary scratch folder (e.g., `.sf-video-frames/` via `fps=4` or scene detection) and inspect the timestamped PNG sequence sequentially with Vision AI. **Always delete `.sf-video-frames/` immediately after analysis.**
+- **Video Input (`.mp4`, `.mov`, `.webm`, `.gif`) — Frame-by-Frame Forensics *(Token-Efficient Contact Sheet Grid)*:**
+  1. **Extract Chronological Frames Efficiently:** Read via native multi-frame video inspection at **`2–4 FPS`** (or **`4–8 FPS`** on fast micro-interactions). When using local **`ffmpeg`** into `.sf-video-frames/`, **stitch chronological frames into `4×3` or `4×4` Contact Sheet Grids (`tile=4x3` / `4x4`, scaled ~`480px` per tile with timestamp overlay — `1–3` sheets cover 12–48 full frames at 10× lower vision-token cost than opening dozens of loose PNGs!)**. Inspect single full-res frames **only** when zooming into tiny micro-details (e.g., per-letter split text). **Always delete `.sf-video-frames/` immediately after analysis.**
   2. **Measure 5 Concrete Signals *(Zero Guessing)*:**
      - **Exact Timeline & Stagger:** Compute real duration from frame span (`Δframes / fps * 1000` ms) and exact stagger gap (`ms`) between consecutive elements.
      - **Transform Trajectory:** Track real per-frame changes in `translateX/Y` (% or px), `scale`, `rotate`, `opacity`, `clip-path`/mask wipe, blur, and sticky pin start/release points.
