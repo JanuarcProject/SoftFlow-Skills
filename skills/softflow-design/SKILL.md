@@ -19,6 +19,7 @@ metadata:
   - Designing **from scratch without a visual reference** (Path 3) or adding unmatched screens -> read [`references/taste-categories.md`](references/taste-categories.md).
   - Task involves **scroll choreography, smooth scroll, staggered reveals, element motion `MOT-*`, or motion polish on an existing UI** -> read [`references/motion-choreography.md`](references/motion-choreography.md).
   - **MCP design canvas is active** (FigCraft/Figma/etc.) or wiring interactive prototypes -> read [`references/mcp-prototypes.md`](references/mcp-prototypes.md).
+- **Clean Two-Pass Separation *(Static Visual First -> Motion Second)*:** Users can cleanly split visual design and motion into two separate turns: **Pass 1 (Visual Only)** locks static layout, `DS / 01..06`, `AST-*`, and FigCraft screens without mixing motion yet; **Pass 2 (Motion Only)** reads the locked `DESIGN.md`/screens and analyzes a separate motion source (URL via `craft-anything`+`dembrandt`, Video frame-by-frame, HTML/CSS, or flagship motion brief) to append `MOT-*` after the Motion Compatibility Gate.
 - **Conflict Rule (Standalone):** Never overwrite existing docs silently: cite conflicting IDs -> show option impacts -> name the single-owner doc -> wait for user approval. If a user-supplied reference or `DESIGN.md` explicitly requests a named slop pattern, name the pattern and rule, ask whether to keep or drop it, and honor the user's answer.
 
 When rules collide, obey this strict priority order:
