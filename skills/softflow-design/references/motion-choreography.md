@@ -34,6 +34,15 @@ Before implementing any scroll, sticky, or stagger animation, inspect the target
 - **Option B — Adjust 1–2 Key Sections of Design A *(Make Stage for Animation B)*:** Expand only the Hero or 1 Showcase section to `min-h-[100dvh]` with `overflow-x: clip`, leaving all other sections untouched.
 - **Option C — Hybrid Motion Zones *(Recommended for Flagship Sites)*:** Full scroll/stagger choreography in Hero & Story Showcase bands; instant tactile `120–180ms` in Catalog, Forms, Tables, and Footer.
 
+## 2.5 Layout-Aware Motion Storyboard *(Explain Enter, Scroll, & Exit Before Locking `MOT-*`)*
+Read the locked `DESIGN.md` / FigCraft layout first so every animation maps to **real sections and elements of this exact design** (never generic theory). Before finalizing `MOT-*` or writing code, present a plain-language **Section-by-Section Motion Storyboard** for user confirmation:
+- **Target Element & Role:** Which real element moves (e.g., Hero H1, Device Mockup `AST-01`, Feature Cards `1..3`) and which static elements deliberately stay still.
+- **Enter Choreography:** Exactly how it enters (e.g., per-letter/per-word masked reveal, stagger 1-by-1, scale/clip-path rise, exact timing & stagger).
+- **Scroll Behavior & Flow:** Free scroll vs. scroll-scrub vs. pinned/staged showcase (explicitly stating when the section pins, how each step progresses with scroll, and when it releases to continue scrolling—keeping touch/mobile scroll safe and never trapping users).
+- **Exit & Return Behavior:** How it exits on scroll-out or route leave (e.g., subtle parallax fade-out, reverse scrub, or stays settled with `once: true` when scrolling back up).
+- **Hover / Click Micro-Interaction:** Exact tactile response on interactive controls.
+Wait for user approval/tweaks on this storyboard before locking `MOT-*` into `DESIGN.md`.
+
 ## 3. Unified Motion Language & Core Patterns (`MOT-*`)
 Define **one** cohesive motion grammar per product (absorb `MOTION-REF-*` from `RESEARCH.md` when present):
 - **Easing & 3 Duration Tiers:** Crisp decelerating ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`) or one consistent spring profile. **`Fast` (`120–180ms`)** controls/hover/tooltips · **`Base` (`240–360ms`)** entrances/modals/tabs/swatches · **`Slow` (`450–700ms`)** flagship hero or scroll-linked storytelling. Rapid hover/click/toggle interactions must be **interruptible**.
