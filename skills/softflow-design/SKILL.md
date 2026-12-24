@@ -37,7 +37,7 @@ When rules collide, obey this strict priority order:
 ## 1. Three Working Paths *(Route Immediately)*
 
 - **Path 1 — Extend or Revise an Existing Project:** Inspect `DESIGN.md`, active MCP canvas, and/or existing CSS/components first. Lock the **Existing Design Bible**. *Local Revision:* preserve 100% of existing tokens and touch only the requested screen/area (never flatten an existing brand into a gray wireframe). *Full Redesign (only when explicitly requested):* treat old look as anti-reference and follow Path 3.
-- **Path 2 — Copy / Adapt from Reference Image or Brand URL *(Priority #1)*:** Read [`references/reference-copy.md`](references/reference-copy.md) (Design-System-First `DS / 01..06`, `dembrandt` selective MCP guard, 4 Fidelity Levels, 8D Asset Protocol `AST-*`, approval + batch gate for `> 4` screens).
+- **Path 2 — Copy / Adapt from Reference Image or Brand URL *(Priority #1)*:** Read [`references/reference-copy.md`](references/reference-copy.md) (Forensic visual blueprint, Design-System-First `DS / 01..06`, `dembrandt` selective MCP guard, 4 Fidelity Levels, **4-Class Asset Triage & Pre-Gen Confirmation Gate** [Auto vs. Manual Gemini Nano Banana prompts — never fake realistic hardware/3D with crude shapes], approval + batch gate for `> 4` screens, side-by-side PNG self-critique loop).
 - **Path 3 — Design from Scratch *(No Reference Required)*:** Read [`references/taste-categories.md`](references/taste-categories.md) (6-Category Taste Engine, hybrid support, 3 Taste Dials, 4-Line Direction, Logo-Swap Uniqueness Test, approval + batch gate).
 
 ## 2. Context-Separated Design System & Shared Shell Lock

@@ -9,6 +9,18 @@ Read this file **only** when designing or polishing UI animations, scroll choreo
   - **Polish Mode *(On Existing Frontend Code)*:** Inspect real DOM/CSS/components + `package.json`, run the **Motion Compatibility Gate** below, and add/refine 60fps GPU motion without redrawing static UI.
 - **Category Restraint:** On `#4 Web App, Dashboard, & Dev-Tool`, keep motion fast and tactile (`120–180ms`)—never add slow scroll theatrics to daily operational tools. Reserve rich scroll choreography for `#1 Landing Page`, `#2 Brand & E-Commerce`, `#5 Place`, and `#6 Editorial/Portfolio`.
 
+## 1.5 Forensic Video & Static-Photo Motion Extraction *(Measure, Never Guess)*
+Because `craft-anything` and `dembrandt` only measure live URLs, apply this strict protocol whenever the user provides a **video recording** or **static photo**:
+- **Video Input (`.mp4`, `.mov`, `.webm`, `.gif`) — Frame-by-Frame Forensics:**
+  1. **Extract Real Chronological Frames:** Read the video via native multi-frame video inspection at **`2–4 FPS`** (or **`4–8 FPS`** on short `<= 10s` fast micro-interactions). If native multi-frame video reading is unavailable or too coarse, use local **`ffmpeg`** (if installed) into a temporary scratch folder (e.g., `.sf-video-frames/` via `fps=4` or scene detection) and inspect the timestamped PNG sequence sequentially with Vision AI. **Always delete `.sf-video-frames/` immediately after analysis.**
+  2. **Measure 5 Concrete Signals *(Zero Guessing)*:**
+     - **Exact Timeline & Stagger:** Compute real duration from frame span (`Δframes / fps * 1000` ms) and exact stagger gap (`ms`) between consecutive elements.
+     - **Transform Trajectory:** Track real per-frame changes in `translateX/Y` (% or px), `scale`, `rotate`, `opacity`, `clip-path`/mask wipe, blur, and sticky pin start/release points.
+     - **Velocity -> Derived Easing Curve:** Compare step sizes (`Δpos`) across equal frame intervals: large initial jump decaying smoothly = `ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`); slow-fast-slow = `ease-in-out`; uniform steps = `linear` / scroll-scrub; slight pass-and-settle = `spring` overshoot.
+     - **Trigger & Layer Sequence:** Detect whether motion is `on-load` vs `scroll-linked` (by observing viewport/scrollbar movement across frames) and record exact layer order (`Background -> Headline mask -> Cards -> CTA`).
+     - **Honest Epistemic Tags:** Tag measured timings `[OBSERVED: video t=0.25s..0.75s @4fps]`, computed easing `[DERIVED]`, and unseen states (e.g. hover not shown) `[UNKNOWN]`.
+- **Static Photo Input — Zero Fabrication Rule:** A still image has no time axis. Never invent "observed" durations/easings from a photo; state `Motion from static photo: NOT OBSERVABLE`, then propose a category-appropriate motion blueprint (Section 3) for user confirmation.
+
 ## 2. Mandatory Motion Compatibility Gate *(Solving Design A x Animation B Conflicts)*
 Before implementing any scroll, sticky, or stagger animation, inspect the target design/code against the requested motion for **5 real compatibility hazards**:
 1. **Sticky-Breaking Ancestors:** `overflow: hidden` or CSS `transform`/`filter` on an ancestor kills `position: sticky` and breaks pinned scroll scenes *(fix: use `overflow-x: clip` on outer wrappers instead)*.
