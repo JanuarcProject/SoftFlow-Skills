@@ -4,7 +4,7 @@ Read this file **only** when the project or task touches frontend UI, HTML/CSS, 
 
 ## 1. Asset Export & Design Bible Lock
 - **Asset Export:** Follow the active MCP tool's live export schema *(for FigCraft or single-target tools, export 1 `node_id` per call)*.
-- **Inherit Existing Design Bible:** Never overwrite an existing app's palette, font, radii, shell, or component family into a sterile gray wireframe.
+- **Inherit Existing Design Bible & Strict `1:1 Replica` Override:** Never overwrite an existing app's palette, font, radii, shell, or component family into a sterile gray wireframe. When building a **`1:1 Replica`** from a URL/`RESEARCH.md`, **reference fidelity is Priority #1**—preserve 100% of exact fonts, hex/rgba tokens, spacing, borders, shadows, assets, badges, and motion from `craft-anything` + `dembrandt` (never silently strip reference elements for generic anti-slop rules; verify with `web_pixels_compare` + `compute_drift` + live visible browser scroll walkthrough).
 
 ## 2. Anti-Slop UI Guards *(Synced With `softflow-design` v0.9-beta)*
 - **Zero Internal, PRD, or Architecture Leaks *(Even in Developer Tools)*:** Never expose internal spec IDs (`REQ-*`, `SCR-*`, `MOD-*`, `API-*`, `TBL-*`, `ADR-*`, `NFR-*`, `SECREQ-*`, `VULN-*`), backend/infrastructure plumbing (file-system/concurrency/cache/queue internals, `HttpOnly`, `RLS`, `JWT`, `RBAC`, `ORM`, `SSR`, `snake_case` table/column names, `/api/...` routes, internal host/port bindings, raw error enums like `ERR_CONFLICT`, stack traces, or default credentials) in UI chrome, labels, subtitles, badges, or error headlines. **Only exception:** actual user-owned content/input being viewed or edited (e.g., an open document, code editor, or terminal log)—never your own app chrome.
