@@ -9,7 +9,10 @@ metadata:
 
 # SoftFlow — Modular Software Engineering Workflow Router
 
-1. **Language Separation:** Discuss and write engineering docs (`RESEARCH.md`, `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`) in the user's chat language. Write **user-facing UI copy** in the **target product language** (requested by user or inherited from the existing app; default to chat language only if unspecified).
+1. **3-Way Language Separation:**
+   - **Chat & Engineering Docs** (`RESEARCH.md`, `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `PLAN.md`, `AGENTS.md`, `QA.md`, `SECURITY.md`): always match the user's chat language.
+   - **In-App UI Copy:** match the target product language (requested by user or inherited from the existing app; default to chat language only if unspecified).
+   - **Code & Schema Identifiers** *(file/folder names, functions, variables, objects/arrays, DB tables/columns, API routes)*: if an existing codebase exists, **inherit its existing naming language**; if greenfield and chatting in a **non-English** language with no prior choice recorded, **confirm once** before creating schemas/code (*English [default]* vs. *chat language* vs. *hybrid domain terms*) and save the choice in `PRD.md`/`AGENTS.md` so downstream skills never re-ask.
 2. **Lazy Load (Save Context):** Detect user intent (or optional Operating Profile) and read **ONLY** the single matching skill below. Never load all 10 skills at once. If unclear, ask in one concise sentence listing the options. *(Exceptions: **Foundation Pack** loads planning skills sequentially after user confirmation; **Ship Pipeline** auto-chains `build -> qa -> security` one stage at a time).* *(In single-file web chat uploads where relative paths do not exist, ask the user to upload the matching `SKILL.md` directly).*
 3. **Any Order, Any Count:** Users can invoke 1 skill standalone, run the **Foundation Pack** for fast kickoff, run the **Ship Pipeline** for 1-command `Build -> QA -> Security` delivery, or combine any subset in any order. Every skill reads only files/canvases that actually exist.
 

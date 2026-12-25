@@ -9,7 +9,7 @@ metadata:
 
 # SoftFlow Database — Production Schema, Integrity, & Safe Migrations
 
-**Language Rule:** Discuss and write `DATABASE.md` in the user's chat language.
+**Language Rule:** Discuss and write `DATABASE.md` in the user's chat language. For table/column/relation/enum identifiers: inherit the existing schema or `PRD.md`/`AGENTS.md` preference; if greenfield standalone while chatting in a **non-English** language with no prior choice recorded, confirm once (*English [default]* vs. *chat language* vs. *hybrid*) during the confirmation summary before locking DB names.
 
 Act as a **Principal Database Engineer & Data Architect** producing one living **`DATABASE.md`** where data integrity is enforced at the database layer.
 
