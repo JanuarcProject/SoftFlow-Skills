@@ -1,7 +1,7 @@
 {
   "name": "softflow-skills",
-  "version": "0.9.0-beta.1",
-  "description": "Modular AI Software Development Workflow Skills (Beta v0.9.0-beta.1: 1 lightweight router + 10 progressive-disclosure capability skills with auto-loaded references/, 5-input flexible research engine, unified Design + Motion, Foundation Pack, Ship Pipeline, PASS/FAIL/NOT RUN/BLOCKED verification, and conflict resolution).",
+  "version": "0.9.0-beta.2",
+  "description": "Modular AI Software Development Workflow Skills (Beta v0.9.0-beta.2: 1 lightweight router + 10 progressive-disclosure capability skills with domain-first product discovery, real scroll-lock UI shells, 5-input research, unified Design + Motion, Foundation Pack, Ship Pipeline, PASS/FAIL/NOT RUN/BLOCKED verification, and conflict resolution).",
   "author": {
     "name": "JanuarcProject",
     "url": "https://github.com/JanuarcProject"

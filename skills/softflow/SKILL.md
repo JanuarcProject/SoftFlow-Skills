@@ -16,7 +16,7 @@ metadata:
 ## Optional Fast-Track 1: Foundation Pack Mode *(Planning — Mandatory User Confirmation)*
 
 When a user dumps a full project idea + tech preferences and wants to avoid invoking 5 planning skills manually one by one:
-1. **Discovery & Unified Summary First (Never Auto-Dump Silently):** Recap the proposed **PRD scope**, **Architecture/Tech Stack**, **Core DB Entities**, **Key Security Threats**, and **High-Level Plan** in one concise summary.
+1. **Domain-First Discovery & Product Blueprint *(Before Confirming)*:** Think through the real-world domain fundamentals (actors, full operational lifecycle, essential workflows, edge cases) in plain language accessible to both technical and non-technical users—never produce a barebones toy skeleton. Recap the proposed **PRD scope**, **Architecture/Tech Stack**, **Core DB Entities**, **Key Security Threats**, and **High-Level Plan** in one concise summary.
 2. **Mandatory Confirmation Gate:** Ask explicitly: *"Confirm to generate the synced Foundation Pack (`PRD.md` -> `ARCHITECTURE.md` -> `DATABASE.md` -> `SECURITY.md` Shift-Left -> `PLAN.md`), adjust anything first, or write `PRD.md` only?"*
 3. **Sequential Synced Execution:** Only after explicit approval (`"go"` / `"gas"` / `"go default"`), generate each applicable doc in order (skipping inapplicable ones, e.g., skip `DATABASE.md` for static frontend-only builds) with linked canonical IDs. **Keep `softflow-design` separate** so UI design stays interactive and visual.
 

@@ -2,14 +2,14 @@
 
 > **Modular AI Software Development Workflow Skills:** structured, lightweight, single-file agent skills covering the software development lifecycle from product discovery and UI/UX design to architecture, database engineering, planning, implementation, QA testing, and defensive security auditing.
 
-[![Version: v0.9.0-beta.1](https://img.shields.io/badge/Version-v0.9.0--beta.1-f59e0b.svg)](#the-11-skills)
+[![Version: v0.9.0-beta.2](https://img.shields.io/badge/Version-v0.9.0--beta.2-f59e0b.svg)](#the-11-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skills: 1 Router + 10 Capabilities](https://img.shields.io/badge/Skills-1_Router_%2B_10_Capabilities-10b981.svg)](#the-11-skills)
 [![Agents: Universal SKILL.md](https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_Code_%7C_Cursor_%7C_Codex_%7C_Web_Chat-6366f1.svg)](#installation)
 
 SoftFlow keeps **vibe coding and AI-assisted software development** fast, disciplined, and verifiable without forcing a heavy runtime framework or locking you into one coding agent.
 
-- **1 Lightweight Router + 10 Progressive-Disclosure Skills (`v0.9.0-beta.1`):** Conforms to the open `agentskills.io` spec. Every skill stays lean at ~700-1,600 words in `SKILL.md`; the 4 deepest skills (`research`, `design`, `build`, `security`) split specialized modules into auto-loaded `references/*.md` child files to save 40-55% tokens per session.
+- **1 Lightweight Router + 10 Progressive-Disclosure Skills (`v0.9.0-beta.2`):** Conforms to the open `agentskills.io` spec. Every skill stays lean at ~700-1,650 words in `SKILL.md`; the 4 deepest skills (`research`, `design`, `build`, `security`) split specialized modules into auto-loaded `references/*.md` child files to save 40-55% tokens per session.
 - **Any Order, Any Count:** Use 1 skill standalone (e.g., just `softflow-qa` or `softflow-design`), run the confirm-first **Foundation Pack** for planning, run the **Ship Pipeline** for 1-command `Build -> QA -> Security` delivery, or combine any subset on greenfield or brownfield repos.
 - **Operating Profiles:** Work as a Product Engineer, Full-Stack Engineer, Frontend Engineer, Backend/API Engineer, Software Architect, QA Engineer, or Security Engineer as a flexible lens, never a hard cage.
 - **Multi-Language Aware:** Discuss and write engineering docs in whatever language you chat in (English, Indonesian, Japanese, Spanish, Arabic, etc.), while keeping **in-app UI copy** locked to your target product language.
