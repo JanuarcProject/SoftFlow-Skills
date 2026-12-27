@@ -30,7 +30,17 @@ Never glance at a reference and jump straight into drawing on canvas. Follow thi
 1. **`1:1 Replica` *(Zero-Difference Exact Copy)*:** Match **every** measurable detail verbatim—exact section order, heights, grid/flex ratios, fonts/weights/sizes/line-heights/tracking, hex/rgba colors, borders, radii, shadows, blurs, spacing, icons, assets, responsive breakpoints (`1440/768/390px`), interactive states, and motion timing/easings. **Never** silently drop or restyle reference elements; verify with `craft-anything/web_pixels_compare` + `dembrandt/compute_drift` + live visible scroll check.
 2. **`Same Concept, Adapted`:** Same domain; lock visual structure while swapping brand, copy, numbers, and assets to the user's product.
 3. **`Style Lock, New Content`:** Lock 100% of reference look/structure; strip 100% of old content and populate from `PRD.md`/brief (zero technical leaks).
-4. **`Hybrid / Remix`:** Blend references (e.g., visual from photo + motion from URL/video) or alter specified elements per user direction.
+4. **`Hybrid / Remix`:** Blend 2–3 references (e.g., visual from photo/Sample A + motion from Sample B/URL/video) using **Donor Role Locking** below.
+
+### 3.5 Multi-Reference Donor Role Locking *(Mixing 2–3 Samples — Zero Averaging)*
+When combining multiple references, assign **1 clear role per donor**—never average conflicting values (e.g., never invent `14px` radius between a `3px` and `28px` donor):
+- **Skeleton Donor:** Owns section order, grid/splits, container width, section-head pattern, spacing rhythm, and header/footer structure.
+- **Style Donor:** Owns typography families & scale, palette roles, **single radius set**, borders/shadows, and component skins.
+- **Motion / Vector Donor:** Owns motion engine, keyframes, easings, stagger rules, and SVG stroke/cap grammar.
+- **6 Conflict Rules:** (1) **Structure beats skin** (keep skeleton layout, re-skin with style donor); (2) **One radius set** (drop inverse fillets when radius `<= 4px`); (3) **One type system** (sizes from style donor, placement from skeleton donor); (4) **Motion needs a host** (borrow pinned/marquee scenes only when a matching section exists); (5) **Vector grammar takes style donor's palette roles**; (6) **Signature budget** (max 1 non-skeleton signature trait visible in the first 2 screens so the page never reads like a collage).
+
+### 3.6 Optional 3-Option Fast Exploration Loop *(When Direction Is Open)*
+When the user wants to compare directions before full FigCraft/Build, offer 3 lean single-file previews (`header + hero + 2 signature sections`, real copy) sharing LOCKED DNA while differing in **palette scheme AND decorative motif family**: **A. Faithful** (closest to reference) · **B. Mix** (+1 named trait from another donor) · **C. Stretch** (bolder hero composition/color field/illustration), then loop on **`Sudah oke` (pick/combine) · `Ganti tema` · `Cari opsi lain`** until locked. Keep **Card Variety Anti-Monotony** intact (no two adjacent sections share the same card surface/grid).
 
 ## 4. Mandatory 4-Class Asset Triage & Dual-Path Generation Gate (`AST-*`)
 **Hard Anti-Crude-Shapes Rule:** Never approximate realistic hardware, 3D renders, product photos, or intricate illustrations using crude primitive rectangles/circles/ellipses in FigCraft or CSS.

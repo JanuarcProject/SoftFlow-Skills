@@ -19,6 +19,13 @@ Select the matching category below (never ask the user to memorize category name
 - **`Visual Density (1–10)`:** `1–3` airy/editorial · `4–6` balanced UI · `7–9` dense operational (**Anti-Card Overuse:** replace boxed cards with hairline dividers + whitespace).
 - **`Motion Intensity (1–10)`:** `1–3` instant/calm (Category `#4` operational tools) · `4–6` tactile (`120–180ms`, `:active` press feedback) · `7–9` user-triggered **scroll & entrance choreography** for `#1 Landing Page`, `#2 Brand & E-Commerce`, & `#6 Editorial` *(read [`references/motion-choreography.md`](motion-choreography.md) for full `MOT-*` specs and the Motion Compatibility Gate)*.
 
+## 2.5 Card Variety Anti-Monotony Rule & Niche Motif Palette *(Non-Hatch Default)*
+- **Never Repeat Identical Cards Across Adjacent Sections:** Lock the design system's `radius`, `padding`, `shadow family`, and `border weight`, while ensuring **no two consecutive sections share the same card shape/surface/grid**. Inside multi-card sections, vary:
+  - **Spans & Rhythm:** Use asymmetric spans (`12/6/4`, `2×2 + 2×1 + 1×1`, wide-lead + 3-small) rather than endless equal-height 3-column icon rows.
+  - **Content Types (`>= 3` per bento/grid):** Mix photo, big `tabular-nums` stat (or numbers on top rules without card boxes), editorial quote, mini-UI preview, chart, and inline SVG.
+  - **Surface Fills & Section Heads:** Vary colour-block, hairline outline, image-veil, and 1 highlighted tone-flip tile; alternate section-head layouts (`8:4` asymmetric, sticky side column, centered only for single-focus moments).
+- **Niche Motif Palette *(Never Default to Diagonal Hatching)*:** Pick **1 quiet decorative motif family** per page (`6–14%` ink contrast via CSS or inline SVG only; never behind low-contrast text) suited to the niche: *dot grid, halftone fade, graph paper, notebook rule, plus grid, waves, topographic lines, concentric rings, checker tiles, squiggle line, dashed stitch, circuit traces, niche icon tile, subtle `feTurbulence` grain, or soft radial mesh*. Use diagonal hatching **only** when it is the reference's signature and requested by the user.
+
 ## 3. Four-Line Direction & Logo-Swap Uniqueness Test *(Never Skip)*
 1. **Product:** What it does and for whom in 1 plain sentence.
 2. **Character:** 2–3 concrete words (e.g., `calm, exact, tactile` — ban empty clichés: *clean, modern, sleek, minimal, premium*).
