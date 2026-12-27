@@ -4,6 +4,7 @@ Read this file **only** when designing or polishing UI animations, scroll choreo
 
 ## 1. Layout-First Rule & Category Restraint
 - **Concept/Layout-First, Motion-Aligned Before Drawing *(Or Polish After)*:** Never improvise motion in a vacuum without knowing the layout. Use the agreed **design concept/section map** (from chat/`RESEARCH.md` before FigCraft) OR an already-built `DESIGN.md`/frontend layout as the stage—checking compatibility *before* drawing on FigCraft saves redrawing later!
+- **Strict `Motion-Only Donor` Quarantine:** When borrowing animations/interactions from another sample (HTML/JS folder, URL, or motion dictionary) for a **different** layout/brand, **ignore 100% of the motion donor's HTML structure, grid, colors, fonts, borders, and visual styling**—extract ONLY its motion mechanics (engine, triggers, durations, easings, scroll/hover behavior) into `DESIGN.md` `MOT-*` and never carry its layout or CSS into the build.
 - **Three Flexible Entry Points *(Auto-Selected)*:**
   - **Pre-Canvas Motion Alignment *(Recommended — Still in Chat, FigCraft Closed)*:** Analyze Video/URL/HTML/brief against the confirmed visual concept -> run Motion Compatibility Gate -> present Motion Storyboard for approval -> save `MOTION-REF-*`/`MOT-*` notes ready to merge into `DESIGN.md` when FigCraft executes.
   - **Unified Spec Mode *(Writing `DESIGN.md`)*:** Merge finalized FigCraft visual design (`DS`, `SCR-*`, `CMP-*`, `AST-*`) + confirmed motion specs (`MOT-*`) into **one unified `DESIGN.md`** (never split into a separate `MOTION.md`).
